@@ -109,6 +109,34 @@
        ========================================================================= -->
   <main id="page-home" class="page-view block">
 
+    <!-- 1.0 SEASONAL REGISTRATION BANNER (WINTER ACADEMY + SPRING/SUMMER 2027 EARLY BIRD) -->
+    <section class="bg-[#0C2340] text-white border-b border-slate-800 px-4 py-2.5">
+      <div class="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-2 text-xs">
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#D91B24] text-white font-extrabold text-[11px] uppercase tracking-wide">
+            Now Open
+          </span>
+          <span class="font-semibold text-slate-100">
+            <strong>Winter Performance Academy 2026/27</strong> (Free Bonus Sessions Dec 10 &amp; 12) &amp; <strong>Spring/Summer 2027 Early Bird</strong> (Save up to $225 thru Jan 31)
+          </span>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            onclick="openWinterAcademy()"
+            class="bg-white/15 hover:bg-white/25 text-white font-bold px-3 py-1.5 rounded-lg text-[11px] transition cursor-pointer border border-white/20"
+          >
+            ❄️ Winter Academy →
+          </button>
+          <a
+            href="#find-division"
+            class="bg-[#D91B24] hover:bg-red-600 text-white font-bold px-3 py-1.5 rounded-lg text-[11px] no-underline transition"
+          >
+            ⚾ Spring/Summer Early Bird →
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- 1A. SUNLIT HERO WITH REAL SLUGGERS PLAYERS AT HERBERT VON KING PARK -->
     <section class="bg-gradient-to-b from-[#F3F5F8] to-white border-b border-slate-200 py-8 sm:py-14 px-4">
       <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -258,36 +286,62 @@
       </div>
     </section>
 
-    <!-- 1C. INTERACTIVE AGE DIVISION FINDER (CLEAN LIGHT THEME) -->
+    <!-- 1C. INTERACTIVE AGE DIVISION FINDER (SPRING/SUMMER 2027 EARLY BIRD) -->
     <section id="find-division" class="py-12 px-4 bg-[#F3F5F8] border-b border-slate-200">
-      <div class="max-w-4xl mx-auto">
+      <div class="max-w-5xl mx-auto">
         <div class="text-center mb-6">
-          <span class="text-xs font-extrabold uppercase tracking-widest text-[#D91B24]">2026 Season Registration</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0C2340] m-0 mt-1">
-            Find Your Child's Age Division
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 border border-red-200 text-xs font-extrabold uppercase tracking-wider text-[#D91B24]">
+            ⚾ Spring/Summer 2027 Nike RBI League • Early Bird Open Thru Jan 31
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0C2340] m-0 mt-2">
+            Find Your Child's 2027 Age Division
           </h2>
           <p class="text-xs sm:text-sm text-[#324A6D] m-0 mt-1">
-            Tap your child's age group below to see their coach, typical practice days, tuition, and how to ask questions before registering.
+            Age cutoffs are <strong>as of May 1, 2027</strong>. Tap your child's age group below to see Early Bird tuition, weekly commitment, evaluations &amp; direct LeagueApps links.
           </p>
         </div>
 
-        <!-- 4 Clean Age Group Selector Buttons -->
+        <!-- 2027 Season Timeline & Commitment Strip -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 mb-5 text-xs">
+          <div class="bg-white border border-slate-200 rounded-xl p-3">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-[#D91B24]">Early Bird Deadline</div>
+            <div class="font-extrabold text-[#0C2340] mt-0.5">Jan 31, 2027</div>
+            <div class="text-[11px] text-[#324A6D]">Save $50–$225/player</div>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-xl p-3">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-[#1559ED]">Practices Begin</div>
+            <div class="font-extrabold text-[#0C2340] mt-0.5">By March 1, 2027</div>
+            <div class="text-[11px] text-[#324A6D]">2 weekday practices (~2 hrs)</div>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-xl p-3">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">Spring Season</div>
+            <div class="font-extrabold text-[#0C2340] mt-0.5">Apr 15 – Jun 25</div>
+            <div class="text-[11px] text-[#324A6D]">Weekend doubleheaders</div>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-xl p-3">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-[#0C2340]">Summer Season</div>
+            <div class="font-extrabold text-[#0C2340] mt-0.5">Jul 8 – Aug 20</div>
+            <div class="text-[11px] text-[#324A6D]">Bed-Stuy &amp; Brooklyn fields</div>
+          </div>
+        </div>
+
+        <!-- 4 Clean Age Group Selector Buttons (Covering All 11 LeagueApps Divisions) -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-5">
-          <button onclick="selectAgeBand('6U')" data-band="6U" class="age-tab py-3 px-3 rounded-xl font-bold text-xs border-2 border-[#0C2340] bg-[#0C2340] text-white shadow-sm transition cursor-pointer text-center">
-            <div class="text-sm font-extrabold">Ages 4–6</div>
-            <div class="opacity-85">Tee-Ball &amp; 6U</div>
+          <button onclick="selectAgeBand('TB')" data-band="TB" class="age-tab py-3 px-3 rounded-xl font-bold text-xs border-2 border-[#0C2340] bg-[#0C2340] text-white shadow-sm transition cursor-pointer text-center">
+            <div class="text-sm font-extrabold">Tee-Ball 4U &amp; 5U</div>
+            <div class="opacity-85">Early Bird $400</div>
           </button>
-          <button onclick="selectAgeBand('8U')" data-band="8U" class="age-tab py-3 px-3 rounded-xl font-bold text-xs border border-slate-300 bg-white text-[#0C2340] hover:border-[#0C2340] transition cursor-pointer text-center">
-            <div class="text-sm font-extrabold">Ages 7–8</div>
-            <div class="text-[#324A6D]">7U / 8U Coach Pitch</div>
+          <button onclick="selectAgeBand('6U')" data-band="6U" class="age-tab py-3 px-3 rounded-xl font-bold text-xs border border-slate-300 bg-white text-[#0C2340] hover:border-[#0C2340] transition cursor-pointer text-center">
+            <div class="text-sm font-extrabold">6U Division</div>
+            <div class="text-[#324A6D]">Early Bird $575</div>
           </button>
-          <button onclick="selectAgeBand('10U')" data-band="10U" class="age-tab py-3 px-3 rounded-xl font-bold text-xs border border-slate-300 bg-white text-[#0C2340] hover:border-[#0C2340] transition cursor-pointer text-center">
-            <div class="text-sm font-extrabold">Ages 9–10</div>
-            <div class="text-[#324A6D]">9U &amp; 10U Kid Pitch</div>
+          <button onclick="selectAgeBand('7U10U')" data-band="7U10U" class="age-tab py-3 px-3 rounded-xl font-bold text-xs border border-slate-300 bg-white text-[#0C2340] hover:border-[#0C2340] transition cursor-pointer text-center">
+            <div class="text-sm font-extrabold">7U – 10U</div>
+            <div class="text-[#324A6D]">Early Bird $875</div>
           </button>
-          <button onclick="selectAgeBand('12U')" data-band="12U" class="age-tab py-3 px-3 rounded-xl font-bold text-xs border border-slate-300 bg-white text-[#0C2340] hover:border-[#0C2340] transition cursor-pointer text-center">
-            <div class="text-sm font-extrabold">Ages 11–16</div>
-            <div class="text-[#324A6D]">11U–16U Travel</div>
+          <button onclick="selectAgeBand('11U16U')" data-band="11U16U" class="age-tab py-3 px-3 rounded-xl font-bold text-xs border border-slate-300 bg-white text-[#0C2340] hover:border-[#0C2340] transition cursor-pointer text-center">
+            <div class="text-sm font-extrabold">11U – 16U</div>
+            <div class="text-[#324A6D]">Early Bird $875</div>
           </button>
         </div>
 
@@ -371,8 +425,18 @@
       </div>
     </section>
 
+    <!-- 2A-2. QUICK SECTION JUMP BAR FOR FAMILIES -->
+    <div class="bg-white border-b border-slate-200 px-4 py-2.5">
+      <div class="max-w-6xl mx-auto flex flex-wrap items-center gap-2 text-xs">
+        <span class="font-bold text-slate-400 uppercase tracking-wider text-[10px] mr-1">Jump to:</span>
+        <a href="#live-scores" class="px-3 py-1 rounded-full bg-[#F3F5F8] hover:bg-slate-200 text-[#0C2340] font-bold no-underline transition">⚾ Live Scores</a>
+        <a href="#winter-academy" class="px-3 py-1 rounded-full bg-red-50 hover:bg-red-100 border border-red-200 text-[#D91B24] font-extrabold no-underline transition">❄️ Winter Performance Academy 2026/27 (Open!)</a>
+        <a href="#slugger-cards" class="px-3 py-1 rounded-full bg-[#F3F5F8] hover:bg-slate-200 text-[#0C2340] font-bold no-underline transition">🃏 Slugger Cards</a>
+      </div>
+    </div>
+
     <!-- 2B. GAMECHANGER SCOREBOARD & SCHEDULE WIDGET -->
-    <section class="py-8 px-4 bg-[#F3F5F8] border-b border-slate-200">
+    <section id="live-scores" class="py-8 px-4 bg-[#F3F5F8] border-b border-slate-200">
       <div class="max-w-6xl mx-auto space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
@@ -412,8 +476,258 @@
       </div>
     </section>
 
+    <!-- 2B-2. WINTER BASEBALL PERFORMANCE ACADEMY 2026/2027 HUB -->
+    <section id="winter-academy" class="py-12 px-4 bg-white border-b border-slate-200">
+      <div class="max-w-6xl mx-auto space-y-8">
+
+        <!-- Section Header & Coaching Philosophy -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div class="space-y-2 max-w-3xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-[#1559ED] text-xs font-extrabold uppercase tracking-wider">
+              ❄️ Winter 2026/2027 Extra Training • Registration Open
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0C2340] m-0">
+              Winter Baseball Performance Academy
+            </h2>
+            <p class="text-xs sm:text-sm text-[#324A6D] leading-relaxed m-0">
+              A holistic off-season workout plan to develop every player in all aspects of the game. <strong>To be clear, we do not expect any player to do all 5 programs.</strong> Our strong recommendation is that <strong>#1 Performance Academy</strong> is #1 in importance—then add as many skill clinics as your child's interest, time, and energy allow.
+            </p>
+          </div>
+          <div class="bg-amber-50 border border-amber-300 rounded-2xl p-3.5 text-xs text-amber-950 shrink-0 max-w-sm">
+            <div class="font-extrabold text-[#D91B24] uppercase tracking-wide text-[11px]">🎁 2 FREE December Bonus Sessions</div>
+            <div class="mt-1 leading-snug">
+              <strong>Performance Academy:</strong> Thu Dec 10 &amp; 17<br />
+              <strong>Infield Clinic:</strong> Sat Dec 12 &amp; 19<br />
+              <span class="text-[11px] text-amber-800">Included at no extra cost for registered players.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- #1 FLAGSHIP ANCHOR CARD: WINTER BASEBALL PERFORMANCE ACADEMY -->
+        <div class="rounded-2xl bg-[#0C2340] text-white p-6 sm:p-8 shadow-lg border-2 border-[#1559ED]/40">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-8 space-y-3.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-3 py-1 rounded-full bg-[#D91B24] text-white text-[11px] font-extrabold uppercase tracking-wider">
+                  ★ #1 Most Recommended Foundation
+                </span>
+                <span class="px-3 py-1 rounded-full bg-white/10 text-sky-200 text-[11px] font-bold">
+                  Ages 6–16 • 34 Hours of Training
+                </span>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-extrabold m-0">
+                1. Winter Baseball Performance Academy
+              </h3>
+              <p class="text-xs sm:text-sm text-sky-200 font-semibold m-0">
+                Conditioning &amp; Movement for Power, Speed, and Explosion — Led by <strong>Wayne Morgan</strong> (Former NFL Player &amp; Syracuse University DB Standout)
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-200 pt-1">
+                <div>✓ Increased core strength &amp; total-body athleticism</div>
+                <div>✓ Expanded flexibility &amp; range of motion</div>
+                <div>✓ Explosive movement development</div>
+                <div>✓ Acceleration, agility &amp; top-end speed</div>
+              </div>
+              <div class="flex flex-wrap gap-x-5 gap-y-1.5 pt-2 text-xs text-slate-200 border-t border-white/15">
+                <span>📅 <strong>Tue &amp; Thu, 6:00–8:00 PM</strong> (Jan 7 – Feb 25, 2027)</span>
+                <span>📍 <strong>911 Flatbush Ave</strong> (near Church Ave)</span>
+              </div>
+            </div>
+
+            <div class="lg:col-span-4 bg-white/10 border border-white/15 rounded-2xl p-5 space-y-3 text-center">
+              <div class="text-xs uppercase tracking-wider text-sky-300 font-bold">34 Hours + 2 Free Dec Bonus Sessions</div>
+              <div class="text-3xl font-extrabold text-white">$399</div>
+              <div class="text-[11px] text-slate-300">Registration open thru Feb 9, 2027</div>
+              <a
+                href="https://bedstuysluggersrbi.leagueapps.com/leagues/baseball_softball_tball/5253612-winter-baseball-performance-academy-20262027-----------view-program-details"
+                target="_blank"
+                rel="noopener"
+                class="block w-full bg-[#D91B24] hover:bg-red-600 text-white font-extrabold py-3 px-4 rounded-xl text-xs no-underline transition shadow-md"
+              >
+                Register for Performance Academy ↗
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE "BUILD YOUR CHILD'S WINTER SCHEDULE" PLANNER -->
+        <div class="rounded-2xl bg-[#F3F5F8] border border-slate-200 p-5 sm:p-6 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#1559ED]">Interactive Weekly Planner</span>
+              <h3 class="text-lg sm:text-xl font-extrabold text-[#0C2340] m-0 mt-0.5">
+                Build Your Child's Zero-Conflict Winter Schedule
+              </h3>
+              <p class="text-xs text-[#324A6D] m-0 mt-0.5">
+                Pick your child's age group below, then toggle clinics on/off to see how the week fits together and estimate tuition.
+              </p>
+            </div>
+            <!-- Age Selector Pills -->
+            <div class="flex flex-wrap gap-1.5 text-xs">
+              <button onclick="selectWinterAge('7U9U')" data-wage="7U9U" class="winter-age-btn px-3.5 py-2 rounded-xl font-bold bg-[#0C2340] text-white cursor-pointer border-0">7U–9U</button>
+              <button onclick="selectWinterAge('10U14U')" data-wage="10U14U" class="winter-age-btn px-3.5 py-2 rounded-xl font-semibold bg-white border border-slate-300 text-[#0C2340] cursor-pointer">10U–14U</button>
+              <button onclick="selectWinterAge('15U16U')" data-wage="15U16U" class="winter-age-btn px-3.5 py-2 rounded-xl font-semibold bg-white border border-slate-300 text-[#0C2340] cursor-pointer">15U–16U</button>
+              <button onclick="selectWinterAge('6U')" data-wage="6U" class="winter-age-btn px-3.5 py-2 rounded-xl font-semibold bg-white border border-slate-300 text-[#0C2340] cursor-pointer">Age 6</button>
+            </div>
+          </div>
+
+          <!-- Dynamic Weekly Grid + Summary Populated by JS -->
+          <div id="winter-planner-body" class="space-y-4">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- 4 OPTIONAL SKILL CLINICS (2x2 GRID) -->
+        <div>
+          <div class="mb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-widest text-[#D91B24]">Optional Skill Clinics ($199 Each)</span>
+              <h3 class="text-xl sm:text-2xl font-extrabold text-[#0C2340] m-0 mt-0.5">
+                Mix &amp; Match Position-Specific Training
+              </h3>
+            </div>
+            <span class="text-xs text-[#324A6D]">All clinics run <strong>Jan 9/11 – Feb 27, 2027</strong></span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- 2. Pitching Skill Clinic -->
+            <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs flex flex-col justify-between gap-4">
+              <div class="space-y-3">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#1559ED]">Crown Heights • Troy Ave</span>
+                    <h4 class="text-base sm:text-lg font-extrabold text-[#0C2340] m-0 mt-0.5">2. Pitching Skill Clinic</h4>
+                  </div>
+                  <span class="text-sm font-extrabold text-[#D91B24] bg-red-50 px-2.5 py-1 rounded-lg shrink-0">$199</span>
+                </div>
+                <div class="p-2.5 rounded-xl bg-[#F3F5F8] text-xs text-[#0C2340]">
+                  <strong>Instructor:</strong> Daniel Herrera (Former MLB Pitcher, 4-yr career incl. NY Mets) &amp; Sluggers coaches
+                </div>
+                <div class="text-xs text-[#324A6D] space-y-1">
+                  <div><strong>7U–9U:</strong> Wed 6–8 PM or Sat 10 AM–Noon</div>
+                  <div><strong>10U–14U:</strong> Mon 6–8 PM or Fri 6–8 PM</div>
+                </div>
+                <ul class="text-xs text-[#324A6D] space-y-1 pl-4 m-0">
+                  <li>Arm care strength &amp; injury prevention</li>
+                  <li>Proper warmup &amp; post-throwing recovery routines</li>
+                  <li>Throwing mechanics to boost velocity &amp; accuracy</li>
+                </ul>
+              </div>
+              <a
+                href="https://bedstuysluggersrbi.leagueapps.com/leagues/baseball_softball/5253645-winter-baseball-performance-academy---pitching-skill-training"
+                target="_blank"
+                rel="noopener"
+                class="block text-center bg-[#0C2340] hover:bg-[#1559ED] text-white font-bold py-2.5 px-4 rounded-xl text-xs no-underline transition"
+              >
+                Register for Pitching Clinic ↗
+              </a>
+            </div>
+
+            <!-- 3. Catching Skill Clinic -->
+            <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs flex flex-col justify-between gap-4">
+              <div class="space-y-3">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#1559ED]">Crown Heights • Troy Ave</span>
+                    <h4 class="text-base sm:text-lg font-extrabold text-[#0C2340] m-0 mt-0.5">3. Catching Skill Clinic</h4>
+                  </div>
+                  <span class="text-sm font-extrabold text-[#D91B24] bg-red-50 px-2.5 py-1 rounded-lg shrink-0">$199</span>
+                </div>
+                <div class="p-2.5 rounded-xl bg-[#F3F5F8] text-xs text-[#0C2340]">
+                  <strong>Focus:</strong> Complete catching mechanics, defense, and game management
+                </div>
+                <div class="text-xs text-[#324A6D] space-y-1">
+                  <div><strong>7U–9U:</strong> Wed 6–8 PM or Sat 10 AM–Noon</div>
+                  <div><strong>10U–14U:</strong> Mon 6–8 PM or Fri 6–8 PM</div>
+                </div>
+                <ul class="text-xs text-[#324A6D] space-y-1 pl-4 m-0">
+                  <li>Stances, pitch receiving &amp; pitch framing</li>
+                  <li>Blocking techniques &amp; flexibility warmups</li>
+                  <li>Controlling the running game &amp; improving pop time</li>
+                </ul>
+              </div>
+              <a
+                href="https://bedstuysluggersrbi.leagueapps.com/leagues/baseball_softball/5253684-winter-baseball-performance-academy---catching-skill-training"
+                target="_blank"
+                rel="noopener"
+                class="block text-center bg-[#0C2340] hover:bg-[#1559ED] text-white font-bold py-2.5 px-4 rounded-xl text-xs no-underline transition"
+              >
+                Register for Catching Clinic ↗
+              </a>
+            </div>
+
+            <!-- 4. Hitting Skill Clinic -->
+            <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs flex flex-col justify-between gap-4">
+              <div class="space-y-3">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#1559ED]">Williamsburg • 106 Manhattan Ave</span>
+                    <h4 class="text-base sm:text-lg font-extrabold text-[#0C2340] m-0 mt-0.5">4. Hitting Skill Clinic</h4>
+                  </div>
+                  <span class="text-sm font-extrabold text-[#D91B24] bg-red-50 px-2.5 py-1 rounded-lg shrink-0">$199</span>
+                </div>
+                <div class="p-2.5 rounded-xl bg-[#F3F5F8] text-xs text-[#0C2340]">
+                  <strong>Focus:</strong> More consistent contact, higher exit velocity &amp; plate approach
+                </div>
+                <div class="text-xs text-[#324A6D] space-y-1">
+                  <div><strong>7U–9U:</strong> Mon 6–8 PM or Fri 6–8 PM</div>
+                  <div><strong>10U–14U:</strong> Wed 6–8 PM or Sat 10 AM–Noon</div>
+                </div>
+                <ul class="text-xs text-[#324A6D] space-y-1 pl-4 m-0">
+                  <li>Loading technique, timing &amp; controlling the forward move</li>
+                  <li>Maintaining posture during rotation &amp; increasing exit velocity</li>
+                  <li>Count approach (0-strike vs. advantage vs. 2-strike hitting)</li>
+                </ul>
+              </div>
+              <a
+                href="https://bedstuysluggersrbi.leagueapps.com/leagues/baseball_softball/5253703-winter-baseball-performance-academy---hitting-skill-training"
+                target="_blank"
+                rel="noopener"
+                class="block text-center bg-[#0C2340] hover:bg-[#1559ED] text-white font-bold py-2.5 px-4 rounded-xl text-xs no-underline transition"
+              >
+                Register for Hitting Clinic ↗
+              </a>
+            </div>
+
+            <!-- 5. Infield Skill Clinic -->
+            <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs flex flex-col justify-between gap-4">
+              <div class="space-y-3">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#1559ED]">Bed-Stuy • MS 35 (272 Macdonough St)</span>
+                    <h4 class="text-base sm:text-lg font-extrabold text-[#0C2340] m-0 mt-0.5">5. Infield Skill Clinic</h4>
+                  </div>
+                  <span class="text-sm font-extrabold text-[#D91B24] bg-red-50 px-2.5 py-1 rounded-lg shrink-0">$199</span>
+                </div>
+                <div class="p-2.5 rounded-xl bg-[#F3F5F8] text-xs text-[#0C2340]">
+                  <strong>Instructor:</strong> Desi Relaford (11-yr MLB Career incl. NY Mets) &amp; Sluggers coaches
+                </div>
+                <div class="text-xs text-[#324A6D] space-y-1">
+                  <div><strong>Ages 7–16:</strong> Saturdays, 1:00–3:00 PM (Jan 9 – Feb 27, 2027)</div>
+                  <div class="text-emerald-700 font-bold">🎁 Includes 2 FREE Bonus Sessions: Sat Dec 12 &amp; 19</div>
+                </div>
+                <ul class="text-xs text-[#324A6D] space-y-1 pl-4 m-0">
+                  <li>Footwork for all fielding positions (forehand, backhand, funnel)</li>
+                  <li>Reading ball path/pace, short hops, picks &amp; base coverage</li>
+                  <li>Double play pivots &amp; accurate throws on the move</li>
+                </ul>
+              </div>
+              <a
+                href="https://bedstuysluggersrbi.leagueapps.com/leagues/baseball_softball_tball/5253717-winter-baseball-performance-academy---infield-skills-training"
+                target="_blank"
+                rel="noopener"
+                class="block text-center bg-[#0C2340] hover:bg-[#1559ED] text-white font-bold py-2.5 px-4 rounded-xl text-xs no-underline transition"
+              >
+                Register for Infield Clinic ↗
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
     <!-- 2C. 3D "SLUGGER OF THE WEEK" TRADING CARDS (WITH REAL ACTION PHOTOS) -->
-    <section class="py-10 px-4 bg-white">
+    <section id="slugger-cards" class="py-10 px-4 bg-[#F3F5F8]">
       <div class="max-w-6xl mx-auto space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
@@ -502,7 +816,7 @@
             </p>
             <div class="pt-2 flex flex-wrap gap-3 text-xs font-bold text-[#0C2340]">
               <span class="bg-[#F3F5F8] px-3 py-1.5 rounded-lg border border-slate-200">⚾ Ages 4–16 Divisions</span>
-              <span class="bg-[#F3F5F8] px-3 py-1.5 rounded-lg border border-slate-200">🏋️ Winter Academy at 260 Jefferson Ave</span>
+              <span class="bg-[#F3F5F8] px-3 py-1.5 rounded-lg border border-slate-200">❄️ Winter Academy Across Brooklyn</span>
               <span class="bg-[#F3F5F8] px-3 py-1.5 rounded-lg border border-slate-200">🎓 Annual Fall Awards Gala</span>
             </div>
           </div>
@@ -607,6 +921,36 @@
               <p class="p-4 text-xs text-[#324A6D] leading-relaxed m-0 flex-1">
                 <strong>Coach Brendan Mapes</strong> (10U) was an All-Region catcher at Oberlin College. <strong>Coach Jacob Tobin</strong> (11U) is an Assistant Coach at BMCC and directs the Hamptons Collegiate League analytics program.
               </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Winter Academy Pro Instructors Spotlight -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-widest text-[#1559ED]">Winter Performance Academy 2026/2027</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-[#0C2340] m-0 mt-0.5">Pro Guest Instructors (NFL &amp; MLB)</h2>
+            </div>
+            <button onclick="openWinterAcademy()" class="bg-[#D91B24] hover:bg-red-700 text-white font-bold px-4 py-2 rounded-xl text-xs cursor-pointer border-0 self-start sm:self-auto">
+              View Winter Academy Schedule →
+            </button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            <div class="p-4 rounded-xl bg-[#F3F5F8] border border-slate-200 space-y-1">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#D91B24]">Performance &amp; Conditioning</span>
+              <div class="text-sm font-extrabold text-[#0C2340]">Wayne Morgan</div>
+              <p class="text-[#324A6D] m-0 leading-relaxed">Former NFL player and Syracuse University Defensive Back standout. Leads core strength, speed, acceleration &amp; explosive movement training at 911 Flatbush Ave.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-[#F3F5F8] border border-slate-200 space-y-1">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#1559ED]">Pitching Skill Clinic</span>
+              <div class="text-sm font-extrabold text-[#0C2340]">Daniel Herrera</div>
+              <p class="text-[#324A6D] m-0 leading-relaxed">Former MLB pitcher (4-year career including the New York Mets). Directs pitching mechanics, arm care, velocity, accuracy &amp; recovery routines in Crown Heights.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-[#F3F5F8] border border-slate-200 space-y-1">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700">Infield Skill Clinic</span>
+              <div class="text-sm font-extrabold text-[#0C2340]">Desi Relaford</div>
+              <p class="text-[#324A6D] m-0 leading-relaxed">Former MLB infielder (11-year career including the New York Mets). Leads Saturday infield footwork, short hops, double play pivots &amp; throws on the move at MS 35.</p>
             </div>
           </div>
         </div>
@@ -759,47 +1103,84 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // 2. AGE DIVISION FINDER (WITH REAL COACH PHOTOS FROM SITE)
+    function openWinterAcademy() {
+      switchPage('dugout');
+      setTimeout(() => {
+        const el = document.getElementById('winter-academy');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    }
+
+    // 2. SPRING/SUMMER 2027 AGE DIVISION FINDER (ALL 11 REAL LEAGUEAPPS DIVISIONS)
+    const SPRING_MAIN_URL = 'https://bedstuysluggersrbi.leagueapps.com/leagues/baseball_softball_tball/5223624-bedstuy-sluggers-nike-rbi-springsummer-league-baseball-2027';
+
     const agePrograms = {
-      '6U': {
-        badge: 'Ages 4–6 • Introductory Division',
-        title: 'Tee-Ball & 6U Fundamentals',
-        coach: 'Coach Bob Powers (20+ yrs youth coaching)',
+      'TB': {
+        badge: 'Ages 4–5 (as of May 1, 2027) • Tee-Ball Divisions',
+        title: 'Tee-Ball 4U & Tee-Ball 5U',
+        coach: 'Coach Bob Powers (20+ yrs youth coaching) & Sluggers Staff',
         coachImg: 'https://www.bedstuysluggers.org/wp-content/uploads/2025/03/COACH-POWERS-150x150.png',
-        schedule: 'Saturdays 9:30 AM – 11:00 AM at Herbert Von King Park',
-        dues: '$450 Spring/Summer (Financial Aid Available)',
-        desc: 'Whether it is your child’s first time picking up a bat or they have already taken a few swings, Coach Bob focuses on skill development, base-running, and making every Saturday morning fun.',
-        included: 'Includes official Bed-Stuy Sluggers Nike RBI jersey, cap, socks, and shared team bats & helmets.'
+        schedule: 'Practices start by Mar 1 (Bed-Stuy fields) • Spring Apr 15–Jun 25 • Summer Jul 8–Aug 20',
+        earlyBird: '$400',
+        regular: '$450',
+        savings: 'Save $50',
+        desc: 'Our introductory Nike RBI Tee-Ball experience for Bed-Stuy’s youngest ballplayers. Kids build confidence, coordination, base-running, and a love for the game in a supportive team environment.',
+        divisions: [
+          { label: 'Tee-Ball 4U (4 & under)', url: 'https://bedstuysluggersrbi.leagueapps.com/leagues/baseball_softball_tball/5223636-tee-ball-4u' },
+          { label: 'Tee-Ball 5U (5 & under)', url: 'https://bedstuysluggersrbi.leagueapps.com/leagues/baseball_softball_tball/5223637-tee-ball-5u' }
+        ],
+        showWinterCta: false
       },
-      '8U': {
-        badge: 'Ages 7–8 • Developmental Division',
-        title: '7U / 8U Coach-Pitch & Kid-Pitch Prep',
-        coach: 'Coach Sidney Wormsby (40 yrs baseball experience)',
+      '6U': {
+        badge: 'Age 6 (as of May 1, 2027) • Fundamentals Division',
+        title: '6U Bed-Stuy Sluggers Nike RBI',
+        coach: 'Coach Bob Powers & Developmental Coaching Staff',
+        coachImg: 'https://www.bedstuysluggers.org/wp-content/uploads/2025/03/COACH-POWERS-150x150.png',
+        schedule: '2 Weekday Practices (~2 hrs) + Weekend Doubleheader • Bed-Stuy & Brooklyn Fields',
+        earlyBird: '$575',
+        regular: '$650',
+        savings: 'Save $75',
+        desc: 'Bridges Tee-Ball into live baseball fundamentals—throwing mechanics, fielding positions, swinging at pitched balls, and team sportsmanship across both Spring and Summer seasons.',
+        divisions: [
+          { label: 'Register for 6U (Age 6)', url: 'https://bedstuysluggersrbi.leagueapps.com/leagues/baseball_softball_tball/5223638-6u' }
+        ],
+        showWinterCta: true
+      },
+      '7U10U': {
+        badge: 'Ages 7–10 (as of May 1, 2027) • Developmental & Kid-Pitch',
+        title: '7U, 8U, 9U & 10U Nike RBI Divisions',
+        coach: 'Coaches Sidney Wormsby, Adam Rashid, Baraka Wilson, EJ Maxwell & Brendan Mapes',
         coachImg: 'https://www.bedstuysluggers.org/wp-content/uploads/2025/03/COACH-WORMSBY-150x150.png',
-        schedule: '1 Weekday Practice (5:30 PM) + Saturday Games at Von King Park',
-        dues: '$650 Spring/Summer Season',
-        desc: 'Led by 40-year veteran Coach Sidney Wormsby, players build strong hitting mechanics, infield footwork, and transition smoothly from coach-pitch to live pitching.',
-        included: 'Includes full uniform kit, league insurance, and all shared team batting & catching equipment.'
+        schedule: '2 Weekday Practices (~2 hrs, starting by Mar 1) + 1 Weekend Doubleheader',
+        earlyBird: '$875',
+        regular: '$1,100',
+        savings: 'Save $225',
+        desc: 'Full Spring & Summer baseball teaching pitching, catching, infield/outfield defense, baserunning, and competitive game IQ. All players complete evaluations so coaches can place each athlete in the best developmental fit.',
+        divisions: [
+          { label: '7U (Age 7)', url: 'https://bedstuysluggersrbi.leagueapps.com/leagues/baseball_softball_tball/5223639-7u' },
+          { label: '8U (Age 8)', url: 'https://bedstuysluggersrbi.leagueapps.com/leagues/baseball_softball_tball/5223644-8u' },
+          { label: '9U (Age 9)', url: 'https://bedstuysluggersrbi.leagueapps.com/leagues/baseball_softball_tball/5223645-9u' },
+          { label: '10U (Age 10)', url: 'https://bedstuysluggersrbi.leagueapps.com/leagues/baseball_softball_tball/5223646-10u' }
+        ],
+        showWinterCta: true
       },
-      '10U': {
-        badge: 'Ages 9–10 • Full Kid-Pitch Baseball',
-        title: '9U & 10U Bed-Stuy Sluggers RBI',
-        coach: 'Coaches Adam Rashid, Baraka Wilson, EJ Maxwell & Brendan Mapes',
+      '11U16U': {
+        badge: 'Ages 11–16 (as of May 1, 2027) • Senior & Competitive RBI',
+        title: '11U, 12U, 14U & 16U Nike RBI Divisions',
+        coach: 'Coach Jacob Tobin (BMCC), Coach Sidney Wormsby & Senior Staff',
         coachImg: 'https://www.bedstuysluggers.org/wp-content/uploads/2025/03/COACH-RASHID-150x150.png',
-        schedule: '2x Weekly Practices + Weekend Games at Von King Park & NYC Fields',
-        dues: '$775–$825 Spring/Summer Season',
-        desc: 'Full kid-pitch baseball teaching outfield defense, middle-infield communication, catching mechanics, base stealing, and life skills that carry beyond the diamond.',
-        included: 'Includes full uniform kit, live GameChanger scoring for families, and optional Winter Academy conditioning.'
-      },
-      '12U': {
-        badge: 'Ages 11–16 • Senior & Travel Divisions',
-        title: '11U, 12U, 14U & 16U Competitive RBI',
-        coach: 'Coach Jacob Tobin (BMCC) & Coach Sidney Wormsby',
-        coachImg: 'https://www.bedstuysluggers.org/wp-content/uploads/2025/03/COACH-WORMSBY-150x150.png',
-        schedule: '2x Weekly Practices + Weekend Doubleheaders & Tournaments',
-        dues: '$825 Spring/Summer Season',
-        desc: 'High-level training and competition preparing Central Brooklyn athletes for middle school, high school varsity, and regional travel tournaments.',
-        included: 'Includes full uniform kit, tournament entry, and access to 260 Jefferson Ave indoor winter training.'
+        schedule: '2 Weekday Practices (~2 hrs, starting by Mar 1) + 1 Weekend Doubleheader',
+        earlyBird: '$875',
+        regular: '$1,100',
+        savings: 'Save $225',
+        desc: 'High-level Spring & Summer competition preparing Central Brooklyn athletes for middle school, high school varsity, and regional travel play across Brooklyn and NYC.',
+        divisions: [
+          { label: '11U (Age 11)', url: 'https://bedstuysluggersrbi.leagueapps.com/leagues/baseball_softball_tball/5223647-11u' },
+          { label: '12U (Age 12)', url: 'https://bedstuysluggersrbi.leagueapps.com/leagues/baseball_softball_tball/5223648-12u' },
+          { label: '14U (Ages 13–14)', url: 'https://bedstuysluggersrbi.leagueapps.com/leagues/baseball_softball_tball/5223649-14u' },
+          { label: '16U (Ages 15–16)', url: 'https://bedstuysluggersrbi.leagueapps.com/leagues/baseball_softball_tball/5223650-16u' }
+        ],
+        showWinterCta: true
       }
     };
 
@@ -813,6 +1194,22 @@
       });
 
       const p = agePrograms[band];
+      const divButtons = p.divisions.map(d => `
+        <a href="${d.url}" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-1.5 bg-[#D91B24] hover:bg-red-700 text-white font-bold px-4 py-2.5 rounded-xl text-xs no-underline transition shadow-xs">
+          <span>${d.label}</span>
+          <span>↗</span>
+        </a>
+      `).join('');
+
+      const winterCallout = p.showWinterCta ? `
+        <div class="p-3 rounded-xl bg-sky-50 border border-sky-200 text-xs text-[#0C2340] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <span>❄️ <strong>Prep before March 1 practices:</strong> Winter Performance Academy (Ages 6–16) is open now with free Dec bonus sessions!</span>
+          <button onclick="openWinterAcademy()" class="bg-[#0C2340] hover:bg-[#1559ED] text-white font-bold px-3.5 py-1.5 rounded-lg text-[11px] cursor-pointer border-0 shrink-0">
+            View Winter Academy →
+          </button>
+        </div>
+      ` : '';
+
       document.getElementById('program-detail-box').innerHTML = `
         <div class="space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
@@ -820,7 +1217,10 @@
               <span class="text-xs font-extrabold uppercase text-[#1559ED]">${p.badge}</span>
               <h3 class="text-lg sm:text-xl font-extrabold text-[#0C2340] m-0 mt-0.5">${p.title}</h3>
             </div>
-            <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800">Registration Open</span>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800">${p.savings} Early Bird</span>
+              <span class="text-xs font-bold text-[#324A6D]">Early Bird <strong class="text-[#D91B24] text-sm">${p.earlyBird}</strong> <span class="line-through text-slate-400">${p.regular}</span></span>
+            </div>
           </div>
 
           <p class="text-xs sm:text-sm text-[#324A6D] leading-relaxed m-0">${p.desc}</p>
@@ -834,28 +1234,183 @@
               </div>
             </div>
             <div class="p-3 rounded-xl bg-[#F3F5F8] border border-slate-200 flex flex-col justify-center">
-              <div class="text-slate-500 font-semibold">Practice &amp; Game Schedule</div>
+              <div class="text-slate-500 font-semibold">2027 Schedule &amp; Fields</div>
               <div class="font-bold text-[#0C2340] mt-0.5">📍 ${p.schedule}</div>
             </div>
           </div>
 
-          <div class="p-3 rounded-xl bg-blue-50 border border-blue-200 text-xs text-[#0C2340]">
-            <strong>✓ Uniform &amp; Equipment Included:</strong> ${p.included}
+          <!-- Direct Per-Division LeagueApps Registration Buttons -->
+          <div class="p-4 rounded-xl bg-[#F3F5F8] border border-slate-200 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="font-extrabold text-[#0C2340]">Select Your Exact Division to Register on LeagueApps:</span>
+              <span class="text-[11px] text-[#D91B24] font-bold">Early Bird ends Jan 31, 2027</span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${divButtons}
+            </div>
           </div>
 
-          <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-slate-200">
-            <div class="text-xs">
-              <span class="text-[#324A6D]">Season Tuition:</span>
-              <span class="font-extrabold text-[#0C2340] ml-1">${p.dues}</span>
+          <!-- Evaluations & High Competitive Travel Team Policy -->
+          <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200 text-xs text-[#0C2340] space-y-1.5">
+            <div><strong>📋 Evaluations &amp; Team Placement:</strong> All registered players participate in evaluations; team assignments are based on development, skill, and attendance commitment (friend/classmate placement is not guaranteed).</div>
+            <div><strong>🏆 High Competitive Travel Team:</strong> Available by tryout &amp; coach invitation. After registering, email <a href="mailto:admin@bedstuysluggers.org?subject=High%20Competitive%20Travel%20Team%20Interest%20-%202027" class="font-bold text-[#1559ED] underline">admin@bedstuysluggers.org</a> with your player's full name, age division, and interest note.</div>
+          </div>
+
+          ${winterCallout}
+
+          <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-slate-200 text-xs">
+            <a href="${SPRING_MAIN_URL}" target="_blank" rel="noopener" class="font-bold text-[#1559ED] hover:underline no-underline">
+              View Full Spring/Summer 2027 Program Details on LeagueApps ↗
+            </a>
+            <a href="mailto:admin@bedstuysluggers.org?subject=Question%20About%202027%20Spring%2FSummer%20Registration" class="bg-[#F3F5F8] hover:bg-slate-200 border border-slate-300 text-[#0C2340] font-bold px-4 py-2 rounded-xl text-xs no-underline text-center transition">
+              💬 Ask a Coach (admin@bedstuysluggers.org)
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
+    // 2B. INTERACTIVE WINTER PERFORMANCE ACADEMY SCHEDULE PLANNER
+    const winterAgeConfig = {
+      '7U9U': {
+        label: '7U–9U (Ages 7–9)',
+        note: 'All 5 programs fit together with zero conflicts! Choose 1 session day for Pitching, Catching, or Hitting ($199/session).',
+        options: [
+          { id: 'perf', name: '#1 Performance Academy (Core)', badge: 'Recommended #1', days: ['Tue', 'Thu'], time: '6–8 PM', location: 'Flatbush (911 Flatbush)', price: 399, hrsPerWk: 4, defaultOn: true, url: 'https://bedstuysluggersrbi.leagueapps.com/leagues/baseball_softball_tball/5253612-winter-baseball-performance-academy-20262027-----------view-program-details' },
+          { id: 'hit', name: 'Hitting Skill Clinic', badge: 'Mon or Fri', days: ['Mon'], time: '6–8 PM (or Fri)', location: 'Williamsburg (106 Manhattan)', price: 199, hrsPerWk: 2, defaultOn: true, url: 'https://bedstuysluggersrbi.leagueapps.com/leagues/baseball_softball/5253703-winter-baseball-performance-academy---hitting-skill-training' },
+          { id: 'pitch', name: 'Pitching Skill Clinic', badge: 'Wed or Sat AM', days: ['Wed'], time: '6–8 PM (or Sat 10–12)', location: 'Crown Heights (Troy Ave)', price: 199, hrsPerWk: 2, defaultOn: false, url: 'https://bedstuysluggersrbi.leagueapps.com/leagues/baseball_softball/5253645-winter-baseball-performance-academy---pitching-skill-training' },
+          { id: 'catch', name: 'Catching Skill Clinic', badge: 'Wed or Sat AM', days: ['Sat AM'], time: '10 AM–12 PM (or Wed)', location: 'Crown Heights (Troy Ave)', price: 199, hrsPerWk: 2, defaultOn: false, url: 'https://bedstuysluggersrbi.leagueapps.com/leagues/baseball_softball/5253684-winter-baseball-performance-academy---catching-skill-training' },
+          { id: 'infield', name: 'Infield Skill Clinic', badge: 'Sat PM + Bonus', days: ['Sat PM'], time: '1–3 PM', location: 'Bed-Stuy (MS 35)', price: 199, hrsPerWk: 2, defaultOn: false, url: 'https://bedstuysluggersrbi.leagueapps.com/leagues/baseball_softball_tball/5253717-winter-baseball-performance-academy---infield-skills-training' }
+        ]
+      },
+      '10U14U': {
+        label: '10U–14U (Ages 10–14)',
+        note: 'Older players get Mon/Fri for Pitching & Catching and Wed/Sat AM for Hitting—staggered cleanly around Tue/Thu Conditioning.',
+        options: [
+          { id: 'perf', name: '#1 Performance Academy (Core)', badge: 'Recommended #1', days: ['Tue', 'Thu'], time: '6–8 PM', location: 'Flatbush (911 Flatbush)', price: 399, hrsPerWk: 4, defaultOn: true, url: 'https://bedstuysluggersrbi.leagueapps.com/leagues/baseball_softball_tball/5253612-winter-baseball-performance-academy-20262027-----------view-program-details' },
+          { id: 'pitch', name: 'Pitching Skill Clinic', badge: 'Mon or Fri', days: ['Mon'], time: '6–8 PM (or Fri)', location: 'Crown Heights (Troy Ave)', price: 199, hrsPerWk: 2, defaultOn: true, url: 'https://bedstuysluggersrbi.leagueapps.com/leagues/baseball_softball/5253645-winter-baseball-performance-academy---pitching-skill-training' },
+          { id: 'hit', name: 'Hitting Skill Clinic', badge: 'Wed or Sat AM', days: ['Wed'], time: '6–8 PM (or Sat 10–12)', location: 'Williamsburg (106 Manhattan)', price: 199, hrsPerWk: 2, defaultOn: false, url: 'https://bedstuysluggersrbi.leagueapps.com/leagues/baseball_softball/5253703-winter-baseball-performance-academy---hitting-skill-training' },
+          { id: 'catch', name: 'Catching Skill Clinic', badge: 'Mon or Fri', days: ['Fri'], time: '6–8 PM (or Mon)', location: 'Crown Heights (Troy Ave)', price: 199, hrsPerWk: 2, defaultOn: false, url: 'https://bedstuysluggersrbi.leagueapps.com/leagues/baseball_softball/5253684-winter-baseball-performance-academy---catching-skill-training' },
+          { id: 'infield', name: 'Infield Skill Clinic', badge: 'Sat PM + Bonus', days: ['Sat PM'], time: '1–3 PM', location: 'Bed-Stuy (MS 35)', price: 199, hrsPerWk: 2, defaultOn: false, url: 'https://bedstuysluggersrbi.leagueapps.com/leagues/baseball_softball_tball/5253717-winter-baseball-performance-academy---infield-skills-training' }
+        ]
+      },
+      '15U16U': {
+        label: '15U–16U (Ages 15–16)',
+        note: 'High-school aged players can pair #1 Performance Academy (Tue/Thu) with Desi Relaford’s Infield Clinic (Sat 1–3 PM).',
+        options: [
+          { id: 'perf', name: '#1 Performance Academy (Core)', badge: 'Recommended #1', days: ['Tue', 'Thu'], time: '6–8 PM', location: 'Flatbush (911 Flatbush)', price: 399, hrsPerWk: 4, defaultOn: true, url: 'https://bedstuysluggersrbi.leagueapps.com/leagues/baseball_softball_tball/5253612-winter-baseball-performance-academy-20262027-----------view-program-details' },
+          { id: 'infield', name: 'Infield Skill Clinic', badge: 'Sat PM + Bonus', days: ['Sat PM'], time: '1–3 PM', location: 'Bed-Stuy (MS 35)', price: 199, hrsPerWk: 2, defaultOn: true, url: 'https://bedstuysluggersrbi.leagueapps.com/leagues/baseball_softball_tball/5253717-winter-baseball-performance-academy---infield-skills-training' }
+        ]
+      },
+      '6U': {
+        label: 'Age 6',
+        note: '6-year-olds are eligible for #1 Performance Academy (Ages 6–16). Contact admin@bedstuysluggers.org to confirm 7U–9U clinic eligibility.',
+        options: [
+          { id: 'perf', name: '#1 Performance Academy (Core)', badge: 'Recommended #1', days: ['Tue', 'Thu'], time: '6–8 PM', location: 'Flatbush (911 Flatbush)', price: 399, hrsPerWk: 4, defaultOn: true, url: 'https://bedstuysluggersrbi.leagueapps.com/leagues/baseball_softball_tball/5253612-winter-baseball-performance-academy-20262027-----------view-program-details' }
+        ]
+      }
+    };
+
+    let activeWinterAge = '7U9U';
+    let selectedWinterIds = new Set(['perf', 'hit']);
+
+    function selectWinterAge(ageKey) {
+      activeWinterAge = ageKey;
+      const cfg = winterAgeConfig[ageKey];
+      selectedWinterIds = new Set(cfg.options.filter(o => o.defaultOn).map(o => o.id));
+
+      document.querySelectorAll('.winter-age-btn').forEach(btn => {
+        if (btn.dataset.wage === ageKey) {
+          btn.className = 'winter-age-btn px-3.5 py-2 rounded-xl font-bold bg-[#0C2340] text-white cursor-pointer border-0';
+        } else {
+          btn.className = 'winter-age-btn px-3.5 py-2 rounded-xl font-semibold bg-white border border-slate-300 text-[#0C2340] cursor-pointer';
+        }
+      });
+
+      renderWinterPlanner();
+    }
+
+    function toggleWinterClinic(id) {
+      if (selectedWinterIds.has(id)) selectedWinterIds.delete(id);
+      else selectedWinterIds.add(id);
+      renderWinterPlanner();
+    }
+
+    function renderWinterPlanner() {
+      const cfg = winterAgeConfig[activeWinterAge];
+      const chosen = cfg.options.filter(o => selectedWinterIds.has(o.id));
+      const totalCost = chosen.reduce((sum, o) => sum + o.price, 0);
+      const totalHrs = chosen.reduce((sum, o) => sum + o.hrsPerWk, 0);
+
+      const slots = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat AM', 'Sat PM'];
+      const calendarHtml = slots.map(slot => {
+        const match = chosen.find(o => o.days.includes(slot));
+        if (match) {
+          const isCore = match.id === 'perf';
+          return `
+            <div class="rounded-xl p-2.5 border ${isCore ? 'bg-[#0C2340] text-white border-[#0C2340]' : 'bg-blue-50 text-[#0C2340] border-blue-200'}">
+              <div class="text-[10px] font-extrabold uppercase tracking-wider ${isCore ? 'text-sky-300' : 'text-[#1559ED]'}">${slot}</div>
+              <div class="text-xs font-extrabold leading-tight mt-0.5">${match.name.replace('#1 ', '').replace(' Skill Clinic', '')}</div>
+              <div class="text-[10px] ${isCore ? 'text-slate-300' : 'text-[#324A6D]'} mt-0.5">${match.time}</div>
             </div>
-            <div class="flex flex-col sm:flex-row gap-2">
-              <button onclick="alert('Opens a direct message form to the coach so prospective parents can get all their questions answered before paying on LeagueApps!')" class="bg-[#F3F5F8] hover:bg-slate-200 border border-slate-300 text-[#0C2340] font-bold px-4 py-2.5 rounded-xl text-xs cursor-pointer transition">
-                💬 Ask Coach a Question First
-              </button>
-              <a href="https://bedstuysluggersrbi.leagueapps.com/" target="_blank" rel="noopener" class="bg-[#D91B24] hover:bg-red-700 text-white font-bold px-5 py-2.5 rounded-xl text-xs no-underline text-center transition shadow-xs">
-                Register on LeagueApps ↗
-              </a>
+          `;
+        }
+        return `
+          <div class="rounded-xl p-2.5 border border-dashed border-slate-300 bg-white/60 text-slate-400">
+            <div class="text-[10px] font-bold uppercase tracking-wider">${slot}</div>
+            <div class="text-[11px] mt-1">Rest / Open</div>
+          </div>
+        `;
+      }).join('');
+
+      const togglesHtml = cfg.options.map(o => {
+        const isOn = selectedWinterIds.has(o.id);
+        return `
+          <button
+            type="button"
+            onclick="toggleWinterClinic('${o.id}')"
+            class="text-left p-3 rounded-xl border transition cursor-pointer flex items-center justify-between gap-2 ${isOn ? 'bg-white border-2 border-[#1559ED] shadow-xs' : 'bg-white/70 border-slate-200 opacity-75 hover:opacity-100'}"
+          >
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="font-extrabold text-xs text-[#0C2340]">${isOn ? '☑' : '☐'} ${o.name}</span>
+              </div>
+              <div class="text-[11px] text-[#324A6D] mt-0.5">${o.days.join(' & ')} · ${o.time} · ${o.location}</div>
             </div>
+            <span class="font-extrabold text-xs text-[#D91B24] shrink-0">$${o.price}</span>
+          </button>
+        `;
+      }).join('');
+
+      const regLinksHtml = chosen.length > 0
+        ? chosen.map(o => `
+            <a href="${o.url}" target="_blank" rel="noopener" class="bg-[#D91B24] hover:bg-red-700 text-white font-bold px-3.5 py-2 rounded-lg text-[11px] no-underline transition">
+              Register: ${o.name.replace('#1 ', '').replace(' Skill Clinic', '')} ↗
+            </a>
+          `).join('')
+        : `<span class="text-xs text-[#324A6D]">Select at least one program above to see direct LeagueApps registration links.</span>`;
+
+      document.getElementById('winter-planner-body').innerHTML = `
+        <div class="text-xs text-[#324A6D] bg-white border border-slate-200 rounded-xl px-3.5 py-2.5">
+          <strong>${cfg.label}:</strong> ${cfg.note}
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+          ${togglesHtml}
+        </div>
+        <div>
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-2">Your Weekly Rhythm (Mon–Sat)</div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
+            ${calendarHtml}
+          </div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-4 text-xs">
+            <div><span class="text-[#324A6D]">Selected:</span> <strong class="text-[#0C2340]">${chosen.length} program${chosen.length === 1 ? '' : 's'}</strong></div>
+            <div><span class="text-[#324A6D]">Weekly Training:</span> <strong class="text-[#0C2340]">${totalHrs} hrs/week</strong></div>
+            <div><span class="text-[#324A6D]">Estimated Total:</span> <strong class="text-[#D91B24] text-sm">$${totalCost}</strong></div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            ${regLinksHtml}
           </div>
         </div>
       `;
@@ -1237,7 +1792,8 @@
     }
 
     // Initialize all views
-    selectAgeBand('6U');
+    selectAgeBand('TB');
+    selectWinterAge('7U9U');
     filterGames('ALL');
     renderTradingCards();
     filterMerch('all');
