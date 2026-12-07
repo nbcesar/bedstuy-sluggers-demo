@@ -64,20 +64,23 @@
         </div>
       </button>
 
-      <!-- Desktop Navigation Pills -->
-      <nav class="hidden md:flex items-center gap-1 bg-[#F3F5F8] p-1.5 rounded-xl border border-slate-200/80 text-xs font-semibold">
-        <button onclick="switchPage('home')" data-nav="home" class="nav-btn px-4 py-2 rounded-lg bg-[#0C2340] text-white shadow-sm transition cursor-pointer">
-          Welcome &amp; Join
+      <!-- Desktop Navigation Pills (5-Audience Sitemap) -->
+      <nav class="hidden lg:flex items-center gap-1 bg-[#F3F5F8] p-1.5 rounded-xl border border-slate-200/80 text-xs font-semibold">
+        <button onclick="switchPage('home')" data-nav="home" class="nav-btn px-3.5 py-2 rounded-lg bg-[#0C2340] text-white shadow-sm transition cursor-pointer">
+          Programs &amp; Join
         </button>
-        <button onclick="switchPage('dugout')" data-nav="dugout" class="nav-btn px-4 py-2 rounded-lg text-[#324A6D] hover:text-[#0C2340] transition cursor-pointer flex items-center gap-1.5">
+        <button onclick="switchPage('dugout')" data-nav="dugout" class="nav-btn px-3.5 py-2 rounded-lg text-[#324A6D] hover:text-[#0C2340] transition cursor-pointer flex items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-emerald-500 live-dot"></span>
-          Game Day &amp; Scores
+          Game Day &amp; Families
         </button>
-        <button onclick="switchPage('coaches')" data-nav="coaches" class="nav-btn px-4 py-2 rounded-lg text-[#324A6D] hover:text-[#0C2340] transition cursor-pointer">
-          Our Coaches &amp; Story
+        <button onclick="switchPage('coaches')" data-nav="coaches" class="nav-btn px-3.5 py-2 rounded-lg text-[#324A6D] hover:text-[#0C2340] transition cursor-pointer">
+          Coaches &amp; Dev
         </button>
-        <button onclick="switchPage('shop')" data-nav="shop" class="nav-btn px-4 py-2 rounded-lg text-[#324A6D] hover:text-[#0C2340] transition cursor-pointer">
-          Sluggers Shop
+        <button onclick="switchPage('support')" data-nav="support" class="nav-btn px-3.5 py-2 rounded-lg text-[#324A6D] hover:text-[#0C2340] transition cursor-pointer">
+          Support Us
+        </button>
+        <button onclick="switchPage('shop')" data-nav="shop" class="nav-btn px-3.5 py-2 rounded-lg text-[#324A6D] hover:text-[#0C2340] transition cursor-pointer">
+          Shop
         </button>
       </nav>
 
@@ -393,6 +396,117 @@
       </div>
     </section>
 
+    <!-- 1E. PROSPECTIVE PARENT FAQ & INLINE "ASK A COACH" FORM -->
+    <section id="parent-faq" class="py-12 px-4 bg-[#F3F5F8] border-t border-slate-200">
+      <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- Left: Collapsible Parent FAQ -->
+        <div class="lg:col-span-7 space-y-4">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-widest text-[#1559ED]">New Family Essentials</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0C2340] m-0 mt-1">
+              Frequently Asked Questions
+            </h2>
+          </div>
+
+          <div class="space-y-2.5 text-xs sm:text-sm">
+            <details class="group bg-white border border-slate-200 rounded-xl p-4 shadow-2xs" open>
+              <summary class="font-extrabold text-[#0C2340] cursor-pointer list-none flex items-center justify-between gap-2">
+                <span>What gear do we need to buy vs. what's included?</span>
+                <span class="text-[#1559ED] font-bold group-open:rotate-45 transition-transform">+</span>
+              </summary>
+              <p class="text-xs text-[#324A6D] leading-relaxed mt-2.5 mb-0">
+                Registration includes your child's official <strong>MLB Nike RBI jersey, cap, pants, and socks</strong>, plus shared team bats, batting helmets, and catcher's gear. Families only need a baseball glove, cleats (or sneakers for Tee-Ball), and a water bottle. Check our <button onclick="switchPage('coaches')" class="text-[#1559ED] font-bold underline bg-transparent border-0 p-0 cursor-pointer">Coach Equipment List</button> for sizing tips.
+              </p>
+            </details>
+
+            <details class="group bg-white border border-slate-200 rounded-xl p-4 shadow-2xs">
+              <summary class="font-extrabold text-[#0C2340] cursor-pointer list-none flex items-center justify-between gap-2">
+                <span>How do player evaluations &amp; team assignments work?</span>
+                <span class="text-[#1559ED] font-bold group-open:rotate-45 transition-transform">+</span>
+              </summary>
+              <p class="text-xs text-[#324A6D] leading-relaxed mt-2.5 mb-0">
+                All registered Spring/Summer players participate in an evaluation so coaches can assess skill level, experience, and developmental needs. Placement is based on baseball development and family attendance commitment—playing alongside friends or classmates is not guaranteed.
+              </p>
+            </details>
+
+            <details class="group bg-white border border-slate-200 rounded-xl p-4 shadow-2xs">
+              <summary class="font-extrabold text-[#0C2340] cursor-pointer list-none flex items-center justify-between gap-2">
+                <span>Are scholarships or financial aid available?</span>
+                <span class="text-[#1559ED] font-bold group-open:rotate-45 transition-transform">+</span>
+              </summary>
+              <p class="text-xs text-[#324A6D] leading-relaxed mt-2.5 mb-0">
+                Yes! Bed-Stuy Sluggers is a 501(c)(3) nonprofit committed to keeping baseball accessible to every Central Brooklyn family. Reach out confidentially using the "Ask a Coach" form or email <strong>admin@bedstuysluggers.org</strong> before registering.
+              </p>
+            </details>
+
+            <details class="group bg-white border border-slate-200 rounded-xl p-4 shadow-2xs">
+              <summary class="font-extrabold text-[#0C2340] cursor-pointer list-none flex items-center justify-between gap-2">
+                <span>How do we try out for a High Competitive Travel Team?</span>
+                <span class="text-[#1559ED] font-bold group-open:rotate-45 transition-transform">+</span>
+              </summary>
+              <p class="text-xs text-[#324A6D] leading-relaxed mt-2.5 mb-0">
+                Complete your regular Spring/Summer division registration on LeagueApps first, then email <strong>admin@bedstuysluggers.org</strong> with your player's full name, age division, and a short note expressing interest. Tryout invitations and roster spots are decided by the team's head coach.
+              </p>
+            </details>
+
+            <details class="group bg-white border border-slate-200 rounded-xl p-4 shadow-2xs">
+              <summary class="font-extrabold text-[#0C2340] cursor-pointer list-none flex items-center justify-between gap-2">
+                <span>What happens on rainy Saturdays or field closures?</span>
+                <span class="text-[#1559ED] font-bold group-open:rotate-45 transition-transform">+</span>
+              </summary>
+              <p class="text-xs text-[#324A6D] leading-relaxed mt-2.5 mb-0">
+                Coaches update the live <strong>Von King Park Field Status</strong> pill at the top of this website and post immediately in your division's official WhatsApp group.
+              </p>
+            </details>
+          </div>
+        </div>
+
+        <!-- Right: Inline "Ask a Coach" Contact Form -->
+        <div class="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-widest text-[#D91B24]">Questions Before Registering?</span>
+            <h3 class="text-xl font-extrabold text-[#0C2340] m-0 mt-0.5">Ask a Coach</h3>
+            <p class="text-xs text-[#324A6D] m-0 mt-1">
+              Messages route directly to <strong>admin@bedstuysluggers.org</strong> and the right age-division coach.
+            </p>
+          </div>
+
+          <form onsubmit="submitAskCoach(event)" class="space-y-3 text-xs">
+            <div>
+              <label class="block font-bold text-[#0C2340] mb-1">Parent / Guardian Name</label>
+              <input type="text" id="ask-name" required placeholder="e.g. Jordan Rivera" class="w-full px-3 py-2 rounded-xl bg-[#F3F5F8] border border-slate-300 text-[#0C2340]" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block font-bold text-[#0C2340] mb-1">Email</label>
+                <input type="email" id="ask-email" required placeholder="you@email.com" class="w-full px-3 py-2 rounded-xl bg-[#F3F5F8] border border-slate-300 text-[#0C2340]" />
+              </div>
+              <div>
+                <label class="block font-bold text-[#0C2340] mb-1">Child's Age / Division</label>
+                <select id="ask-age" class="w-full px-3 py-2 rounded-xl bg-[#F3F5F8] border border-slate-300 text-[#0C2340]">
+                  <option>Tee-Ball 4U–5U</option>
+                  <option>6U Division</option>
+                  <option>7U–10U Kid Pitch</option>
+                  <option>11U–16U Senior / Travel</option>
+                  <option>Winter Performance Academy</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block font-bold text-[#0C2340] mb-1">Question</label>
+              <textarea id="ask-msg" rows="3" required placeholder="Ask about schedules, evaluations, financial aid, or which winter clinics fit best..." class="w-full px-3 py-2 rounded-xl bg-[#F3F5F8] border border-slate-300 text-[#0C2340]"></textarea>
+            </div>
+            <button type="submit" class="w-full bg-[#0C2340] hover:bg-[#1559ED] text-white font-extrabold py-2.5 px-4 rounded-xl text-xs cursor-pointer border-0 transition">
+              Send Question to Sluggers Staff →
+            </button>
+            <div id="ask-coach-status" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 font-semibold"></div>
+          </form>
+        </div>
+
+      </div>
+    </section>
+
   </main>
 
   <!-- =========================================================================
@@ -476,7 +590,7 @@
       </div>
     </section>
 
-    <!-- 2B-2. WINTER BASEBALL PERFORMANCE ACADEMY 2026/2027 HUB -->
+    <!-- 2B-2. 2026/2027 WINTER TRAINING PROGRAMS (OVERVIEW -> ALL 5 CLINICS -> BUILD YOUR SCHEDULE) -->
     <section id="winter-academy" class="py-12 px-4 bg-white border-b border-slate-200">
       <div class="max-w-6xl mx-auto space-y-8">
 
@@ -484,127 +598,179 @@
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div class="space-y-2 max-w-3xl">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-[#1559ED] text-xs font-extrabold uppercase tracking-wider">
-              ❄️ Winter 2026/2027 Extra Training • Registration Open
+              ❄️ 2026/2027 Winter Training • 5 Programs Open Now
             </div>
             <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0C2340] m-0">
-              Winter Baseball Performance Academy
+              Winter Baseball Training: 5 Programs &amp; Skill Clinics
             </h2>
             <p class="text-xs sm:text-sm text-[#324A6D] leading-relaxed m-0">
-              A holistic off-season workout plan to develop every player in all aspects of the game. <strong>To be clear, we do not expect any player to do all 5 programs.</strong> Our strong recommendation is that <strong>#1 Performance Academy</strong> is #1 in importance—then add as many skill clinics as your child's interest, time, and energy allow.
+              This winter we are offering <strong>5 separate programs</strong>—<strong>1 core physical conditioning academy</strong> plus <strong>4 optional position-specific skill clinics</strong> (Pitching, Catching, Hitting, and Infield). <strong>We do not expect any player to do all 5.</strong> Start with <strong>#1 Performance Academy</strong> as your foundation, then add clinics as your child's interest, time, and energy allow.
             </p>
           </div>
           <div class="bg-amber-50 border border-amber-300 rounded-2xl p-3.5 text-xs text-amber-950 shrink-0 max-w-sm">
             <div class="font-extrabold text-[#D91B24] uppercase tracking-wide text-[11px]">🎁 2 FREE December Bonus Sessions</div>
             <div class="mt-1 leading-snug">
-              <strong>Performance Academy:</strong> Thu Dec 10 &amp; 17<br />
-              <strong>Infield Clinic:</strong> Sat Dec 12 &amp; 19<br />
+              <strong>#1 Conditioning Academy:</strong> Thu Dec 10 &amp; 17<br />
+              <strong>#5 Infield Clinic:</strong> Sat Dec 12 &amp; 19<br />
               <span class="text-[11px] text-amber-800">Included at no extra cost for registered players.</span>
             </div>
           </div>
         </div>
 
-        <!-- #1 FLAGSHIP ANCHOR CARD: WINTER BASEBALL PERFORMANCE ACADEMY -->
-        <div class="rounded-2xl bg-[#0C2340] text-white p-6 sm:p-8 shadow-lg border-2 border-[#1559ED]/40">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-            <div class="lg:col-span-8 space-y-3.5">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="px-3 py-1 rounded-full bg-[#D91B24] text-white text-[11px] font-extrabold uppercase tracking-wider">
-                  ★ #1 Most Recommended Foundation
-                </span>
-                <span class="px-3 py-1 rounded-full bg-white/10 text-sky-200 text-[11px] font-bold">
-                  Ages 6–16 • 34 Hours of Training
-                </span>
-              </div>
-              <h3 class="text-xl sm:text-2xl font-extrabold m-0">
-                1. Winter Baseball Performance Academy
-              </h3>
-              <p class="text-xs sm:text-sm text-sky-200 font-semibold m-0">
-                Conditioning &amp; Movement for Power, Speed, and Explosion — Led by <strong>Wayne Morgan</strong> (Former NFL Player &amp; Syracuse University DB Standout)
-              </p>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-200 pt-1">
-                <div>✓ Increased core strength &amp; total-body athleticism</div>
-                <div>✓ Expanded flexibility &amp; range of motion</div>
-                <div>✓ Explosive movement development</div>
-                <div>✓ Acceleration, agility &amp; top-end speed</div>
-              </div>
-              <div class="flex flex-wrap gap-x-5 gap-y-1.5 pt-2 text-xs text-slate-200 border-t border-white/15">
-                <span>📅 <strong>Tue &amp; Thu, 6:00–8:00 PM</strong> (Jan 7 – Feb 25, 2027)</span>
-                <span>📍 <strong>911 Flatbush Ave</strong> (near Church Ave)</span>
-              </div>
+        <!-- STEP 1: WHAT'S OFFERED THIS WINTER — ALL 5 PROGRAMS AT A GLANCE -->
+        <div class="space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#1559ED]">Step 1 • Winter Overview</span>
+              <h3 class="text-lg font-extrabold text-[#0C2340] m-0">All 5 Winter Offerings at a Glance</h3>
             </div>
+            <a href="#winter-schedule-builder" class="text-xs font-extrabold text-[#D91B24] hover:underline no-underline">
+              Jump to Interactive Schedule Builder ↓
+            </a>
+          </div>
 
-            <div class="lg:col-span-4 bg-white/10 border border-white/15 rounded-2xl p-5 space-y-3 text-center">
-              <div class="text-xs uppercase tracking-wider text-sky-300 font-bold">34 Hours + 2 Free Dec Bonus Sessions</div>
-              <div class="text-3xl font-extrabold text-white">$399</div>
-              <div class="text-[11px] text-slate-300">Registration open thru Feb 9, 2027</div>
-              <a
-                href="https://bedstuysluggersrbi.leagueapps.com/leagues/baseball_softball_tball/5253612-winter-baseball-performance-academy-20262027-----------view-program-details"
-                target="_blank"
-                rel="noopener"
-                class="block w-full bg-[#D91B24] hover:bg-red-600 text-white font-extrabold py-3 px-4 rounded-xl text-xs no-underline transition shadow-md"
-              >
-                Register for Performance Academy ↗
-              </a>
-            </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+            <a href="#clinic-1" class="rounded-2xl bg-[#0C2340] text-white p-4 border-2 border-[#1559ED] shadow-sm no-underline hover:opacity-95 transition flex flex-col justify-between gap-2">
+              <div class="space-y-1">
+                <span class="inline-block px-2 py-0.5 rounded-full bg-[#D91B24] text-white text-[10px] font-extrabold uppercase">★ #1 Start Here</span>
+                <div class="font-extrabold text-sm leading-snug">1. Conditioning &amp; Movement</div>
+                <div class="text-[11px] text-sky-200">Wayne Morgan (NFL)</div>
+              </div>
+              <div class="pt-2 border-t border-white/15 space-y-0.5 text-[11px] text-slate-200">
+                <div>Tue &amp; Thu · 6–8 PM</div>
+                <div>Flatbush · Ages 6–16</div>
+                <div class="font-extrabold text-white text-sm pt-0.5">$399 <span class="text-[10px] font-normal text-sky-300">(34 hrs)</span></div>
+              </div>
+            </a>
+
+            <a href="#clinic-2" class="rounded-2xl bg-[#F3F5F8] hover:bg-blue-50/70 text-[#0C2340] p-4 border border-slate-200 no-underline transition flex flex-col justify-between gap-2">
+              <div class="space-y-1">
+                <span class="inline-block px-2 py-0.5 rounded-full bg-white border border-slate-200 text-[#1559ED] text-[10px] font-extrabold uppercase">Skill Clinic</span>
+                <div class="font-extrabold text-sm leading-snug">2. Pitching Clinic</div>
+                <div class="text-[11px] text-[#324A6D]">Daniel Herrera (MLB)</div>
+              </div>
+              <div class="pt-2 border-t border-slate-200 space-y-0.5 text-[11px] text-[#324A6D]">
+                <div>Mon/Fri or Wed/Sat</div>
+                <div>Crown Heights · 7U–14U</div>
+                <div class="font-extrabold text-[#D91B24] text-sm pt-0.5">$199 <span class="text-[10px] font-normal text-[#324A6D]">/ session</span></div>
+              </div>
+            </a>
+
+            <a href="#clinic-3" class="rounded-2xl bg-[#F3F5F8] hover:bg-blue-50/70 text-[#0C2340] p-4 border border-slate-200 no-underline transition flex flex-col justify-between gap-2">
+              <div class="space-y-1">
+                <span class="inline-block px-2 py-0.5 rounded-full bg-white border border-slate-200 text-[#1559ED] text-[10px] font-extrabold uppercase">Skill Clinic</span>
+                <div class="font-extrabold text-sm leading-snug">3. Catching Clinic</div>
+                <div class="text-[11px] text-[#324A6D]">Sluggers Coaching Staff</div>
+              </div>
+              <div class="pt-2 border-t border-slate-200 space-y-0.5 text-[11px] text-[#324A6D]">
+                <div>Mon/Fri or Wed/Sat</div>
+                <div>Crown Heights · 7U–14U</div>
+                <div class="font-extrabold text-[#D91B24] text-sm pt-0.5">$199 <span class="text-[10px] font-normal text-[#324A6D]">/ session</span></div>
+              </div>
+            </a>
+
+            <a href="#clinic-4" class="rounded-2xl bg-[#F3F5F8] hover:bg-blue-50/70 text-[#0C2340] p-4 border border-slate-200 no-underline transition flex flex-col justify-between gap-2">
+              <div class="space-y-1">
+                <span class="inline-block px-2 py-0.5 rounded-full bg-white border border-slate-200 text-[#1559ED] text-[10px] font-extrabold uppercase">Skill Clinic</span>
+                <div class="font-extrabold text-sm leading-snug">4. Hitting Clinic</div>
+                <div class="text-[11px] text-[#324A6D]">Sluggers Coaching Staff</div>
+              </div>
+              <div class="pt-2 border-t border-slate-200 space-y-0.5 text-[11px] text-[#324A6D]">
+                <div>Mon/Fri or Wed/Sat</div>
+                <div>Williamsburg · 7U–14U</div>
+                <div class="font-extrabold text-[#D91B24] text-sm pt-0.5">$199 <span class="text-[10px] font-normal text-[#324A6D]">/ session</span></div>
+              </div>
+            </a>
+
+            <a href="#clinic-5" class="rounded-2xl bg-[#F3F5F8] hover:bg-blue-50/70 text-[#0C2340] p-4 border border-slate-200 no-underline transition flex flex-col justify-between gap-2">
+              <div class="space-y-1">
+                <span class="inline-block px-2 py-0.5 rounded-full bg-white border border-slate-200 text-[#1559ED] text-[10px] font-extrabold uppercase">Skill Clinic</span>
+                <div class="font-extrabold text-sm leading-snug">5. Infield Clinic</div>
+                <div class="text-[11px] text-[#324A6D]">Desi Relaford (MLB)</div>
+              </div>
+              <div class="pt-2 border-t border-slate-200 space-y-0.5 text-[11px] text-[#324A6D]">
+                <div>Saturdays · 1–3 PM</div>
+                <div>Bed-Stuy MS 35 · 7–16</div>
+                <div class="font-extrabold text-[#D91B24] text-sm pt-0.5">$199 <span class="text-[10px] font-normal text-emerald-700">+2 Free Dec</span></div>
+              </div>
+            </a>
           </div>
         </div>
 
-        <!-- INTERACTIVE "BUILD YOUR CHILD'S WINTER SCHEDULE" PLANNER -->
-        <div class="rounded-2xl bg-[#F3F5F8] border border-slate-200 p-5 sm:p-6 space-y-5">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#1559ED]">Interactive Weekly Planner</span>
-              <h3 class="text-lg sm:text-xl font-extrabold text-[#0C2340] m-0 mt-0.5">
-                Build Your Child's Zero-Conflict Winter Schedule
-              </h3>
-              <p class="text-xs text-[#324A6D] m-0 mt-0.5">
-                Pick your child's age group below, then toggle clinics on/off to see how the week fits together and estimate tuition.
-              </p>
-            </div>
-            <!-- Age Selector Pills -->
-            <div class="flex flex-wrap gap-1.5 text-xs">
-              <button onclick="selectWinterAge('7U9U')" data-wage="7U9U" class="winter-age-btn px-3.5 py-2 rounded-xl font-bold bg-[#0C2340] text-white cursor-pointer border-0">7U–9U</button>
-              <button onclick="selectWinterAge('10U14U')" data-wage="10U14U" class="winter-age-btn px-3.5 py-2 rounded-xl font-semibold bg-white border border-slate-300 text-[#0C2340] cursor-pointer">10U–14U</button>
-              <button onclick="selectWinterAge('15U16U')" data-wage="15U16U" class="winter-age-btn px-3.5 py-2 rounded-xl font-semibold bg-white border border-slate-300 text-[#0C2340] cursor-pointer">15U–16U</button>
-              <button onclick="selectWinterAge('6U')" data-wage="6U" class="winter-age-btn px-3.5 py-2 rounded-xl font-semibold bg-white border border-slate-300 text-[#0C2340] cursor-pointer">Age 6</button>
+        <!-- STEP 2: FULL DETAILS, SCHEDULES & PRICING FOR EACH CLINIC -->
+        <div class="space-y-5">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#D91B24]">Step 2 • Schedules, Locations &amp; Pricing</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-[#0C2340] m-0 mt-0.5">
+              Detailed Breakdown of All 5 Winter Clinics
+            </h3>
+          </div>
+
+          <!-- #1 HIGHLIGHTED CORE CARD -->
+          <div id="clinic-1" class="rounded-2xl bg-[#0C2340] text-white p-6 sm:p-7 shadow-lg border-2 border-[#1559ED]/50">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+              <div class="lg:col-span-8 space-y-3">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-3 py-1 rounded-full bg-[#D91B24] text-white text-[11px] font-extrabold uppercase tracking-wider">
+                    ★ #1 Most Recommended Foundation
+                  </span>
+                  <span class="px-3 py-1 rounded-full bg-white/10 text-sky-200 text-[11px] font-bold">
+                    Ages 6–16 • 34 Hours of Training
+                  </span>
+                </div>
+                <h4 class="text-xl sm:text-2xl font-extrabold m-0">
+                  1. Winter Baseball Performance Academy (Conditioning &amp; Movement)
+                </h4>
+                <p class="text-xs sm:text-sm text-sky-200 font-semibold m-0">
+                  Power, Speed &amp; Explosion — Led by <strong>Wayne Morgan</strong> (Former NFL Player &amp; Syracuse University DB Standout)
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-slate-200 pt-1">
+                  <div>✓ Increased core strength &amp; total-body athleticism</div>
+                  <div>✓ Expanded flexibility &amp; range of motion</div>
+                  <div>✓ Explosive movement development</div>
+                  <div>✓ Acceleration, agility &amp; top-end speed</div>
+                </div>
+                <div class="flex flex-wrap gap-x-5 gap-y-1.5 pt-2 text-xs text-slate-200 border-t border-white/15">
+                  <span>📅 <strong>Tue &amp; Thu, 6:00–8:00 PM</strong> (Jan 7 – Feb 25, 2027)</span>
+                  <span>📍 <strong>911 Flatbush Ave</strong> (near Church Ave)</span>
+                </div>
+              </div>
+
+              <div class="lg:col-span-4 bg-white/10 border border-white/15 rounded-2xl p-5 space-y-3 text-center">
+                <div class="text-xs uppercase tracking-wider text-sky-300 font-bold">34 Hours + 2 Free Dec Bonus Sessions</div>
+                <div class="text-3xl font-extrabold text-white">$399</div>
+                <div class="text-[11px] text-slate-300">Registration open thru Feb 9, 2027</div>
+                <a
+                  href="https://bedstuysluggersrbi.leagueapps.com/leagues/baseball_softball_tball/5253612-winter-baseball-performance-academy-20262027-----------view-program-details"
+                  target="_blank"
+                  rel="noopener"
+                  class="block w-full bg-[#D91B24] hover:bg-red-600 text-white font-extrabold py-3 px-4 rounded-xl text-xs no-underline transition shadow-md"
+                >
+                  Register for #1 Conditioning ↗
+                </a>
+              </div>
             </div>
           </div>
 
-          <!-- Dynamic Weekly Grid + Summary Populated by JS -->
-          <div id="winter-planner-body" class="space-y-4">
-            <!-- Populated by JS -->
-          </div>
-        </div>
-
-        <!-- 4 OPTIONAL SKILL CLINICS (2x2 GRID) -->
-        <div>
-          <div class="mb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-            <div>
-              <span class="text-xs font-extrabold uppercase tracking-widest text-[#D91B24]">Optional Skill Clinics ($199 Each)</span>
-              <h3 class="text-xl sm:text-2xl font-extrabold text-[#0C2340] m-0 mt-0.5">
-                Mix &amp; Match Position-Specific Training
-              </h3>
-            </div>
-            <span class="text-xs text-[#324A6D]">All clinics run <strong>Jan 9/11 – Feb 27, 2027</strong></span>
-          </div>
-
+          <!-- #2, #3, #4, #5 OPTIONAL SKILL CLINICS (2x2 GRID) -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
             <!-- 2. Pitching Skill Clinic -->
-            <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs flex flex-col justify-between gap-4">
+            <div id="clinic-2" class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs flex flex-col justify-between gap-4">
               <div class="space-y-3">
                 <div class="flex items-start justify-between gap-2">
                   <div>
                     <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#1559ED]">Crown Heights • Troy Ave</span>
                     <h4 class="text-base sm:text-lg font-extrabold text-[#0C2340] m-0 mt-0.5">2. Pitching Skill Clinic</h4>
                   </div>
-                  <span class="text-sm font-extrabold text-[#D91B24] bg-red-50 px-2.5 py-1 rounded-lg shrink-0">$199</span>
+                  <span class="text-sm font-extrabold text-[#D91B24] bg-red-50 px-2.5 py-1 rounded-lg shrink-0">$199 / session</span>
                 </div>
                 <div class="p-2.5 rounded-xl bg-[#F3F5F8] text-xs text-[#0C2340]">
                   <strong>Instructor:</strong> Daniel Herrera (Former MLB Pitcher, 4-yr career incl. NY Mets) &amp; Sluggers coaches
                 </div>
                 <div class="text-xs text-[#324A6D] space-y-1">
-                  <div><strong>7U–9U:</strong> Wed 6–8 PM or Sat 10 AM–Noon</div>
-                  <div><strong>10U–14U:</strong> Mon 6–8 PM or Fri 6–8 PM</div>
+                  <div><strong>Dates:</strong> Jan 11 – Feb 27, 2027 (Reg. open thru Feb 6)</div>
+                  <div><strong>7U–9U:</strong> Wed 6–8 PM <em>or</em> Sat 10 AM–Noon</div>
+                  <div><strong>10U–14U:</strong> Mon 6–8 PM <em>or</em> Fri 6–8 PM</div>
                 </div>
                 <ul class="text-xs text-[#324A6D] space-y-1 pl-4 m-0">
                   <li>Arm care strength &amp; injury prevention</li>
@@ -623,21 +789,22 @@
             </div>
 
             <!-- 3. Catching Skill Clinic -->
-            <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs flex flex-col justify-between gap-4">
+            <div id="clinic-3" class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs flex flex-col justify-between gap-4">
               <div class="space-y-3">
                 <div class="flex items-start justify-between gap-2">
                   <div>
                     <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#1559ED]">Crown Heights • Troy Ave</span>
                     <h4 class="text-base sm:text-lg font-extrabold text-[#0C2340] m-0 mt-0.5">3. Catching Skill Clinic</h4>
                   </div>
-                  <span class="text-sm font-extrabold text-[#D91B24] bg-red-50 px-2.5 py-1 rounded-lg shrink-0">$199</span>
+                  <span class="text-sm font-extrabold text-[#D91B24] bg-red-50 px-2.5 py-1 rounded-lg shrink-0">$199 / session</span>
                 </div>
                 <div class="p-2.5 rounded-xl bg-[#F3F5F8] text-xs text-[#0C2340]">
                   <strong>Focus:</strong> Complete catching mechanics, defense, and game management
                 </div>
                 <div class="text-xs text-[#324A6D] space-y-1">
-                  <div><strong>7U–9U:</strong> Wed 6–8 PM or Sat 10 AM–Noon</div>
-                  <div><strong>10U–14U:</strong> Mon 6–8 PM or Fri 6–8 PM</div>
+                  <div><strong>Dates:</strong> Jan 11 – Feb 27, 2027 (Reg. open thru Feb 6)</div>
+                  <div><strong>7U–9U:</strong> Wed 6–8 PM <em>or</em> Sat 10 AM–Noon</div>
+                  <div><strong>10U–14U:</strong> Mon 6–8 PM <em>or</em> Fri 6–8 PM</div>
                 </div>
                 <ul class="text-xs text-[#324A6D] space-y-1 pl-4 m-0">
                   <li>Stances, pitch receiving &amp; pitch framing</li>
@@ -656,21 +823,22 @@
             </div>
 
             <!-- 4. Hitting Skill Clinic -->
-            <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs flex flex-col justify-between gap-4">
+            <div id="clinic-4" class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs flex flex-col justify-between gap-4">
               <div class="space-y-3">
                 <div class="flex items-start justify-between gap-2">
                   <div>
                     <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#1559ED]">Williamsburg • 106 Manhattan Ave</span>
                     <h4 class="text-base sm:text-lg font-extrabold text-[#0C2340] m-0 mt-0.5">4. Hitting Skill Clinic</h4>
                   </div>
-                  <span class="text-sm font-extrabold text-[#D91B24] bg-red-50 px-2.5 py-1 rounded-lg shrink-0">$199</span>
+                  <span class="text-sm font-extrabold text-[#D91B24] bg-red-50 px-2.5 py-1 rounded-lg shrink-0">$199 / session</span>
                 </div>
                 <div class="p-2.5 rounded-xl bg-[#F3F5F8] text-xs text-[#0C2340]">
                   <strong>Focus:</strong> More consistent contact, higher exit velocity &amp; plate approach
                 </div>
                 <div class="text-xs text-[#324A6D] space-y-1">
-                  <div><strong>7U–9U:</strong> Mon 6–8 PM or Fri 6–8 PM</div>
-                  <div><strong>10U–14U:</strong> Wed 6–8 PM or Sat 10 AM–Noon</div>
+                  <div><strong>Dates:</strong> Jan 11 – Feb 27, 2027 (Reg. open thru Feb 6)</div>
+                  <div><strong>7U–9U:</strong> Mon 6–8 PM <em>or</em> Fri 6–8 PM</div>
+                  <div><strong>10U–14U:</strong> Wed 6–8 PM <em>or</em> Sat 10 AM–Noon</div>
                 </div>
                 <ul class="text-xs text-[#324A6D] space-y-1 pl-4 m-0">
                   <li>Loading technique, timing &amp; controlling the forward move</li>
@@ -689,7 +857,7 @@
             </div>
 
             <!-- 5. Infield Skill Clinic -->
-            <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs flex flex-col justify-between gap-4">
+            <div id="clinic-5" class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs flex flex-col justify-between gap-4">
               <div class="space-y-3">
                 <div class="flex items-start justify-between gap-2">
                   <div>
@@ -720,6 +888,33 @@
                 Register for Infield Clinic ↗
               </a>
             </div>
+          </div>
+        </div>
+
+        <!-- STEP 3: INTERACTIVE "BUILD YOUR CHILD'S WINTER SCHEDULE" PLANNER -->
+        <div id="winter-schedule-builder" class="rounded-2xl bg-[#F3F5F8] border-2 border-[#1559ED]/25 p-5 sm:p-6 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#1559ED]">Step 3 • Interactive Weekly Planner</span>
+              <h3 class="text-lg sm:text-xl font-extrabold text-[#0C2340] m-0 mt-0.5">
+                Build Your Child's Zero-Conflict Winter Schedule
+              </h3>
+              <p class="text-xs text-[#324A6D] m-0 mt-0.5">
+                Pick your child's age group below, then toggle clinics on/off to see how the week fits together, estimate total cost, and register directly.
+              </p>
+            </div>
+            <!-- Age Selector Pills -->
+            <div class="flex flex-wrap gap-1.5 text-xs">
+              <button onclick="selectWinterAge('7U9U')" data-wage="7U9U" class="winter-age-btn px-3.5 py-2 rounded-xl font-bold bg-[#0C2340] text-white cursor-pointer border-0">7U–9U</button>
+              <button onclick="selectWinterAge('10U14U')" data-wage="10U14U" class="winter-age-btn px-3.5 py-2 rounded-xl font-semibold bg-white border border-slate-300 text-[#0C2340] cursor-pointer">10U–14U</button>
+              <button onclick="selectWinterAge('15U16U')" data-wage="15U16U" class="winter-age-btn px-3.5 py-2 rounded-xl font-semibold bg-white border border-slate-300 text-[#0C2340] cursor-pointer">15U–16U</button>
+              <button onclick="selectWinterAge('6U')" data-wage="6U" class="winter-age-btn px-3.5 py-2 rounded-xl font-semibold bg-white border border-slate-300 text-[#0C2340] cursor-pointer">Age 6</button>
+            </div>
+          </div>
+
+          <!-- Dynamic Weekly Grid + Summary Populated by JS -->
+          <div id="winter-planner-body" class="space-y-4">
+            <!-- Populated by JS -->
           </div>
         </div>
 
@@ -792,6 +987,96 @@
         <div id="cards-container" class="grid grid-cols-1 sm:grid-cols-3 gap-5">
           <!-- Populated by JS -->
         </div>
+      </div>
+    </section>
+
+    <!-- 2D. FAMILY HUB EXTRAS: WHATSAPP GROUPS, LOCATIONS / NEW INDOOR FACILITY & PLAYER DEV ARTICLES -->
+    <section id="family-hub-extras" class="py-12 px-4 bg-white border-t border-slate-200">
+      <div class="max-w-6xl mx-auto space-y-8">
+
+        <!-- Row 1: WhatsApp Division Groups + Locations & New Indoor Facility -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- WhatsApp & Social Channels -->
+          <div class="rounded-2xl border border-slate-200 bg-[#F3F5F8] p-6 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">Live Day-of-Game Comms</span>
+                <h3 class="text-lg sm:text-xl font-extrabold text-[#0C2340] m-0 mt-0.5">Official Division WhatsApp Groups</h3>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">Parent Verified</span>
+            </div>
+            <p class="text-xs text-[#324A6D] leading-relaxed m-0">
+              All weather updates, practice reminders, and carpool coordination happen inside our official division WhatsApp chats. To prevent spam bots, invite links are shared by your head coach once registered on LeagueApps.
+            </p>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div class="bg-white border border-slate-200 rounded-xl p-2.5 font-bold text-[#0C2340]">💬 Tee-Ball &amp; 6U Group</div>
+              <div class="bg-white border border-slate-200 rounded-xl p-2.5 font-bold text-[#0C2340]">💬 7U &amp; 8U Group</div>
+              <div class="bg-white border border-slate-200 rounded-xl p-2.5 font-bold text-[#0C2340]">💬 9U &amp; 10U Group</div>
+              <div class="bg-white border border-slate-200 rounded-xl p-2.5 font-bold text-[#0C2340]">💬 11U–16U Travel Group</div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <a href="mailto:admin@bedstuysluggers.org?subject=WhatsApp%20Division%20Group%20Invite%20Request" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-4 py-2 rounded-xl text-xs no-underline transition">
+                Request Division WhatsApp Link →
+              </a>
+              <a href="https://www.instagram.com/bedstuysluggers/" target="_blank" rel="noopener" class="bg-white hover:bg-slate-100 border border-slate-300 text-[#0C2340] font-bold px-3.5 py-2 rounded-xl text-xs no-underline transition">
+                @bedstuysluggers IG ↗
+              </a>
+            </div>
+          </div>
+
+          <!-- Locations & New Indoor Facility Hub -->
+          <div class="rounded-2xl border border-slate-200 bg-[#0C2340] text-white p-6 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-sky-300">Fields &amp; Facilities</span>
+                <h3 class="text-lg sm:text-xl font-extrabold m-0 mt-0.5">Home Diamonds &amp; Indoor Facility</h3>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30 text-[11px] font-bold">Indoor Hub Coming Soon</span>
+            </div>
+            <div class="space-y-2 text-xs text-slate-200">
+              <div class="p-2.5 rounded-xl bg-white/10 border border-white/10">
+                <strong class="text-white">⚾ Herbert Von King Park (Home):</strong> 670 Lafayette Ave (Lafayette &amp; Marcy Ave), Brooklyn, NY
+              </div>
+              <div class="p-2.5 rounded-xl bg-white/10 border border-white/10">
+                <strong class="text-white">❄️ Winter Training Locations:</strong> 911 Flatbush Ave (Conditioning) · Troy Ave Crown Heights (Pitching/Catching) · 106 Manhattan Ave Williamsburg (Hitting) · MS 35, 272 Macdonough St (Infield)
+              </div>
+              <div class="p-2.5 rounded-xl bg-[#1559ED]/25 border border-sky-400/30">
+                <strong class="text-sky-200">🏟️ New Sluggers Indoor Facility (/facility/):</strong> Dedicated batting cages, turf space, and LeagueApps cage booking launching soon!
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 2: Player Development Articles Strip -->
+        <div class="space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-widest text-[#1559ED]">Player Development Blog</span>
+              <h3 class="text-xl sm:text-2xl font-extrabold text-[#0C2340] m-0 mt-0.5">Off-Season &amp; Parent Sideline Guides</h3>
+            </div>
+            <button onclick="switchPage('coaches')" class="text-xs font-extrabold text-[#1559ED] hover:underline bg-transparent border-0 p-0 cursor-pointer self-start sm:self-auto">
+              Browse Full Coach Drill Library →
+            </button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            <article class="rounded-2xl border border-slate-200 bg-[#F3F5F8] p-5 space-y-2">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#D91B24]">Arm Care • Pitching</span>
+              <h4 class="text-sm font-extrabold text-[#0C2340] m-0">Why 10-Minute Warmups &amp; Recovery Matter More Than Radar Guns</h4>
+              <p class="text-[#324A6D] leading-relaxed m-0">How proper band work, hip mobility, and post-throwing recovery protect young arms while building sustainable velocity.</p>
+            </article>
+            <article class="rounded-2xl border border-slate-200 bg-[#F3F5F8] p-5 space-y-2">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#1559ED]">Athletics • Winter Prep</span>
+              <h4 class="text-sm font-extrabold text-[#0C2340] m-0">The Best Baseball Players Are Simply the Best Athletes</h4>
+              <p class="text-[#324A6D] leading-relaxed m-0">Why Coach Wayne Morgan's speed, balance, and core explosion training is our #1 winter foundation before spring swings begin.</p>
+            </article>
+            <article class="rounded-2xl border border-slate-200 bg-[#F3F5F8] p-5 space-y-2">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700]">Parents • Sideline Culture</span>
+              <h4 class="text-sm font-extrabold text-[#0C2340] m-0">The 3 Best Things to Say on the Walk Home from Von King Park</h4>
+              <p class="text-[#324A6D] leading-relaxed m-0">Building confidence, accountability, and joy—let coaches handle mechanics while parents fuel hustle and love of the game.</p>
+            </article>
+          </div>
+        </div>
+
       </div>
     </section>
 
@@ -955,6 +1240,291 @@
           </div>
         </div>
 
+        <!-- COACH & PLAYER DEVELOPMENT RESOURCES HUB (SITE_PLAN C1–C4) -->
+        <div id="coach-dev-resources" class="space-y-6">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-widest text-[#D91B24]">Coaches &amp; Player Development Hub</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0C2340] m-0 mt-1">
+              Drills, Rulebooks, Equipment &amp; Media
+            </h2>
+            <p class="text-xs sm:text-sm text-[#324A6D] m-0 mt-1">
+              Everything coaches, players, and parents need to practice at home and stay aligned with our Google Drive playbooks—zero double-entry.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- C2: Google Drive Drill Catalogs & Practice Plans -->
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#1559ED]">Synced from Google Drive</span>
+                  <h3 class="text-lg font-extrabold text-[#0C2340] m-0 mt-0.5">📁 Drill Catalogs &amp; Practice Plans</h3>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-blue-50 text-[#1559ED] text-[11px] font-bold">Drive Library</span>
+              </div>
+              <p class="text-xs text-[#324A6D] m-0 leading-relaxed">
+                Coaches maintain all drill videos and 90-minute practice templates inside our shared Google Drive—updates appear here automatically.
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                <a href="mailto:admin@bedstuysluggers.org?subject=Google%20Drive%20Drill%20Library%20Access" class="p-3 rounded-xl bg-[#F3F5F8] hover:bg-blue-50 border border-slate-200 no-underline text-[#0C2340] transition">
+                  <div class="font-extrabold">🏏 Hitting &amp; Tee Drills</div>
+                  <div class="text-[11px] text-[#324A6D] mt-0.5">Loading, timing &amp; two-strike approach</div>
+                </a>
+                <a href="mailto:admin@bedstuysluggers.org?subject=Google%20Drive%20Drill%20Library%20Access" class="p-3 rounded-xl bg-[#F3F5F8] hover:bg-blue-50 border border-slate-200 no-underline text-[#0C2340] transition">
+                  <div class="font-extrabold">🔥 Pitching &amp; Arm Care</div>
+                  <div class="text-[11px] text-[#324A6D] mt-0.5">Warmups, J-bands &amp; pitch count charts</div>
+                </a>
+                <a href="mailto:admin@bedstuysluggers.org?subject=Google%20Drive%20Drill%20Library%20Access" class="p-3 rounded-xl bg-[#F3F5F8] hover:bg-blue-50 border border-slate-200 no-underline text-[#0C2340] transition">
+                  <div class="font-extrabold">🧤 Infield, Outfield &amp; Catching</div>
+                  <div class="text-[11px] text-[#324A6D] mt-0.5">Footwork, short hops, framing &amp; cutoffs</div>
+                </a>
+                <a href="mailto:admin@bedstuysluggers.org?subject=Google%20Drive%20Drill%20Library%20Access" class="p-3 rounded-xl bg-[#F3F5F8] hover:bg-blue-50 border border-slate-200 no-underline text-[#0C2340] transition">
+                  <div class="font-extrabold">📋 90-Min Practice Templates</div>
+                  <div class="text-[11px] text-[#324A6D] mt-0.5">Station rotations for 4U–16U</div>
+                </a>
+              </div>
+            </div>
+
+            <!-- C1: Rulebooks & Coach-Recommended Equipment Checklist -->
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs space-y-4">
+              <div>
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#D91B24]">Official Guidelines &amp; Gear</span>
+                <h3 class="text-lg font-extrabold text-[#0C2340] m-0 mt-0.5">📖 Rulebooks &amp; Equipment Checklist</h3>
+              </div>
+              <div class="space-y-2 text-xs">
+                <div class="p-3 rounded-xl bg-[#F3F5F8] border border-slate-200 flex items-center justify-between gap-2">
+                  <div>
+                    <div class="font-extrabold text-[#0C2340]">Bed-Stuy Sluggers Division Rules (4U–16U)</div>
+                    <div class="text-[11px] text-[#324A6D]">Pitch counts, time limits &amp; sportsmanship code</div>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 font-bold text-[#0C2340] shrink-0">PDF</span>
+                </div>
+                <a href="https://img.mlbstatic.com/mlb-images/image/upload/mlb/wtywr7rkdgqa5pkqis4l.pdf" target="_blank" rel="noopener" class="p-3 rounded-xl bg-[#F3F5F8] hover:bg-blue-50 border border-slate-200 flex items-center justify-between gap-2 no-underline transition">
+                  <div>
+                    <div class="font-extrabold text-[#0C2340]">Official MLB Baseball Rules</div>
+                    <div class="text-[11px] text-[#324A6D]">Reference guide for 10U–16U coaches &amp; umpires</div>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-lg bg-[#1559ED] text-white font-bold shrink-0">Open ↗</span>
+                </a>
+              </div>
+              <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200 text-xs text-[#0C2340] space-y-1">
+                <div class="font-extrabold">🎒 Coach-Recommended Player Gear Checklist:</div>
+                <div class="text-[#324A6D] leading-relaxed">
+                  <strong>Included:</strong> Jersey, cap, pants, socks + shared bats/helmets/catcher gear.<br />
+                  <strong>Bring from home:</strong> Broken-in glove (9–10.5" for 4U–8U; 11–12" for 9U+), rubber molded cleats (no metal until 14U+), athletic cup (7U+), and water bottle.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- C3 & C4: Parent Action Photo Upload + Phase 4 Coach Portal Login Preview -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- C3: Action Photo Gallery + Parent Upload -->
+            <div class="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-6 shadow-xs space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700">Community Media Gallery</span>
+                  <h3 class="text-lg font-extrabold text-[#0C2340] m-0 mt-0.5">📸 Action Photos &amp; Parent Uploads</h3>
+                </div>
+                <button onclick="document.getElementById('photo-upload-box').classList.toggle('hidden')" class="bg-[#0C2340] hover:bg-[#1559ED] text-white font-bold px-3.5 py-2 rounded-xl text-xs cursor-pointer border-0 self-start sm:self-auto">
+                  + Parents: Submit Game Photos
+                </button>
+              </div>
+              <div id="photo-upload-box" class="hidden p-4 rounded-xl bg-[#F3F5F8] border border-slate-300 space-y-2.5 text-xs">
+                <div class="font-extrabold text-[#0C2340]">Upload Weekend Game Photos to Moderated Sluggers Drive</div>
+                <form onsubmit="submitParentPhoto(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <input type="text" required placeholder="Your Name &amp; Division (e.g. 9U)" class="px-3 py-2 rounded-lg bg-white border border-slate-300 text-[#0C2340]" />
+                  <input type="text" required placeholder="Game Date / Opponent" class="px-3 py-2 rounded-lg bg-white border border-slate-300 text-[#0C2340]" />
+                  <div class="sm:col-span-2 flex flex-col sm:flex-row gap-2">
+                    <input type="file" accept="image/*,video/*" class="flex-1 text-xs bg-white border border-slate-300 rounded-lg p-1.5" />
+                    <button type="submit" class="bg-[#D91B24] text-white font-bold px-4 py-2 rounded-lg cursor-pointer border-0">Submit to Gallery</button>
+                  </div>
+                </form>
+                <div id="photo-upload-status" class="hidden text-emerald-700 font-bold"></div>
+              </div>
+              <div class="grid grid-cols-3 gap-2.5">
+                <img src="https://www.bedstuysluggers.org/wp-content/uploads/2025/06/c9ca91bd-95c8-4a95-b6f8-f2e4a9e141ad.jpg" alt="Sluggers action 1" class="w-full h-28 object-cover rounded-xl" />
+                <img src="https://www.bedstuysluggers.org/wp-content/uploads/2025/06/312e2054-b66c-4b60-bf25-d7991654d32c.jpg" alt="Sluggers action 2" class="w-full h-28 object-cover rounded-xl" />
+                <img src="https://www.bedstuysluggers.org/wp-content/uploads/2025/06/36c82d36-09e0-4b4b-8f80-87182c730248.jpg" alt="Sluggers action 3" class="w-full h-28 object-cover rounded-xl" />
+              </div>
+            </div>
+
+            <!-- C4: Phase 4 Coach Portal Login Preview -->
+            <div class="lg:col-span-5 rounded-2xl bg-[#0C2340] text-white p-6 shadow-md flex flex-col justify-between gap-4">
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-sky-300">Phase 4 Web App</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-sky-200 text-[10px] font-bold">coaches.bedstuysluggers.org</span>
+                </div>
+                <h3 class="text-lg font-extrabold m-0">🔐 Coach Portal &amp; Evaluations</h3>
+                <p class="text-xs text-slate-200 leading-relaxed m-0">
+                  Our upcoming mobile-friendly web app for Bed-Stuy Sluggers coaches: sync LeagueApps rosters, score tryouts &amp; player evaluations live at Von King Park, and track player growth year-over-year.
+                </p>
+              </div>
+              <button
+                onclick="alert('Phase 4 Coach Portal (coaches.bedstuysluggers.org) — Secure coach login for live mobile tryout evaluations & LeagueApps roster sync.')"
+                class="w-full bg-[#1559ED] hover:bg-blue-600 text-white font-extrabold py-2.5 px-4 rounded-xl text-xs cursor-pointer border-0 transition"
+              >
+                🔐 Coach Portal Login (Preview)
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       PAGE 4: SUPPORT US (DONORS, SPONSORS & COMMUNITY IMPACT — 501(c)(3))
+       ========================================================================= -->
+  <main id="page-support" class="page-view hidden">
+    <section class="py-10 px-4 bg-[#F3F5F8] min-h-[75vh]">
+      <div class="max-w-6xl mx-auto space-y-8">
+
+        <!-- Support Hero + Impact Stats -->
+        <div class="rounded-2xl bg-[#0C2340] text-white p-6 sm:p-10 shadow-lg grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-sky-200 text-xs font-extrabold uppercase tracking-wider">
+              🤝 501(c)(3) Nonprofit • EIN 46-5241276
+            </span>
+            <h1 class="text-2xl sm:text-4xl font-extrabold m-0 leading-tight">
+              Invest in Central Brooklyn Youth—On and Off the Diamond.
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed m-0">
+              Since 2014, the volunteer-led <strong>Bed-Stuy Sluggers Baseball League Inc.</strong> has given Brooklyn kids ages 4–16 a safe, joyful place to learn baseball, discipline, and leadership at Herbert Von King Park. Every dollar funds <strong>player scholarships, full MLB Nike RBI uniforms, field gear, and indoor winter training</strong>.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-1">
+              <a href="mailto:admin@bedstuysluggers.org?subject=501(c)(3)%20Donation%20to%20Bed-Stuy%20Sluggers" class="bg-[#D91B24] hover:bg-red-600 text-white font-extrabold px-5 py-3 rounded-xl text-xs no-underline transition shadow-md">
+                ❤️ Make a Tax-Deductible Donation →
+              </a>
+              <a href="#sponsor-inquiry" class="bg-white/15 hover:bg-white/25 text-white font-bold px-5 py-3 rounded-xl text-xs no-underline border border-white/25 transition">
+                Become a Local Sponsor ↓
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 grid grid-cols-2 gap-3 text-center">
+            <div class="bg-white/10 border border-white/15 rounded-2xl p-4">
+              <div class="text-2xl sm:text-3xl font-extrabold text-sky-300">Est. 2014</div>
+              <div class="text-[11px] text-slate-200 mt-1">Serving Bed-Stuy &amp; Central Brooklyn</div>
+            </div>
+            <div class="bg-white/10 border border-white/15 rounded-2xl p-4">
+              <div class="text-2xl sm:text-3xl font-extrabold text-white">Ages 4–16</div>
+              <div class="text-[11px] text-slate-200 mt-1">11 Nike RBI Divisions + Winter Academy</div>
+            </div>
+            <div class="bg-white/10 border border-white/15 rounded-2xl p-4">
+              <div class="text-2xl sm:text-3xl font-extrabold text-emerald-300">100%</div>
+              <div class="text-[11px] text-slate-200 mt-1">Volunteer-Led 501(c)(3) Nonprofit</div>
+            </div>
+            <div class="bg-white/10 border border-white/15 rounded-2xl p-4">
+              <div class="text-2xl sm:text-3xl font-extrabold text-amber-300">NFL &amp; MLB</div>
+              <div class="text-[11px] text-slate-200 mt-1">Pro Mentors &amp; Winter Instructors</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Player & Community Impact Stories -->
+        <div class="space-y-4">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-widest text-[#1559ED]">Why Your Gift Matters</span>
+            <h2 class="text-2xl font-extrabold text-[#0C2340] m-0 mt-0.5">Stories from Herbert Von King Park</h2>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-xs">
+            <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs">
+              <img src="https://www.bedstuysluggers.org/wp-content/uploads/2023/12/Bedstuysluggers_All_Stars-1024x769.jpg" alt="Sluggers All Stars" class="w-full h-44 object-cover" />
+              <div class="p-5 space-y-1.5">
+                <span class="text-[10px] font-extrabold uppercase text-[#D91B24]">Registration Scholarships</span>
+                <h3 class="text-sm font-extrabold text-[#0C2340] m-0">No Child Turned Away</h3>
+                <p class="text-[#324A6D] leading-relaxed m-0">Donor gifts cover tuition, uniforms, and winter clinic fees so every kid in Bedford-Stuyvesant can step onto the field regardless of family budget.</p>
+              </div>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs">
+              <img src="https://www.bedstuysluggers.org/wp-content/uploads/2024/10/PHOTO-2024-09-15-14-29-19-3-600x600.jpg" alt="Player caring for Von King Park" class="w-full h-44 object-cover" />
+              <div class="p-5 space-y-1.5">
+                <span class="text-[10px] font-extrabold uppercase text-emerald-700">Community Stewardship</span>
+                <h3 class="text-sm font-extrabold text-[#0C2340] m-0">Pride in Our Neighborhood</h3>
+                <p class="text-[#324A6D] leading-relaxed m-0">From raking the Von King diamond after every game to mentoring younger Tee-Ballers, our players grow into leaders across Brooklyn high schools and colleges.</p>
+              </div>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs">
+              <img src="https://www.bedstuysluggers.org/wp-content/uploads/2025/06/2952b7d8-5843-43c4-b9e8-314de21d3e26.jpg" alt="Sluggers teammates" class="w-full h-44 object-cover" />
+              <div class="p-5 space-y-1.5">
+                <span class="text-[10px] font-extrabold uppercase text-[#1559ED]">Year-Round Development</span>
+                <h3 class="text-sm font-extrabold text-[#0C2340] m-0">Access to Pro-Level Coaching</h3>
+                <p class="text-[#324A6D] leading-relaxed m-0">Sponsorships help bring former NFL and MLB mentors—Wayne Morgan, Daniel Herrera, and Desi Relaford—directly to Central Brooklyn families.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sponsorship Tiers + Inline Donor/Sponsor Inquiry Form -->
+        <div id="sponsor-inquiry" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-7 space-y-4">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-widest text-[#D91B24]">Partner With Us</span>
+              <h2 class="text-2xl font-extrabold text-[#0C2340] m-0 mt-0.5">Sponsorship &amp; Giving Opportunities</h2>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+              <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-2 shadow-xs">
+                <div class="text-[11px] font-extrabold uppercase text-[#1559ED]">Single • $500</div>
+                <div class="text-base font-extrabold text-[#0C2340]">Scholarship Patron</div>
+                <p class="text-[#324A6D] m-0 leading-relaxed">Funds a full Tee-Ball/6U season or Winter Performance Academy scholarship + website recognition.</p>
+              </div>
+              <div class="bg-white border-2 border-[#0C2340] rounded-2xl p-5 space-y-2 shadow-sm">
+                <div class="text-[11px] font-extrabold uppercase text-[#D91B24]">Double • $1,500</div>
+                <div class="text-base font-extrabold text-[#0C2340]">Von King Field Sponsor</div>
+                <p class="text-[#324A6D] m-0 leading-relaxed">Outfield banner at Herbert Von King Park all season + logo on our website &amp; Instagram shoutouts.</p>
+              </div>
+              <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-2 shadow-xs">
+                <div class="text-[11px] font-extrabold uppercase text-emerald-700">Grand Slam • $3,500+</div>
+                <div class="text-base font-extrabold text-[#0C2340]">Division &amp; Facility Partner</div>
+                <p class="text-[#324A6D] m-0 leading-relaxed">Supports an entire age division's gear &amp; indoor training + premier recognition at our Annual Fall Gala.</p>
+              </div>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 text-xs">
+              <span class="text-[#324A6D]"><strong>501(c)(3) Tax-Deductible:</strong> EIN <code>46-5241276</code> • Official receipts issued for all gifts.</span>
+              <button onclick="switchPage('shop')" class="text-[#1559ED] font-extrabold hover:underline bg-transparent border-0 p-0 cursor-pointer">
+                Or support via Sluggers Merch Shop →
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-widest text-[#1559ED]">Connect With Leadership</span>
+              <h3 class="text-xl font-extrabold text-[#0C2340] m-0 mt-0.5">Donor &amp; Sponsor Inquiry</h3>
+            </div>
+            <form onsubmit="submitSponsorForm(event)" class="space-y-3 text-xs">
+              <div>
+                <label class="block font-bold text-[#0C2340] mb-1">Your Name / Organization</label>
+                <input type="text" id="sponsor-name" required placeholder="e.g. Brooklyn Community Bank" class="w-full px-3 py-2 rounded-xl bg-[#F3F5F8] border border-slate-300 text-[#0C2340]" />
+              </div>
+              <div>
+                <label class="block font-bold text-[#0C2340] mb-1">Email</label>
+                <input type="email" id="sponsor-email" required placeholder="you@company.org" class="w-full px-3 py-2 rounded-xl bg-[#F3F5F8] border border-slate-300 text-[#0C2340]" />
+              </div>
+              <div>
+                <label class="block font-bold text-[#0C2340] mb-1">Interest</label>
+                <select id="sponsor-tier" class="w-full px-3 py-2 rounded-xl bg-[#F3F5F8] border border-slate-300 text-[#0C2340]">
+                  <option>Player Scholarship Donation</option>
+                  <option>Von King Field Banner Sponsor ($1,500)</option>
+                  <option>Division / Indoor Facility Partner ($3,500+)</option>
+                  <option>In-Kind Equipment or Community Event Partner</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-bold text-[#0C2340] mb-1">Notes</label>
+                <textarea id="sponsor-msg" rows="2" placeholder="Tell us how you'd like to support the Bed-Stuy Sluggers..." class="w-full px-3 py-2 rounded-xl bg-[#F3F5F8] border border-slate-300 text-[#0C2340]"></textarea>
+              </div>
+              <button type="submit" class="w-full bg-[#D91B24] hover:bg-red-700 text-white font-extrabold py-2.5 px-4 rounded-xl text-xs cursor-pointer border-0 transition">
+                Send Sponsor / Donor Inquiry →
+              </button>
+              <div id="sponsor-form-status" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 font-semibold"></div>
+            </form>
+          </div>
+        </div>
+
       </div>
     </section>
   </main>
@@ -1017,25 +1587,29 @@
   </footer>
 
   <!-- =========================================================
-       MOBILE BOTTOM NAVIGATION BAR (CLEAN WHITE & NAVY)
+       MOBILE BOTTOM NAVIGATION BAR (5-TAB SITEMAP)
        ========================================================= -->
-  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 shadow-lg px-2 py-1.5 grid grid-cols-4 gap-1 text-xs">
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 shadow-lg px-1.5 py-1.5 grid grid-cols-5 gap-1 text-xs">
     <button onclick="switchPage('home')" data-mnav="home" class="mnav-btn flex flex-col items-center justify-center py-1 rounded-lg text-[#0C2340] font-extrabold bg-[#F3F5F8] cursor-pointer border-0">
       <span>🏠</span>
-      <span class="mt-0.5 text-[11px]">Welcome</span>
+      <span class="mt-0.5 text-[10px]">Join</span>
     </button>
     <button onclick="switchPage('dugout')" data-mnav="dugout" class="mnav-btn flex flex-col items-center justify-center py-1 rounded-lg text-[#324A6D] font-semibold bg-transparent cursor-pointer border-0 relative">
       <span>⚾</span>
-      <span class="mt-0.5 text-[11px]">Game Day</span>
-      <span class="w-2 h-2 rounded-full bg-emerald-500 live-dot absolute top-1 right-5"></span>
+      <span class="mt-0.5 text-[10px]">Game Day</span>
+      <span class="w-2 h-2 rounded-full bg-emerald-500 live-dot absolute top-1 right-3"></span>
     </button>
     <button onclick="switchPage('coaches')" data-mnav="coaches" class="mnav-btn flex flex-col items-center justify-center py-1 rounded-lg text-[#324A6D] font-semibold bg-transparent cursor-pointer border-0">
       <span>🧢</span>
-      <span class="mt-0.5 text-[11px]">Coaches</span>
+      <span class="mt-0.5 text-[10px]">Coaches</span>
+    </button>
+    <button onclick="switchPage('support')" data-mnav="support" class="mnav-btn flex flex-col items-center justify-center py-1 rounded-lg text-[#324A6D] font-semibold bg-transparent cursor-pointer border-0">
+      <span>🤝</span>
+      <span class="mt-0.5 text-[10px]">Support</span>
     </button>
     <button onclick="switchPage('shop')" data-mnav="shop" class="mnav-btn flex flex-col items-center justify-center py-1 rounded-lg text-[#324A6D] font-semibold bg-transparent cursor-pointer border-0">
       <span>👕</span>
-      <span class="mt-0.5 text-[11px]">Shop</span>
+      <span class="mt-0.5 text-[10px]">Shop</span>
     </button>
   </nav>
 
@@ -1085,9 +1659,9 @@
       // Desktop Nav Highlight
       document.querySelectorAll('.nav-btn').forEach(btn => {
         if (btn.dataset.nav === pageId) {
-          btn.className = 'nav-btn px-4 py-2 rounded-lg bg-[#0C2340] text-white shadow-sm transition cursor-pointer flex items-center gap-1.5';
+          btn.className = 'nav-btn px-3.5 py-2 rounded-lg bg-[#0C2340] text-white shadow-sm transition cursor-pointer flex items-center gap-1.5';
         } else {
-          btn.className = 'nav-btn px-4 py-2 rounded-lg text-[#324A6D] hover:text-[#0C2340] transition cursor-pointer flex items-center gap-1.5';
+          btn.className = 'nav-btn px-3.5 py-2 rounded-lg text-[#324A6D] hover:text-[#0C2340] transition cursor-pointer flex items-center gap-1.5';
         }
       });
 
@@ -1101,6 +1675,34 @@
       });
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function submitAskCoach(e) {
+      e.preventDefault();
+      const name = document.getElementById('ask-name').value;
+      const age = document.getElementById('ask-age').value;
+      const box = document.getElementById('ask-coach-status');
+      box.textContent = `✓ Thanks, ${name}! Your question for ${age} is queued for admin@bedstuysluggers.org (demo confirmation).`;
+      box.classList.remove('hidden');
+      e.target.reset();
+    }
+
+    function submitParentPhoto(e) {
+      e.preventDefault();
+      const box = document.getElementById('photo-upload-status');
+      box.textContent = '✓ Photo submitted to the moderated Sluggers Google Drive folder for review!';
+      box.classList.remove('hidden');
+      e.target.reset();
+    }
+
+    function submitSponsorForm(e) {
+      e.preventDefault();
+      const name = document.getElementById('sponsor-name').value;
+      const tier = document.getElementById('sponsor-tier').value;
+      const box = document.getElementById('sponsor-form-status');
+      box.textContent = `✓ Thank you, ${name}! Your "${tier}" inquiry has been routed to admin@bedstuysluggers.org (demo confirmation).`;
+      box.classList.remove('hidden');
+      e.target.reset();
     }
 
     function openWinterAcademy() {
