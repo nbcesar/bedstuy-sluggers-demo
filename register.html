@@ -504,54 +504,119 @@
 
     window.addEventListener('hashchange', syncSeasonFromHash);
 
-    // WINTER SCHEDULE BUILDER
+    // WINTER SCHEDULE BUILDER (WITH PER-CLINIC DAY PICKER & CONFLICT DETECTION)
+    const URL_PERF = 'https://bedstuysluggersrbi.leagueapps.com/leagues/baseball_softball_tball/5253612-winter-baseball-performance-academy-20262027-----------view-program-details';
+    const URL_PITCH = 'https://bedstuysluggersrbi.leagueapps.com/leagues/baseball_softball/5253645-winter-baseball-performance-academy---pitching-skill-training';
+    const URL_CATCH = 'https://bedstuysluggersrbi.leagueapps.com/leagues/baseball_softball/5253684-winter-baseball-performance-academy---catching-skill-training';
+    const URL_HIT = 'https://bedstuysluggersrbi.leagueapps.com/leagues/baseball_softball/5253703-winter-baseball-performance-academy---hitting-skill-training';
+    const URL_INFIELD = 'https://bedstuysluggersrbi.leagueapps.com/leagues/baseball_softball_tball/5253717-winter-baseball-performance-academy---infield-skills-training';
+
     const winterAgeConfig = {
       '7U9U': {
         label: '7U–9U (Ages 7–9)',
-        note: 'All 5 programs fit together with zero conflicts! Choose 1 session day for Pitching, Catching, or Hitting ($199/session).',
-        options: [
-          { id: 'perf', name: '#1 Performance Academy (Core)', days: ['Tue', 'Thu'], time: '6–8 PM', location: 'Flatbush (911 Flatbush)', price: 399, hrsPerWk: 4, defaultOn: true, url: 'https://bedstuysluggersrbi.leagueapps.com/leagues/baseball_softball_tball/5253612-winter-baseball-performance-academy-20262027-----------view-program-details' },
-          { id: 'hit', name: 'Hitting Skill Clinic', days: ['Mon'], time: '6–8 PM (or Fri)', location: 'Williamsburg (106 Manhattan)', price: 199, hrsPerWk: 2, defaultOn: true, url: 'https://bedstuysluggersrbi.leagueapps.com/leagues/baseball_softball/5253703-winter-baseball-performance-academy---hitting-skill-training' },
-          { id: 'pitch', name: 'Pitching Skill Clinic', days: ['Wed'], time: '6–8 PM (or Sat 10–12)', location: 'Crown Heights (Troy Ave)', price: 199, hrsPerWk: 2, defaultOn: false, url: 'https://bedstuysluggersrbi.leagueapps.com/leagues/baseball_softball/5253645-winter-baseball-performance-academy---pitching-skill-training' },
-          { id: 'catch', name: 'Catching Skill Clinic', days: ['Sat AM'], time: '10 AM–12 PM (or Wed)', location: 'Crown Heights (Troy Ave)', price: 199, hrsPerWk: 2, defaultOn: false, url: 'https://bedstuysluggersrbi.leagueapps.com/leagues/baseball_softball/5253684-winter-baseball-performance-academy---catching-skill-training' },
-          { id: 'infield', name: 'Infield Skill Clinic', days: ['Sat PM'], time: '1–3 PM', location: 'Bed-Stuy (MS 35)', price: 199, hrsPerWk: 2, defaultOn: false, url: 'https://bedstuysluggersrbi.leagueapps.com/leagues/baseball_softball_tball/5253717-winter-baseball-performance-academy---infield-skills-training' }
+        note: 'Pick the exact session day(s) that fit your family! Clinics with 2 days are $199 per session—you can pick one day or both, and we will flag any time overlaps.',
+        clinics: [
+          {
+            id: 'perf', name: '#1 Performance Academy (Core)', shortName: 'Conditioning', location: 'Flatbush (911 Flatbush)', price: 399, isCore: true, url: URL_PERF,
+            sessions: [{ key: 'perf-tuethu', label: 'Tue & Thu 6–8 PM', days: ['Tue', 'Thu'], time: '6–8 PM', hrs: 4, defaultOn: true }]
+          },
+          {
+            id: 'hit', name: 'Hitting Skill Clinic', shortName: 'Hitting', location: 'Williamsburg (106 Manhattan)', price: 199, url: URL_HIT,
+            sessions: [
+              { key: 'hit-mon', label: 'Mon 6–8 PM', days: ['Mon'], time: '6–8 PM', hrs: 2, defaultOn: true },
+              { key: 'hit-fri', label: 'Fri 6–8 PM', days: ['Fri'], time: '6–8 PM', hrs: 2, defaultOn: false }
+            ]
+          },
+          {
+            id: 'pitch', name: 'Pitching Skill Clinic', shortName: 'Pitching', location: 'Crown Heights (Troy Ave)', price: 199, url: URL_PITCH,
+            sessions: [
+              { key: 'pitch-wed', label: 'Wed 6–8 PM', days: ['Wed'], time: '6–8 PM', hrs: 2, defaultOn: false },
+              { key: 'pitch-sat', label: 'Sat 10 AM–Noon', days: ['Sat AM'], time: '10 AM–12 PM', hrs: 2, defaultOn: false }
+            ]
+          },
+          {
+            id: 'catch', name: 'Catching Skill Clinic', shortName: 'Catching', location: 'Crown Heights (Troy Ave)', price: 199, url: URL_CATCH,
+            sessions: [
+              { key: 'catch-wed', label: 'Wed 6–8 PM', days: ['Wed'], time: '6–8 PM', hrs: 2, defaultOn: false },
+              { key: 'catch-sat', label: 'Sat 10 AM–Noon', days: ['Sat AM'], time: '10 AM–12 PM', hrs: 2, defaultOn: false }
+            ]
+          },
+          {
+            id: 'infield', name: 'Infield Skill Clinic', shortName: 'Infield', location: 'Bed-Stuy (MS 35)', price: 199, url: URL_INFIELD,
+            sessions: [{ key: 'infield-sat', label: 'Sat 1–3 PM (+Dec Bonus)', days: ['Sat PM'], time: '1–3 PM', hrs: 2, defaultOn: false }]
+          }
         ]
       },
       '10U14U': {
         label: '10U–14U (Ages 10–14)',
-        note: 'Older players get Mon/Fri for Pitching & Catching and Wed/Sat AM for Hitting—staggered cleanly around Tue/Thu Conditioning.',
-        options: [
-          { id: 'perf', name: '#1 Performance Academy (Core)', days: ['Tue', 'Thu'], time: '6–8 PM', location: 'Flatbush (911 Flatbush)', price: 399, hrsPerWk: 4, defaultOn: true, url: 'https://bedstuysluggersrbi.leagueapps.com/leagues/baseball_softball_tball/5253612-winter-baseball-performance-academy-20262027-----------view-program-details' },
-          { id: 'pitch', name: 'Pitching Skill Clinic', days: ['Mon'], time: '6–8 PM (or Fri)', location: 'Crown Heights (Troy Ave)', price: 199, hrsPerWk: 2, defaultOn: true, url: 'https://bedstuysluggersrbi.leagueapps.com/leagues/baseball_softball/5253645-winter-baseball-performance-academy---pitching-skill-training' },
-          { id: 'hit', name: 'Hitting Skill Clinic', days: ['Wed'], time: '6–8 PM (or Sat 10–12)', location: 'Williamsburg (106 Manhattan)', price: 199, hrsPerWk: 2, defaultOn: false, url: 'https://bedstuysluggersrbi.leagueapps.com/leagues/baseball_softball/5253703-winter-baseball-performance-academy---hitting-skill-training' },
-          { id: 'catch', name: 'Catching Skill Clinic', days: ['Fri'], time: '6–8 PM (or Mon)', location: 'Crown Heights (Troy Ave)', price: 199, hrsPerWk: 2, defaultOn: false, url: 'https://bedstuysluggersrbi.leagueapps.com/leagues/baseball_softball/5253684-winter-baseball-performance-academy---catching-skill-training' },
-          { id: 'infield', name: 'Infield Skill Clinic', days: ['Sat PM'], time: '1–3 PM', location: 'Bed-Stuy (MS 35)', price: 199, hrsPerWk: 2, defaultOn: false, url: 'https://bedstuysluggersrbi.leagueapps.com/leagues/baseball_softball_tball/5253717-winter-baseball-performance-academy---infield-skills-training' }
+        note: 'Pick the exact session day(s) that fit your family! Older groups have Mon/Fri for Pitching & Catching and Wed/Sat AM for Hitting ($199/session).',
+        clinics: [
+          {
+            id: 'perf', name: '#1 Performance Academy (Core)', shortName: 'Conditioning', location: 'Flatbush (911 Flatbush)', price: 399, isCore: true, url: URL_PERF,
+            sessions: [{ key: 'perf-tuethu', label: 'Tue & Thu 6–8 PM', days: ['Tue', 'Thu'], time: '6–8 PM', hrs: 4, defaultOn: true }]
+          },
+          {
+            id: 'pitch', name: 'Pitching Skill Clinic', shortName: 'Pitching', location: 'Crown Heights (Troy Ave)', price: 199, url: URL_PITCH,
+            sessions: [
+              { key: 'pitch-mon', label: 'Mon 6–8 PM', days: ['Mon'], time: '6–8 PM', hrs: 2, defaultOn: true },
+              { key: 'pitch-fri', label: 'Fri 6–8 PM', days: ['Fri'], time: '6–8 PM', hrs: 2, defaultOn: false }
+            ]
+          },
+          {
+            id: 'catch', name: 'Catching Skill Clinic', shortName: 'Catching', location: 'Crown Heights (Troy Ave)', price: 199, url: URL_CATCH,
+            sessions: [
+              { key: 'catch-mon', label: 'Mon 6–8 PM', days: ['Mon'], time: '6–8 PM', hrs: 2, defaultOn: false },
+              { key: 'catch-fri', label: 'Fri 6–8 PM', days: ['Fri'], time: '6–8 PM', hrs: 2, defaultOn: false }
+            ]
+          },
+          {
+            id: 'hit', name: 'Hitting Skill Clinic', shortName: 'Hitting', location: 'Williamsburg (106 Manhattan)', price: 199, url: URL_HIT,
+            sessions: [
+              { key: 'hit-wed', label: 'Wed 6–8 PM', days: ['Wed'], time: '6–8 PM', hrs: 2, defaultOn: false },
+              { key: 'hit-sat', label: 'Sat 10 AM–Noon', days: ['Sat AM'], time: '10 AM–12 PM', hrs: 2, defaultOn: false }
+            ]
+          },
+          {
+            id: 'infield', name: 'Infield Skill Clinic', shortName: 'Infield', location: 'Bed-Stuy (MS 35)', price: 199, url: URL_INFIELD,
+            sessions: [{ key: 'infield-sat', label: 'Sat 1–3 PM (+Dec Bonus)', days: ['Sat PM'], time: '1–3 PM', hrs: 2, defaultOn: false }]
+          }
         ]
       },
       '15U16U': {
         label: '15U–16U (Ages 15–16)',
         note: 'High-school aged players can pair #1 Performance Academy (Tue/Thu) with Desi Relaford’s Infield Clinic (Sat 1–3 PM).',
-        options: [
-          { id: 'perf', name: '#1 Performance Academy (Core)', days: ['Tue', 'Thu'], time: '6–8 PM', location: 'Flatbush (911 Flatbush)', price: 399, hrsPerWk: 4, defaultOn: true, url: 'https://bedstuysluggersrbi.leagueapps.com/leagues/baseball_softball_tball/5253612-winter-baseball-performance-academy-20262027-----------view-program-details' },
-          { id: 'infield', name: 'Infield Skill Clinic', days: ['Sat PM'], time: '1–3 PM', location: 'Bed-Stuy (MS 35)', price: 199, hrsPerWk: 2, defaultOn: true, url: 'https://bedstuysluggersrbi.leagueapps.com/leagues/baseball_softball_tball/5253717-winter-baseball-performance-academy---infield-skills-training' }
+        clinics: [
+          {
+            id: 'perf', name: '#1 Performance Academy (Core)', shortName: 'Conditioning', location: 'Flatbush (911 Flatbush)', price: 399, isCore: true, url: URL_PERF,
+            sessions: [{ key: 'perf-tuethu', label: 'Tue & Thu 6–8 PM', days: ['Tue', 'Thu'], time: '6–8 PM', hrs: 4, defaultOn: true }]
+          },
+          {
+            id: 'infield', name: 'Infield Skill Clinic', shortName: 'Infield', location: 'Bed-Stuy (MS 35)', price: 199, url: URL_INFIELD,
+            sessions: [{ key: 'infield-sat', label: 'Sat 1–3 PM (+Dec Bonus)', days: ['Sat PM'], time: '1–3 PM', hrs: 2, defaultOn: true }]
+          }
         ]
       },
       '6U': {
         label: 'Age 6',
         note: '6-year-olds are eligible for #1 Performance Academy (Ages 6–16). Contact admin@bedstuysluggers.org to confirm 7U–9U clinic eligibility.',
-        options: [
-          { id: 'perf', name: '#1 Performance Academy (Core)', days: ['Tue', 'Thu'], time: '6–8 PM', location: 'Flatbush (911 Flatbush)', price: 399, hrsPerWk: 4, defaultOn: true, url: 'https://bedstuysluggersrbi.leagueapps.com/leagues/baseball_softball_tball/5253612-winter-baseball-performance-academy-20262027-----------view-program-details' }
+        clinics: [
+          {
+            id: 'perf', name: '#1 Performance Academy (Core)', shortName: 'Conditioning', location: 'Flatbush (911 Flatbush)', price: 399, isCore: true, url: URL_PERF,
+            sessions: [{ key: 'perf-tuethu', label: 'Tue & Thu 6–8 PM', days: ['Tue', 'Thu'], time: '6–8 PM', hrs: 4, defaultOn: true }]
+          }
         ]
       }
     };
 
     let activeWinterAge = '7U9U';
-    let selectedWinterIds = new Set(['perf', 'hit']);
+    let selectedSessionKeys = new Set();
 
     function selectWinterAge(ageKey) {
       activeWinterAge = ageKey;
       const cfg = winterAgeConfig[ageKey];
-      selectedWinterIds = new Set(cfg.options.filter(o => o.defaultOn).map(o => o.id));
+      selectedSessionKeys = new Set();
+      cfg.clinics.forEach(c => c.sessions.forEach(s => { if (s.defaultOn) selectedSessionKeys.add(s.key); }));
+
       document.querySelectorAll('.winter-age-btn').forEach(btn => {
         btn.className = btn.dataset.wage === ageKey
           ? 'winter-age-btn px-3.5 py-2 rounded-xl font-bold bg-[#0C2340] text-white cursor-pointer border-0'
@@ -560,28 +625,47 @@
       renderWinterPlanner();
     }
 
-    function toggleWinterClinic(id) {
-      if (selectedWinterIds.has(id)) selectedWinterIds.delete(id);
-      else selectedWinterIds.add(id);
+    function toggleWinterSession(sessionKey) {
+      if (selectedSessionKeys.has(sessionKey)) selectedSessionKeys.delete(sessionKey);
+      else selectedSessionKeys.add(sessionKey);
       renderWinterPlanner();
     }
 
     function renderWinterPlanner() {
       const cfg = winterAgeConfig[activeWinterAge];
-      const chosen = cfg.options.filter(o => selectedWinterIds.has(o.id));
-      const totalCost = chosen.reduce((sum, o) => sum + o.price, 0);
-      const totalHrs = chosen.reduce((sum, o) => sum + o.hrsPerWk, 0);
+      const chosenSessions = [];
+      cfg.clinics.forEach(c => {
+        c.sessions.forEach(s => {
+          if (selectedSessionKeys.has(s.key)) {
+            chosenSessions.push({ ...s, clinicName: c.name, shortName: c.shortName, price: c.price, isCore: !!c.isCore, url: c.url, location: c.location });
+          }
+        });
+      });
+
+      const totalCost = chosenSessions.reduce((sum, s) => sum + s.price, 0);
+      const totalHrs = chosenSessions.reduce((sum, s) => sum + s.hrs, 0);
 
       const slots = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat AM', 'Sat PM'];
+      const conflicts = [];
       const calendarHtml = slots.map(slot => {
-        const match = chosen.find(o => o.days.includes(slot));
-        if (match) {
-          const isCore = match.id === 'perf';
+        const matches = chosenSessions.filter(s => s.days.includes(slot));
+        if (matches.length > 1) {
+          conflicts.push(`${slot}: ${matches.map(m => m.shortName).join(' & ')}`);
           return `
-            <div class="rounded-xl p-2.5 border ${isCore ? 'bg-[#0C2340] text-white border-[#0C2340]' : 'bg-blue-50 text-[#0C2340] border-blue-200'}">
-              <div class="text-[10px] font-extrabold uppercase tracking-wider ${isCore ? 'text-sky-300' : 'text-[#1559ED]'}">${slot}</div>
-              <div class="text-xs font-extrabold leading-tight mt-0.5">${match.name.replace('#1 ', '').replace(' Skill Clinic', '')}</div>
-              <div class="text-[10px] ${isCore ? 'text-slate-300' : 'text-[#324A6D]'} mt-0.5">${match.time}</div>
+            <div class="rounded-xl p-2.5 border-2 border-[#D91B24] bg-red-50 text-[#0C2340]">
+              <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#D91B24]">⚠️ ${slot} Conflict</div>
+              <div class="text-xs font-extrabold leading-tight mt-0.5">${matches.map(m => m.shortName).join(' + ')}</div>
+              <div class="text-[10px] text-[#D91B24] font-semibold mt-0.5">Pick alternate day</div>
+            </div>
+          `;
+        }
+        if (matches.length === 1) {
+          const m = matches[0];
+          return `
+            <div class="rounded-xl p-2.5 border ${m.isCore ? 'bg-[#0C2340] text-white border-[#0C2340]' : 'bg-blue-50 text-[#0C2340] border-blue-200'}">
+              <div class="text-[10px] font-extrabold uppercase tracking-wider ${m.isCore ? 'text-sky-300' : 'text-[#1559ED]'}">${slot}</div>
+              <div class="text-xs font-extrabold leading-tight mt-0.5">${m.shortName}</div>
+              <div class="text-[10px] ${m.isCore ? 'text-slate-300' : 'text-[#324A6D]'} mt-0.5">${m.time}</div>
             </div>
           `;
         }
@@ -593,33 +677,56 @@
         `;
       }).join('');
 
-      const togglesHtml = cfg.options.map(o => {
-        const isOn = selectedWinterIds.has(o.id);
+      const clinicCardsHtml = cfg.clinics.map(c => {
+        const hasAny = c.sessions.some(s => selectedSessionKeys.has(s.key));
+        const dayButtons = c.sessions.map(s => {
+          const isOn = selectedSessionKeys.has(s.key);
+          return `
+            <button
+              type="button"
+              onclick="toggleWinterSession('${s.key}')"
+              class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition cursor-pointer ${isOn ? 'bg-[#1559ED] text-white border border-[#1559ED] shadow-2xs' : 'bg-[#F3F5F8] hover:bg-slate-200 text-[#0C2340] border border-slate-300'}"
+            >
+              ${isOn ? '☑' : '☐'} ${s.label}
+            </button>
+          `;
+        }).join('');
+
         return `
-          <button type="button" onclick="toggleWinterClinic('${o.id}')" class="text-left p-3 rounded-xl border transition cursor-pointer flex items-center justify-between gap-2 ${isOn ? 'bg-white border-2 border-[#1559ED] shadow-xs' : 'bg-white/70 border-slate-200 opacity-75 hover:opacity-100'}">
-            <div>
-              <div class="font-extrabold text-xs text-[#0C2340]">${isOn ? '☑' : '☐'} ${o.name}</div>
-              <div class="text-[11px] text-[#324A6D] mt-0.5">${o.days.join(' & ')} · ${o.time} · ${o.location}</div>
+          <div class="p-3.5 rounded-xl border transition space-y-2.5 ${hasAny ? 'bg-white border-2 border-[#1559ED] shadow-xs' : 'bg-white/80 border-slate-200'}">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="font-extrabold text-xs text-[#0C2340]">${c.name}</div>
+                <div class="text-[11px] text-[#324A6D]">${c.location}</div>
+              </div>
+              <span class="font-extrabold text-xs text-[#D91B24] shrink-0">$${c.price}${c.sessions.length > 1 ? '/day' : ''}</span>
             </div>
-            <span class="font-extrabold text-xs text-[#D91B24] shrink-0">$${o.price}</span>
-          </button>
+            <div class="flex flex-wrap gap-1.5">
+              ${dayButtons}
+            </div>
+          </div>
         `;
       }).join('');
 
-      const regLinksHtml = chosen.length > 0
-        ? chosen.map(o => `<a href="${o.url}" target="_blank" rel="noopener" class="bg-[#D91B24] hover:bg-red-700 text-white font-bold px-3.5 py-2 rounded-lg text-[11px] no-underline transition">Register: ${o.name.replace('#1 ', '').replace(' Skill Clinic', '')} ↗</a>`).join('')
-        : '<span class="text-xs text-[#324A6D]">Select at least one program above to see direct LeagueApps registration links.</span>';
+      const conflictAlertHtml = conflicts.length > 0
+        ? `<div class="p-3 rounded-xl bg-red-50 border border-red-300 text-xs text-[#D91B24] font-bold">⚠️ Schedule overlap detected on <strong>${conflicts.join('; ')}</strong> — tap the other offered day on one of those clinics to resolve!</div>`
+        : '';
+
+      const regLinksHtml = chosenSessions.length > 0
+        ? chosenSessions.map(s => `<a href="${s.url}" target="_blank" rel="noopener" class="bg-[#D91B24] hover:bg-red-700 text-white font-bold px-3.5 py-2 rounded-lg text-[11px] no-underline transition">Register: ${s.shortName} (${s.days.join('/')}) ↗</a>`).join('')
+        : '<span class="text-xs text-[#324A6D]">Pick at least one session day above to see direct LeagueApps registration links.</span>';
 
       document.getElementById('winter-planner-body').innerHTML = `
         <div class="text-xs text-[#324A6D] bg-white border border-slate-200 rounded-xl px-3.5 py-2.5"><strong>${cfg.label}:</strong> ${cfg.note}</div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">${togglesHtml}</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">${clinicCardsHtml}</div>
+        ${conflictAlertHtml}
         <div>
           <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-2">Your Weekly Rhythm (Mon–Sat)</div>
           <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">${calendarHtml}</div>
         </div>
         <div class="bg-white border border-slate-200 rounded-xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div class="flex flex-wrap items-center gap-4 text-xs">
-            <div><span class="text-[#324A6D]">Selected:</span> <strong class="text-[#0C2340]">${chosen.length} program${chosen.length === 1 ? '' : 's'}</strong></div>
+            <div><span class="text-[#324A6D]">Selected:</span> <strong class="text-[#0C2340]">${chosenSessions.length} session${chosenSessions.length === 1 ? '' : 's'}</strong></div>
             <div><span class="text-[#324A6D]">Weekly Training:</span> <strong class="text-[#0C2340]">${totalHrs} hrs/week</strong></div>
             <div><span class="text-[#324A6D]">Estimated Total:</span> <strong class="text-[#D91B24] text-sm">$${totalCost}</strong></div>
           </div>
