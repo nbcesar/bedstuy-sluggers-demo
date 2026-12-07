@@ -29,8 +29,9 @@
 
   window.renderSharedChrome = function (activePage) {
     const navItems = [
-      { id: 'home', label: 'Programs & Join', href: 'index.html', mobileIcon: '🏠', mobileLabel: 'Join' },
-      { id: 'dugout', label: 'Game Day & Families', href: 'game-day.html', mobileIcon: '⚾', mobileLabel: 'Game Day', dot: true },
+      { id: 'home', label: 'Home', href: 'index.html', mobileIcon: '🏠', mobileLabel: 'Home' },
+      { id: 'register', label: 'Register', href: 'register.html', mobileIcon: '📝', mobileLabel: 'Register', badgeDot: 'red' },
+      { id: 'dugout', label: 'Game Day', href: 'game-day.html', mobileIcon: '⚾', mobileLabel: 'Game Day', badgeDot: 'green' },
       { id: 'coaches', label: 'Coaches & Dev', href: 'coaches.html', mobileIcon: '🧢', mobileLabel: 'Coaches' },
       { id: 'support', label: 'Support Us', href: 'support.html', mobileIcon: '🤝', mobileLabel: 'Support' },
       { id: 'shop', label: 'Shop', href: 'shop.html', mobileIcon: '👕', mobileLabel: 'Shop' }
@@ -39,9 +40,13 @@
     const desktopLinks = navItems.map(item => {
       const isActive = item.id === activePage;
       const cls = isActive
-        ? 'px-3.5 py-2 rounded-lg bg-[#0C2340] text-white shadow-sm transition no-underline flex items-center gap-1.5'
-        : 'px-3.5 py-2 rounded-lg text-[#324A6D] hover:text-[#0C2340] transition no-underline flex items-center gap-1.5';
-      const dotHtml = item.dot ? '<span class="w-2 h-2 rounded-full bg-emerald-500 live-dot"></span>' : '';
+        ? 'px-3 py-2 rounded-lg bg-[#0C2340] text-white shadow-sm transition no-underline flex items-center gap-1.5'
+        : 'px-3 py-2 rounded-lg text-[#324A6D] hover:text-[#0C2340] transition no-underline flex items-center gap-1.5';
+      const dotHtml = item.badgeDot === 'green'
+        ? '<span class="w-2 h-2 rounded-full bg-emerald-500 live-dot"></span>'
+        : item.badgeDot === 'red'
+          ? '<span class="w-2 h-2 rounded-full bg-[#D91B24]"></span>'
+          : '';
       return `<a href="${item.href}" class="${cls}">${dotHtml}${item.label}</a>`;
     }).join('');
 
@@ -50,10 +55,14 @@
       const cls = isActive
         ? 'flex flex-col items-center justify-center py-1 rounded-lg text-[#0C2340] font-extrabold bg-[#F3F5F8] no-underline relative'
         : 'flex flex-col items-center justify-center py-1 rounded-lg text-[#324A6D] font-semibold bg-transparent no-underline relative';
-      const dotHtml = item.dot ? '<span class="w-2 h-2 rounded-full bg-emerald-500 live-dot absolute top-1 right-3"></span>' : '';
+      const dotHtml = item.badgeDot === 'green'
+        ? '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 live-dot absolute top-1 right-2"></span>'
+        : item.badgeDot === 'red'
+          ? '<span class="w-1.5 h-1.5 rounded-full bg-[#D91B24] absolute top-1 right-2"></span>'
+          : '';
       return `
         <a href="${item.href}" class="${cls}">
-          <span>${item.mobileIcon}</span>
+          <span class="text-sm leading-none">${item.mobileIcon}</span>
           <span class="mt-0.5 text-[10px]">${item.mobileLabel}</span>
           ${dotHtml}
         </a>
@@ -71,7 +80,7 @@
                 alt="Bed-Stuy Sluggers Logo"
                 class="h-11 sm:h-14 w-auto object-contain"
               />
-              <div class="hidden sm:block border-l border-slate-200 pl-3">
+              <div class="hidden xl:block border-l border-slate-200 pl-3">
                 <div class="font-extrabold tracking-tight text-sm text-[#0C2340] leading-tight">BED-STUY SLUGGERS</div>
                 <div class="text-[11px] font-medium text-[#324A6D]">Central Brooklyn • Est. 2014</div>
               </div>
@@ -123,14 +132,15 @@
               </div>
             </div>
             <div class="flex flex-wrap gap-2">
-              <a href="winter-academy.html" class="bg-white/10 hover:bg-white/20 text-white px-3 py-2 rounded-lg font-bold no-underline">❄️ Winter Training</a>
+              <a href="register.html#winter" class="bg-white/10 hover:bg-white/20 text-white px-3 py-2 rounded-lg font-bold no-underline">❄️ Winter Training</a>
+              <a href="register.html#spring-summer" class="bg-white/10 hover:bg-white/20 text-white px-3 py-2 rounded-lg font-bold no-underline">⚾ Spring/Summer 2027</a>
               <a href="https://www.instagram.com/bedstuysluggers/" target="_blank" rel="noopener" class="bg-white/10 hover:bg-white/20 text-white px-3 py-2 rounded-lg font-bold no-underline">Instagram</a>
               <a href="https://www.facebook.com/bedstuysluggers/" target="_blank" rel="noopener" class="bg-white/10 hover:bg-white/20 text-white px-3 py-2 rounded-lg font-bold no-underline">Facebook</a>
             </div>
           </div>
         </footer>
 
-        <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 shadow-lg px-1.5 py-1.5 grid grid-cols-5 gap-1 text-xs">
+        <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 shadow-lg px-1 py-1.5 grid grid-cols-6 gap-0.5 text-xs">
           ${mobileLinks}
         </nav>
 
