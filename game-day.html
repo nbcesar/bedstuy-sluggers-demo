@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Game Day &amp; Families Hub | Bed-Stuy Sluggers RBI</title>
+  <meta name="description" content="Live Herbert Von King Park field status, GameChanger scores, Winter Training programs, Slugger of the Week trading cards, and division WhatsApp groups." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif; background-color: #FFFFFF; color: #0C2340; }
+    .perspective-1000 { perspective: 1000px; }
+    .transform-style-3d { transform-style: preserve-3d; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+    .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+    .flipped { transform: rotateY(180deg); }
+    @keyframes pulse-dot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(1.25); } }
+    .live-dot { animation: pulse-dot 1.8s infinite ease-in-out; }
+  </style>
+</head>
+<body class="bg-white text-[#0C2340] antialiased m-0 p-0 pb-20 lg:pb-0">
+  <div id="site-header"></div>
+
+  <main>
+    <!-- 2A. LIVE VON KING PARK FIELD STATUS BANNER -->
+    <section id="field-banner" class="bg-emerald-700 text-white py-3.5 px-4 transition-colors">
+      <div class="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-start sm:items-center gap-2.5">
+          <span id="dugout-status-dot" class="w-3 h-3 rounded-full bg-emerald-300 live-dot shrink-0 mt-1 sm:mt-0"></span>
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-100">Herbert Von King Park Field Status</div>
+            <div id="dugout-status-text" class="text-xs sm:text-sm font-extrabold">
+              FIELD #1 &amp; #2 ARE OPEN — All Saturday practices &amp; games are on schedule.
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 self-start sm:self-auto bg-black/20 px-2.5 py-1.5 rounded-lg border border-white/20 text-xs">
+          <span class="font-semibold">Coach Demo Test:</span>
+          <select id="field-status-select" onchange="updateFieldStatus(this.value)" aria-label="Test Field Status" class="bg-white text-[#0C2340] font-bold rounded px-2 py-0.5 text-xs cursor-pointer border-0">
+            <option value="open">🟢 Fields Open</option>
+            <option value="watch">🟡 Weather Watch</option>
+            <option value="rainout">🔴 Rainout (Move Indoors)</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2A-2. QUICK SECTION JUMP BAR -->
+    <div class="bg-white border-b border-slate-200 px-4 py-2.5">
+      <div class="max-w-6xl mx-auto flex flex-wrap items-center gap-2 text-xs">
+        <span class="font-bold text-slate-400 uppercase tracking-wider text-[10px] mr-1">On this page:</span>
+        <a href="#live-scores" class="px-3 py-1 rounded-full bg-[#F3F5F8] hover:bg-slate-200 text-[#0C2340] font-bold no-underline transition">⚾ Live Scores</a>
+        <a href="#slugger-cards" class="px-3 py-1 rounded-full bg-[#F3F5F8] hover:bg-slate-200 text-[#0C2340] font-bold no-underline transition">🃏 Slugger Cards</a>
+        <a href="#family-hub-extras" class="px-3 py-1 rounded-full bg-[#F3F5F8] hover:bg-slate-200 text-[#0C2340] font-bold no-underline transition">💬 WhatsApp &amp; Locations</a>
+        <a href="winter-academy.html" class="px-3 py-1 rounded-full bg-red-50 hover:bg-red-100 border border-red-200 text-[#D91B24] font-extrabold no-underline transition">❄️ Winter Training (5 Clinics) →</a>
+      </div>
+    </div>
+
+    <!-- 2B. GAMECHANGER SCOREBOARD & SCHEDULE WIDGET -->
+    <section id="live-scores" class="py-8 px-4 bg-[#F3F5F8] border-b border-slate-200">
+      <div class="max-w-6xl mx-auto space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold mb-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 live-dot"></span> Synced with GameChanger
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-[#0C2340] m-0">
+              Live Scores &amp; Weekend Schedule
+            </h1>
+            <p class="text-xs text-[#324A6D] m-0 mt-0.5">
+              Powered by the coaches' GameChanger scorebooks—parents can follow live pitch-by-pitch updates and box scores.
+            </p>
+          </div>
+          <div class="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs">
+            <button onclick="filterGames('ALL')" data-div="ALL" class="gc-tab px-3.5 py-1.5 rounded-lg font-bold bg-[#0C2340] text-white shrink-0 cursor-pointer border-0">All Teams</button>
+            <button onclick="filterGames('6U')" data-div="6U" class="gc-tab px-3.5 py-1.5 rounded-lg font-semibold bg-white border border-slate-300 text-[#324A6D] shrink-0 cursor-pointer">6U</button>
+            <button onclick="filterGames('8U')" data-div="8U" class="gc-tab px-3.5 py-1.5 rounded-lg font-semibold bg-white border border-slate-300 text-[#324A6D] shrink-0 cursor-pointer">8U</button>
+            <button onclick="filterGames('9U')" data-div="9U" class="gc-tab px-3.5 py-1.5 rounded-lg font-semibold bg-white border border-slate-300 text-[#324A6D] shrink-0 cursor-pointer">9U</button>
+            <button onclick="filterGames('10U')" data-div="10U" class="gc-tab px-3.5 py-1.5 rounded-lg font-semibold bg-white border border-slate-300 text-[#324A6D] shrink-0 cursor-pointer">10U</button>
+            <button onclick="filterGames('11U')" data-div="11U" class="gc-tab px-3.5 py-1.5 rounded-lg font-semibold bg-white border border-slate-300 text-[#324A6D] shrink-0 cursor-pointer">11U+</button>
+          </div>
+        </div>
+
+        <div id="gc-scoreboard-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+
+        <!-- Winter Training Dedicated Page Promo Banner -->
+        <div class="rounded-2xl bg-[#0C2340] text-white p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm">
+          <div class="space-y-1">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-sky-300">❄️ Extra Training • 2026/2027 Winter Programs</span>
+            <h2 class="text-lg sm:text-xl font-extrabold m-0">5 Winter Clinics Now Open (Conditioning, Pitching, Catching, Hitting &amp; Infield)</h2>
+            <p class="text-xs text-slate-200 m-0">Free bonus sessions start Dec 10 &amp; 12. View all 5 clinics, compare pricing, and build a zero-conflict weekly schedule.</p>
+          </div>
+          <a href="winter-academy.html" class="bg-[#D91B24] hover:bg-red-600 text-white font-extrabold px-5 py-3 rounded-xl text-xs no-underline transition shrink-0 text-center shadow-md">
+            Open Winter Training Hub →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2C. 3D "SLUGGER OF THE WEEK" TRADING CARDS -->
+    <section id="slugger-cards" class="py-10 px-4 bg-white border-b border-slate-200">
+      <div class="max-w-6xl mx-auto space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-widest text-[#D91B24]">Weekly Player Recognition</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0C2340] m-0 mt-1">
+              "Slugger of the Week" Trading Cards
+            </h2>
+            <p class="text-xs sm:text-sm text-[#324A6D] m-0 mt-1">
+              Tap any player card below to <strong>flip it 180°</strong> and read the coach's scouting report &amp; GameChanger stats.
+            </p>
+          </div>
+          <button onclick="document.getElementById('card-creator-drawer').classList.toggle('hidden')" class="bg-[#1559ED] hover:bg-blue-700 text-white font-bold px-4 py-2.5 rounded-xl text-xs cursor-pointer transition self-start sm:self-auto shadow-sm border-0">
+            + Coach Demo: Create a Player Card
+          </button>
+        </div>
+
+        <div id="card-creator-drawer" class="hidden bg-[#F3F5F8] border-2 border-[#1559ED] rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+            <div class="font-extrabold text-sm text-[#0C2340]">⚾ Coach 30-Second Trading Card Generator</div>
+            <button onclick="document.getElementById('card-creator-drawer').classList.add('hidden')" class="text-xs text-[#324A6D] cursor-pointer bg-transparent border-0">✕ Close</button>
+          </div>
+          <form onsubmit="createCustomCard(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div>
+              <label class="block font-bold mb-1 text-[#0C2340]">Player First Name &amp; Initial</label>
+              <input type="text" id="card-player-name" value="Mateo R." required class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-[#0C2340]" />
+            </div>
+            <div>
+              <label class="block font-bold mb-1 text-[#0C2340]">Jersey # &amp; Position</label>
+              <input type="text" id="card-player-pos" value="#42 • SS / P" required class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-[#0C2340]" />
+            </div>
+            <div>
+              <label class="block font-bold mb-1 text-[#0C2340]">Division &amp; Coach</label>
+              <select id="card-division" class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-[#0C2340]">
+                <option value="9U • Coach Rashid">9U • Coach Rashid</option>
+                <option value="Tee-Ball/6U • Coach Powers">Tee-Ball/6U • Coach Powers</option>
+                <option value="7U/8U • Coach Wormsby">7U/8U • Coach Wormsby</option>
+                <option value="10U • Coach Maxwell & Mapes">10U • Coach Maxwell &amp; Mapes</option>
+                <option value="11U • Coach Tobin">11U • Coach Tobin</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-bold mb-1 text-[#0C2340]">GameChanger Stat Line</label>
+              <input type="text" id="card-stats" value="2-for-3, 2B, 3 RBI, 2 SB at Von King Park" required class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-[#0C2340]" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block font-bold mb-1 text-[#0C2340]">Coach's Character Shoutout (Back of Card)</label>
+              <input type="text" id="card-quote" value="First player to help pack up the equipment shed after the game and cheered on every teammate!" required class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-[#0C2340]" />
+            </div>
+            <div class="sm:col-span-2">
+              <button type="submit" class="w-full bg-[#D91B24] text-white font-bold py-2.5 rounded-xl cursor-pointer border-0">
+                ✨ Mint New Player Card Into Deck
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div id="cards-container" class="grid grid-cols-1 sm:grid-cols-3 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- 2D. FAMILY HUB EXTRAS: WHATSAPP, LOCATIONS & PLAYER DEV ARTICLES -->
+    <section id="family-hub-extras" class="py-12 px-4 bg-[#F3F5F8]">
+      <div class="max-w-6xl mx-auto space-y-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="rounded-2xl border border-slate-200 bg-white p-6 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">Live Day-of-Game Comms</span>
+                <h3 class="text-lg sm:text-xl font-extrabold text-[#0C2340] m-0 mt-0.5">Official Division WhatsApp Groups</h3>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">Parent Verified</span>
+            </div>
+            <p class="text-xs text-[#324A6D] leading-relaxed m-0">
+              All weather updates, practice reminders, and carpool coordination happen inside our official division WhatsApp chats. Invite links are shared by your head coach once registered on LeagueApps.
+            </p>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div class="bg-[#F3F5F8] border border-slate-200 rounded-xl p-2.5 font-bold text-[#0C2340]">💬 Tee-Ball &amp; 6U Group</div>
+              <div class="bg-[#F3F5F8] border border-slate-200 rounded-xl p-2.5 font-bold text-[#0C2340]">💬 7U &amp; 8U Group</div>
+              <div class="bg-[#F3F5F8] border border-slate-200 rounded-xl p-2.5 font-bold text-[#0C2340]">💬 9U &amp; 10U Group</div>
+              <div class="bg-[#F3F5F8] border border-slate-200 rounded-xl p-2.5 font-bold text-[#0C2340]">💬 11U–16U Travel Group</div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <a href="mailto:admin@bedstuysluggers.org?subject=WhatsApp%20Division%20Group%20Invite%20Request" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-4 py-2 rounded-xl text-xs no-underline transition">
+                Request Division WhatsApp Link →
+              </a>
+              <a href="https://www.instagram.com/bedstuysluggers/" target="_blank" rel="noopener" class="bg-[#F3F5F8] hover:bg-slate-200 border border-slate-300 text-[#0C2340] font-bold px-3.5 py-2 rounded-xl text-xs no-underline transition">
+                @bedstuysluggers IG ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-[#0C2340] text-white p-6 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-sky-300">Fields &amp; Facilities</span>
+                <h3 class="text-lg sm:text-xl font-extrabold m-0 mt-0.5">Home Diamonds &amp; Indoor Facility</h3>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30 text-[11px] font-bold">Indoor Hub Coming Soon</span>
+            </div>
+            <div class="space-y-2 text-xs text-slate-200">
+              <div class="p-2.5 rounded-xl bg-white/10 border border-white/10">
+                <strong class="text-white">⚾ Herbert Von King Park (Home):</strong> 670 Lafayette Ave (Lafayette &amp; Marcy Ave), Brooklyn, NY
+              </div>
+              <div class="p-2.5 rounded-xl bg-white/10 border border-white/10">
+                <strong class="text-white">❄️ Winter Training Locations:</strong> 911 Flatbush Ave (Conditioning) · Troy Ave Crown Heights (Pitching/Catching) · 106 Manhattan Ave Williamsburg (Hitting) · MS 35, 272 Macdonough St (Infield)
+              </div>
+              <div class="p-2.5 rounded-xl bg-[#1559ED]/25 border border-sky-400/30">
+                <strong class="text-sky-200">🏟️ New Sluggers Indoor Facility (/facility/):</strong> Dedicated batting cages, turf space, and LeagueApps cage booking launching soon!
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-widest text-[#1559ED]">Player Development Blog</span>
+              <h3 class="text-xl sm:text-2xl font-extrabold text-[#0C2340] m-0 mt-0.5">Off-Season &amp; Parent Sideline Guides</h3>
+            </div>
+            <a href="coaches.html#coach-dev-resources" class="text-xs font-extrabold text-[#1559ED] hover:underline no-underline">
+              Browse Full Coach Drill Library →
+            </a>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            <article class="rounded-2xl border border-slate-200 bg-white p-5 space-y-2">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#D91B24]">Arm Care • Pitching</span>
+              <h4 class="text-sm font-extrabold text-[#0C2340] m-0">Why 10-Minute Warmups &amp; Recovery Matter More Than Radar Guns</h4>
+              <p class="text-[#324A6D] leading-relaxed m-0">How proper band work, hip mobility, and post-throwing recovery protect young arms while building sustainable velocity.</p>
+            </article>
+            <article class="rounded-2xl border border-slate-200 bg-white p-5 space-y-2">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#1559ED]">Athletics • Winter Prep</span>
+              <h4 class="text-sm font-extrabold text-[#0C2340] m-0">The Best Baseball Players Are Simply the Best Athletes</h4>
+              <p class="text-[#324A6D] leading-relaxed m-0">Why Coach Wayne Morgan's speed, balance, and core explosion training is our #1 winter foundation before spring swings begin.</p>
+            </article>
+            <article class="rounded-2xl border border-slate-200 bg-white p-5 space-y-2">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700]">Parents • Sideline Culture</span>
+              <h4 class="text-sm font-extrabold text-[#0C2340] m-0">The 3 Best Things to Say on the Walk Home from Von King Park</h4>
+              <p class="text-[#324A6D] leading-relaxed m-0">Building confidence, accountability, and joy—let coaches handle mechanics while parents fuel hustle and love of the game.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="site.js"></script>
+  <script>
+    renderSharedChrome('dugout');
+
+    function updateFieldStatus(status) {
+      try { localStorage.setItem('bss_field_status', status); } catch {}
+      applyHeaderFieldStatus(status);
+      const banner = document.getElementById('field-banner');
+      const dot = document.getElementById('dugout-status-dot');
+      const text = document.getElementById('dugout-status-text');
+      const select = document.getElementById('field-status-select');
+      if (select) select.value = status;
+
+      if (status === 'open') {
+        banner.className = 'bg-emerald-700 text-white py-3.5 px-4 transition-colors';
+        dot.className = 'w-3 h-3 rounded-full bg-emerald-300 live-dot shrink-0 mt-1 sm:mt-0';
+        text.textContent = 'FIELD #1 & #2 ARE OPEN — All Saturday practices & games are on schedule.';
+      } else if (status === 'watch') {
+        banner.className = 'bg-amber-600 text-white py-3.5 px-4 transition-colors';
+        dot.className = 'w-3 h-3 rounded-full bg-amber-200 live-dot shrink-0 mt-1 sm:mt-0';
+        text.textContent = 'WEATHER WATCH — Light rain at Von King Park; coaches will post final call by 8:00 AM.';
+      } else {
+        banner.className = 'bg-[#D91B24] text-white py-3.5 px-4 transition-colors';
+        dot.className = 'w-3 h-3 rounded-full bg-red-200 live-dot shrink-0 mt-1 sm:mt-0';
+        text.textContent = 'RAINOUT ALERT — Outdoor fields closed. Check your division WhatsApp for indoor updates.';
+      }
+    }
+
+    const gamesData = [
+      { div: '9U', status: 'LIVE • TOP 5TH', isLive: true, away: 'Prospect Park (PPYBA)', awayScore: 4, home: 'Sluggers 9U (Rashid)', homeScore: 6, location: 'Von King • Field 1', gcNote: '2 Out • Runners on 1st & 2nd' },
+      { div: '10U', status: 'FINAL • SAT', isLive: false, away: 'Brooklyn Bulldogs 10U', awayScore: 3, home: 'Sluggers 10U (Maxwell/Mapes)', homeScore: 8, location: 'Von King • Field 2', gcNote: 'WP: J. Morales (4 IP, 6 K)' },
+      { div: '8U', status: 'FINAL • SAT', isLive: false, away: 'SFX Youth Sports 8U', awayScore: 5, home: 'Sluggers 8U (Wormsby)', homeScore: 7, location: 'Von King • Field 1', gcNote: 'Team Hit: 11 Hits, 0 Errors' },
+      { div: '11U', status: 'SUN • 10:00 AM', isLive: false, away: 'Sluggers 11U (Tobin)', awayScore: '—', home: 'North Brooklyn (NBYBL)', homeScore: '—', location: 'McCarren Park • #2', gcNote: 'Probable: K. Brooks (#14)' },
+      { div: '6U', status: 'SAT • 9:30 AM', isLive: false, away: 'Sluggers Tee-Ball Gold', awayScore: '—', home: 'Sluggers 6U (Powers)', homeScore: '—', location: 'Von King • Mini Diamond', gcNote: 'Scrimmage & Stations' }
+    ];
+
+    function filterGames(div) {
+      document.querySelectorAll('.gc-tab').forEach(btn => {
+        btn.className = btn.dataset.div === div
+          ? 'gc-tab px-3.5 py-1.5 rounded-lg font-bold bg-[#0C2340] text-white shrink-0 cursor-pointer border-0'
+          : 'gc-tab px-3.5 py-1.5 rounded-lg font-semibold bg-white border border-slate-300 text-[#324A6D] shrink-0 cursor-pointer';
+      });
+      const list = div === 'ALL' ? gamesData.slice(0, 3) : gamesData.filter(g => g.div === div);
+      document.getElementById('gc-scoreboard-grid').innerHTML = list.map(g => `
+        <div class="p-4 rounded-2xl bg-white border-2 ${g.isLive ? 'border-emerald-500' : 'border-slate-200'} text-xs flex flex-col justify-between gap-2.5 shadow-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold px-2.5 py-0.5 rounded-full ${g.isLive ? 'bg-emerald-100 text-emerald-800' : 'bg-[#F3F5F8] text-[#0C2340]'}">${g.div} • ${g.status}</span>
+            <span class="text-[#324A6D] font-medium">${g.location}</span>
+          </div>
+          <div class="space-y-1.5 my-1 text-sm">
+            <div class="flex items-center justify-between text-[#324A6D]"><span class="truncate pr-2">${g.away}</span><span class="font-mono font-bold text-[#0C2340]">${g.awayScore}</span></div>
+            <div class="flex items-center justify-between font-extrabold text-[#0C2340]"><span class="truncate pr-2">${g.home}</span><span class="font-mono text-[#D91B24] text-base">${g.homeScore}</span></div>
+          </div>
+          <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-[#324A6D]">
+            <span class="truncate">${g.gcNote}</span>
+            <span class="text-[#1559ED] font-bold shrink-0 ml-2">Box Score ↗</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    const sluggerCards = [
+      { name: 'Aracena (#26)', pos: 'RHP / INF', division: 'Sluggers RBI • Von King', badge: '🔥 Command on the Mound', photo: 'https://www.bedstuysluggers.org/wp-content/uploads/2025/06/c9ca91bd-95c8-4a95-b6f8-f2e4a9e141ad.jpg', stats: '4.0 IP, 7 K, 0 BB • 2-for-3 at the Plate', quote: 'Pounded the strike zone all morning at Herbert Von King Park and was the first player out of the dugout to high-five our defense every inning.' },
+      { name: 'Berlow (#22)', pos: 'OF / 2B', division: 'Sluggers RBI • Von King', badge: '🧤 Gold Glove Defense', photo: 'https://www.bedstuysluggers.org/wp-content/uploads/2025/06/36c82d36-09e0-4b4b-8f80-87182c730248.jpg', stats: '2 Running Catches in CF + 2 Stolen Bases', quote: 'Tracked down everything hit to the outfield grass and kept our entire defense communicating on every pitch.' },
+      { name: 'Slugger #99', pos: 'P / SS', division: 'Sluggers RBI • Von King', badge: '⚡ Clutch Competitor', photo: 'https://www.bedstuysluggers.org/wp-content/uploads/2025/06/c5e38369-e3f8-49c9-8bff-6b1d237e998e.jpg', stats: 'Complete Game Effort + Go-Ahead Double', quote: 'Brought relentless energy in the Bed-Stuy pinstripes and stayed after the game to help younger players with their throwing mechanics.' }
+    ];
+
+    function renderTradingCards() {
+      document.getElementById('cards-container').innerHTML = sluggerCards.map(c => `
+        <div class="perspective-1000 h-[390px] cursor-pointer select-none" onclick="this.querySelector('.card-inner').classList.toggle('flipped')">
+          <div class="card-inner transform-style-3d relative w-full h-full">
+            <div class="backface-hidden absolute inset-0 rounded-2xl bg-white border-4 border-[#0C2340] p-3 flex flex-col justify-between shadow-lg">
+              <div class="flex items-center justify-between text-xs pb-2">
+                <span class="font-extrabold px-2.5 py-0.5 rounded bg-[#0C2340] text-white">${c.division}</span>
+                <span class="text-[#1559ED] font-bold">🔄 Tap to Flip</span>
+              </div>
+              <div class="relative rounded-xl overflow-hidden border-2 border-slate-200 flex-1 bg-slate-100">
+                <img src="${c.photo}" alt="${c.name}" class="w-full h-48 object-cover object-top" />
+                <div class="absolute top-2 left-2 px-2.5 py-0.5 rounded-full bg-white/95 text-[#0C2340] text-[11px] font-extrabold shadow-xs">${c.badge}</div>
+                <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#0C2340] via-[#0C2340]/85 to-transparent p-3 text-white">
+                  <div class="text-base font-extrabold leading-tight">${c.name}</div>
+                  <div class="text-xs font-bold text-sky-300">${c.pos}</div>
+                </div>
+              </div>
+              <div class="pt-2.5 text-xs">
+                <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">GameChanger Verified Stat Line</div>
+                <div class="font-mono font-bold text-[#0C2340] truncate mt-0.5">${c.stats}</div>
+              </div>
+            </div>
+            <div class="backface-hidden rotate-y-180 absolute inset-0 rounded-2xl bg-[#F3F5F8] border-4 border-[#1559ED] p-4 flex flex-col justify-between shadow-lg text-xs">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between border-b border-slate-300 pb-2">
+                  <span class="font-extrabold text-sm text-[#0C2340]">${c.name} • ${c.pos}</span>
+                  <span class="px-2 py-0.5 rounded bg-[#0C2340] text-white font-bold">SCOUTING REPORT</span>
+                </div>
+                <div>
+                  <div class="text-[10px] font-bold uppercase text-[#D91B24] mb-1">Coach's Corner Note</div>
+                  <p class="italic leading-relaxed text-[#0C2340] m-0 bg-white p-3 rounded-xl border border-slate-200">"${c.quote}"</p>
+                </div>
+                <div class="p-3 rounded-xl bg-white border border-slate-200">
+                  <div class="font-bold text-[#1559ED]">GameChanger Highlights</div>
+                  <div class="font-mono font-bold text-[#0C2340] mt-0.5">${c.stats}</div>
+                </div>
+              </div>
+              <div class="pt-2 border-t border-slate-300 flex items-center justify-between">
+                <img src="https://www.bedstuysluggers.org/wp-content/uploads/2024/10/Bedstuysluggers_logo-300x175.png" alt="Logo" class="h-6 w-auto" />
+                <button type="button" onclick="event.stopPropagation(); alert('Downloads this baseball card image so parents can share on Instagram or WhatsApp!')" class="text-[#D91B24] font-extrabold hover:underline cursor-pointer bg-transparent border-0 p-0">📲 Share Card</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function createCustomCard(e) {
+      e.preventDefault();
+      sluggerCards.unshift({
+        name: document.getElementById('card-player-name').value,
+        pos: document.getElementById('card-player-pos').value,
+        division: document.getElementById('card-division').value,
+        badge: '⭐ Slugger of the Week',
+        photo: 'https://www.bedstuysluggers.org/wp-content/uploads/2025/06/312e2054-b66c-4b60-bf25-d7991654d32c.jpg',
+        stats: document.getElementById('card-stats').value,
+        quote: document.getElementById('card-quote').value
+      });
+      if (sluggerCards.length > 3) sluggerCards.pop();
+      renderTradingCards();
+      document.getElementById('card-creator-drawer').classList.add('hidden');
+    }
+
+    updateFieldStatus(localStorage.getItem('bss_field_status') || 'open');
+    filterGames('ALL');
+    renderTradingCards();
+  </script>
+</body>
+</html>

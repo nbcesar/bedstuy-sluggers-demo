@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Sluggers Clubhouse Shop | Bed-Stuy Sluggers RBI</title>
+  <meta name="description" content="Official Bed-Stuy Sluggers merchandise store supporting Central Brooklyn youth baseball scholarships and equipment." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif; background-color: #FFFFFF; color: #0C2340; }
+    @keyframes pulse-dot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(1.25); } }
+    .live-dot { animation: pulse-dot 1.8s infinite ease-in-out; }
+  </style>
+</head>
+<body class="bg-white text-[#0C2340] antialiased m-0 p-0 pb-20 lg:pb-0">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="py-10 px-4 bg-[#F3F5F8] min-h-[75vh]">
+      <div class="max-w-6xl mx-auto space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-2xs">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-widest text-[#D91B24]">Official League Merch Store</span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-[#0C2340] m-0 mt-1">
+              The Sluggers Clubhouse Shop
+            </h1>
+            <p class="text-xs sm:text-sm text-[#324A6D] m-0 mt-1">
+              Featuring the real products from <code>bedstuysluggers.org/shop/</code>—now with clean titles, organized categories, and a scholarship round-up at checkout.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs shrink-0">
+            <button onclick="filterMerch('all')" data-cat="all" class="merch-tab px-3.5 py-2 rounded-xl font-bold bg-[#0C2340] text-white cursor-pointer border-0">All Merch</button>
+            <button onclick="filterMerch('family')" data-cat="family" class="merch-tab px-3.5 py-2 rounded-xl font-semibold bg-[#F3F5F8] text-[#324A6D] hover:text-[#0C2340] cursor-pointer border border-slate-200">Mom, Dad, Aunty &amp; Uncle</button>
+            <button onclick="filterMerch('streetwear')" data-cat="streetwear" class="merch-tab px-3.5 py-2 rounded-xl font-semibold bg-[#F3F5F8] text-[#324A6D] hover:text-[#0C2340] cursor-pointer border border-slate-200">Tees &amp; Youth</button>
+            <button onclick="filterMerch('equipment')" data-cat="equipment" class="merch-tab px-3.5 py-2 rounded-xl font-semibold bg-[#F3F5F8] text-[#324A6D] hover:text-[#0C2340] cursor-pointer border border-slate-200">Mugs &amp; Gear</button>
+          </div>
+        </div>
+
+        <div id="merch-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="site.js"></script>
+  <script>
+    renderSharedChrome('shop');
+
+    const merchProducts = [
+      { id: 'hitters-tee', name: '"I Only Raise Hitters" Unisex Jersey Tee', price: 25, category: 'family', badge: 'Parent Favorite', img: 'https://www.bedstuysluggers.org/wp-content/uploads/2024/06/18102-58-300x300.jpg' },
+      { id: 'baseball-mom-crew', name: 'Bed-Stuy Sluggers "Baseball Mom" Crewneck Sweatshirt', price: 37, category: 'family', badge: 'Cozy Fleece', img: 'https://www.bedstuysluggers.org/wp-content/uploads/2024/06/25456-300x300.jpg' },
+      { id: 'baseball-dad-tee', name: 'Bed-Stuy Sluggers "Baseball Dad" Short Sleeve Tee', price: 25, category: 'family', badge: 'Sideline Classic', img: 'https://www.bedstuysluggers.org/wp-content/uploads/2024/06/18086-58-300x300.jpg' },
+      { id: 'aunty-tee', name: 'Bed-Stuy Sluggers "Baseball Aunty & Uncle" Tee', price: 25, category: 'family', badge: 'Family Pride', img: 'https://www.bedstuysluggers.org/wp-content/uploads/2024/06/18086-116-300x300.jpg' },
+      { id: 'classic-grey-tee', name: 'Bed-Stuy Sluggers Classic Grey Logo Tee', price: 25, category: 'streetwear', badge: 'Official Logo', img: 'https://www.bedstuysluggers.org/wp-content/uploads/2023/12/Bedstuy_sluggers_T_Shirt_Grey_Main-300x300.jpeg' },
+      { id: 'icons-tee', name: 'Bed-Stuy Sluggers "Icons" Unisex Tee', price: 30, category: 'streetwear', badge: 'Brooklyn Edition', img: 'https://www.bedstuysluggers.org/wp-content/uploads/2024/06/18094-300x300.jpg' },
+      { id: 'ceramic-mug', name: 'Bed-Stuy Sluggers 11oz Ceramic Coffee Mug', price: 15, category: 'equipment', badge: 'Morning Games', img: 'https://www.bedstuysluggers.org/wp-content/uploads/2024/06/65216-300x300.jpg' },
+      { id: 'kids-sunglasses', name: 'Youth Baseball Sunglasses (3-Pack • Ages 6–14)', price: 18, category: 'equipment', badge: 'Equipment List', img: 'https://www.bedstuysluggers.org/wp-content/uploads/2025/04/3PACK-Kids-Sunglasses-for-6-14-Boys-Girls-300x300.jpg' }
+    ];
+
+    function filterMerch(cat) {
+      document.querySelectorAll('.merch-tab').forEach(btn => {
+        btn.className = btn.dataset.cat === cat
+          ? 'merch-tab px-3.5 py-2 rounded-xl font-bold bg-[#0C2340] text-white cursor-pointer border-0'
+          : 'merch-tab px-3.5 py-2 rounded-xl font-semibold bg-[#F3F5F8] text-[#324A6D] hover:text-[#0C2340] cursor-pointer border border-slate-200';
+      });
+      const list = cat === 'all' ? merchProducts : merchProducts.filter(p => p.category === cat);
+      document.getElementById('merch-grid').innerHTML = list.map(p => `
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 flex flex-col justify-between gap-3 shadow-xs hover:shadow-md transition">
+          <div>
+            <div class="h-44 rounded-xl bg-[#F3F5F8] overflow-hidden relative mb-3 flex items-center justify-center">
+              <img src="${p.img}" alt="${p.name}" class="w-full h-full object-contain p-2" />
+              <span class="absolute top-2 left-2 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#0C2340] text-white">${p.badge}</span>
+            </div>
+            <div class="font-bold text-sm text-[#0C2340] leading-snug">${p.name}</div>
+          </div>
+          <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-sm font-extrabold text-[#D91B24]">$${p.price}.00</span>
+            <button onclick="addProduct('${p.id}')" class="bg-[#0C2340] hover:bg-[#1559ED] text-white font-bold px-3.5 py-1.5 rounded-lg text-xs transition cursor-pointer border-0">
+              + Add to Bag
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addProduct(id) {
+      const item = merchProducts.find(p => p.id === id);
+      if (item) addToCartItem(item);
+    }
+
+    filterMerch('all');
+  </script>
+</body>
+</html>
