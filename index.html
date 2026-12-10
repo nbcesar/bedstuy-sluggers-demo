@@ -54,12 +54,11 @@
             Formed in 2014 at <strong>Herbert Von King Park</strong>, the Bed-Stuy Sluggers is a volunteer-led 501(c)(3) youth organization teaching Central Brooklyn kids the game of baseball, teamwork, and confidence—from first-time Tee-Ballers to competitive travel teams.
           </p>
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
-            <a href="register.html" class="bg-[#D91B24] hover:bg-red-700 text-white font-bold px-6 py-3.5 rounded-xl text-sm transition no-underline shadow-md text-center">
-              View Open Registrations →
+            <a href="#find-your-fit" class="bg-[#D91B24] hover:bg-red-700 text-white font-bold px-6 py-3.5 rounded-xl text-sm transition no-underline shadow-md text-center">
+              Find Your Child's Best Fit →
             </a>
-            <a href="game-day.html" class="bg-white hover:bg-[#F3F5F8] text-[#0C2340] border-2 border-[#0C2340] font-bold px-5 py-3 rounded-xl text-sm transition no-underline flex items-center justify-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-emerald-500 live-dot"></span>
-              Active Families: Game Day Hub
+            <a href="register.html" class="bg-white hover:bg-[#F3F5F8] text-[#0C2340] border-2 border-[#0C2340] font-bold px-5 py-3 rounded-xl text-sm transition no-underline flex items-center justify-center gap-2">
+              View All Open Registrations
             </a>
           </div>
           <div class="pt-4 border-t border-slate-200/80 flex flex-wrap items-center gap-5">
@@ -87,6 +86,70 @@
                 <img src="https://www.bedstuysluggers.org/wp-content/uploads/2025/06/2952b7d8-5843-43c4-b9e8-314de21d3e26.jpg" alt="Bed-Stuy Sluggers teammates smiling in the grass" class="w-full h-32 sm:h-38 object-cover" />
               </div>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1B-0. INTERACTIVE "FIND YOUR FIT" PARENT PROGRAM FINDER (API-READY) -->
+    <section id="find-your-fit" class="py-12 px-4 bg-white border-b border-slate-200">
+      <div class="max-w-6xl mx-auto space-y-6">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div class="space-y-1.5 max-w-2xl">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-[#1559ED] text-xs font-extrabold uppercase tracking-wider">
+              🧭 Start Here • Find Your Fit
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0C2340] m-0">
+              What's Available for My Child?
+            </h2>
+            <p class="text-xs sm:text-sm text-[#324A6D] m-0">
+              Tell us your child's age and baseball experience—we'll instantly filter down to the exact programs, 1-on-1 training, leagues, or tryouts they're eligible for right now.
+            </p>
+          </div>
+
+          <!-- Admin Demo Simulator: Preview how LeagueApps API status changes throughout the year -->
+          <div class="bg-[#F3F5F8] border border-slate-200 rounded-xl p-2.5 text-xs flex flex-wrap items-center gap-2 self-start lg:self-auto">
+            <span class="font-bold text-[#324A6D] text-[11px]">Admin API Demo:</span>
+            <select id="fit-season-sim" onchange="renderProgramFinder()" aria-label="Simulate Time of Year" class="bg-white border border-slate-300 text-[#0C2340] font-bold rounded-lg px-2.5 py-1 text-xs cursor-pointer">
+              <option value="today">📅 Today (Winter + Spring/Summer Open)</option>
+              <option value="after-may">☀️ After May (Spring Closed → Summer-Only)</option>
+              <option value="closed">🍂 League Closed (Tryouts &amp; Training Only)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-[#F3F5F8] border-2 border-[#1559ED]/20 p-5 sm:p-6 space-y-5">
+          <!-- Step 1: Age Picker -->
+          <div class="space-y-2">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-[#0C2340]">1. How old is your player? <span class="font-medium normal-case text-[#324A6D]">(Age as of May 1, 2027)</span></div>
+            <div id="fit-age-pills" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <!-- Step 2: Experience / Goal Picker -->
+          <div class="space-y-2">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-[#0C2340]">2. Baseball experience &amp; goal?</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+              <button type="button" onclick="setFitExp('new')" data-exp="new" class="fit-exp-btn text-left p-3.5 rounded-xl border-2 border-[#0C2340] bg-[#0C2340] text-white cursor-pointer transition">
+                <div class="font-extrabold text-sm">🌱 Brand New to Baseball</div>
+                <div class="text-[11px] opacity-85 mt-0.5">First time playing or just picking up a glove</div>
+              </button>
+              <button type="button" onclick="setFitExp('some')" data-exp="some" class="fit-exp-btn text-left p-3.5 rounded-xl border border-slate-300 bg-white text-[#0C2340] hover:border-[#0C2340] cursor-pointer transition">
+                <div class="font-extrabold text-sm">⚾ Played Before</div>
+                <div class="text-[11px] text-[#324A6D] mt-0.5">Knows the basics, ready for a team &amp; skills</div>
+              </button>
+              <button type="button" onclick="setFitExp('advanced')" data-exp="advanced" class="fit-exp-btn text-left p-3.5 rounded-xl border border-slate-300 bg-white text-[#0C2340] hover:border-[#0C2340] cursor-pointer transition">
+                <div class="font-extrabold text-sm">🔥 Experienced / Competitive</div>
+                <div class="text-[11px] text-[#324A6D] mt-0.5">Pretty good already—wants to level up or try out</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Results Grid -->
+          <div id="fit-results" class="space-y-3 pt-2 border-t border-slate-200"></div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#324A6D] pt-1">
+            <span>⚡ <strong>LeagueApps API-Ready:</strong> Designed to pull live programs, age limits, prices &amp; open/closed status automatically from <code>GET /programs/current</code>.</span>
+            <a href="register.html" class="font-extrabold text-[#1559ED] hover:underline no-underline">Browse All Open Seasons →</a>
           </div>
         </div>
       </div>
@@ -312,6 +375,217 @@
       box.classList.remove('hidden');
       e.target.reset();
     }
+
+    // INTERACTIVE "FIND YOUR FIT" PARENT ONBOARDING WIZARD (MODELED ON LEAGUEAPPS PUBLIC API)
+    const DIVISION_URLS = {
+      4: 'https://bedstuysluggersrbi.leagueapps.com/leagues/baseball_softball_tball/5223636-tee-ball-4u',
+      5: 'https://bedstuysluggersrbi.leagueapps.com/leagues/baseball_softball_tball/5223637-tee-ball-5u',
+      6: 'https://bedstuysluggersrbi.leagueapps.com/leagues/baseball_softball_tball/5223638-6u',
+      7: 'https://bedstuysluggersrbi.leagueapps.com/leagues/baseball_softball_tball/5223639-7u',
+      8: 'https://bedstuysluggersrbi.leagueapps.com/leagues/baseball_softball_tball/5223644-8u',
+      9: 'https://bedstuysluggersrbi.leagueapps.com/leagues/baseball_softball_tball/5223645-9u',
+      10: 'https://bedstuysluggersrbi.leagueapps.com/leagues/baseball_softball_tball/5223646-10u',
+      11: 'https://bedstuysluggersrbi.leagueapps.com/leagues/baseball_softball_tball/5223647-11u',
+      12: 'https://bedstuysluggersrbi.leagueapps.com/leagues/baseball_softball_tball/5223648-12u',
+      13: 'https://bedstuysluggersrbi.leagueapps.com/leagues/baseball_softball_tball/5223649-14u',
+      15: 'https://bedstuysluggersrbi.leagueapps.com/leagues/baseball_softball_tball/5223650-16u'
+    };
+
+    const AGE_CHOICES = [
+      { val: 4, label: 'Age 4' }, { val: 5, label: 'Age 5' }, { val: 6, label: 'Age 6' },
+      { val: 7, label: 'Age 7' }, { val: 8, label: 'Age 8' }, { val: 9, label: 'Age 9' },
+      { val: 10, label: 'Age 10' }, { val: 11, label: 'Age 11' }, { val: 12, label: 'Age 12' },
+      { val: 13, label: 'Ages 13–14' }, { val: 15, label: 'Ages 15–16' }
+    ];
+
+    let fitAge = 8;
+    let fitExp = 'new';
+
+    function setFitAge(age) {
+      fitAge = age;
+      renderProgramFinder();
+    }
+
+    function setFitExp(exp) {
+      fitExp = exp;
+      document.querySelectorAll('.fit-exp-btn').forEach(btn => {
+        const isActive = btn.dataset.exp === exp;
+        btn.className = isActive
+          ? 'fit-exp-btn text-left p-3.5 rounded-xl border-2 border-[#0C2340] bg-[#0C2340] text-white cursor-pointer transition'
+          : 'fit-exp-btn text-left p-3.5 rounded-xl border border-slate-300 bg-white text-[#0C2340] hover:border-[#0C2340] cursor-pointer transition';
+        const sub = btn.querySelector('div:last-child');
+        if (sub) sub.className = isActive ? 'text-[11px] opacity-85 mt-0.5' : 'text-[11px] text-[#324A6D] mt-0.5';
+      });
+      renderProgramFinder();
+    }
+
+    function getDivisionLabel(age) {
+      if (age === 4) return 'Tee-Ball 4U';
+      if (age === 5) return 'Tee-Ball 5U';
+      if (age === 13) return '14U';
+      if (age === 15) return '16U';
+      return age + 'U';
+    }
+
+    function getEarlyBirdPrice(age) {
+      if (age <= 5) return '$400 Early Bird ($450 reg)';
+      if (age === 6) return '$575 Early Bird ($650 reg)';
+      return '$875 Early Bird ($1,100 reg)';
+    }
+
+    function renderProgramFinder() {
+      const sim = document.getElementById('fit-season-sim')?.value || 'today';
+      const divLabel = getDivisionLabel(fitAge);
+
+      // Render Age Pills
+      document.getElementById('fit-age-pills').innerHTML = AGE_CHOICES.map(a => `
+        <button
+          type="button"
+          onclick="setFitAge(${a.val})"
+          class="px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${fitAge === a.val ? 'bg-[#0C2340] text-white border border-[#0C2340] shadow-xs' : 'bg-white text-[#0C2340] border border-slate-300 hover:border-[#0C2340]'}"
+        >${a.label}</button>
+      `).join('');
+
+      const recs = [];
+
+      // 1. Discover Baseball (Ages 4-8, Brand New or Some Experience)
+      if (fitAge <= 8 && (fitExp === 'new' || fitExp === 'some')) {
+        recs.push({
+          tag: 'Best First Step • Ages 4–8',
+          tagCls: 'bg-emerald-100 text-emerald-800',
+          title: 'Discover Baseball',
+          meta: 'Ages 4–8 • Fun Group Intro',
+          desc: 'Low-pressure, high-fun introduction to throwing, catching, hitting, and running the bases—built specifically for young beginners.',
+          cta: 'Inquire / Register on LeagueApps ↗',
+          href: 'https://bedstuysluggersrbi.leagueapps.com/',
+          external: true
+        });
+      }
+
+      // 2. Introduction to Baseball (1-on-1 Training · 6 Sessions) — Great for beginners & 9+ who aged out of Discover!
+      if ((fitExp === 'new' || fitExp === 'some') && fitAge >= 6) {
+        const agedOutNote = fitAge >= 9 ? ' Since Discover Baseball caps at age 8, this is the ideal starting point!' : '';
+        recs.push({
+          tag: '1-on-1 Training • 6 Sessions',
+          tagCls: 'bg-blue-100 text-[#1559ED]',
+          title: 'Introduction to Baseball (1-on-1)',
+          meta: '6 Private Coaching Sessions • All Beginners Ages 6–16',
+          desc: `Focused 1-on-1 fundamentals covering grip, throwing, fielding, and hitting so your child steps onto the field with confidence.${agedOutNote}`,
+          cta: 'Request 6-Session Intro →',
+          href: '#parent-faq',
+          external: false
+        });
+      }
+
+      // 3. Level Up Your Baseball (1-on-1 Training · 8 Sessions) — For experienced players who want to get better!
+      if (fitExp === 'advanced' && fitAge >= 7) {
+        recs.push({
+          tag: '1-on-1 Training • 8 Sessions',
+          tagCls: 'bg-[#0C2340] text-sky-300',
+          title: 'Level Up Your Baseball (1-on-1)',
+          meta: '8 Private Sessions • Experienced Players',
+          desc: 'Built for players who already know the game and want to elevate mechanics, exit velocity, pitching command, or infield speed.',
+          cta: 'Request 8-Session Level Up →',
+          href: '#parent-faq',
+          external: false
+        });
+      }
+
+      // 4. Regular Season League / Summer-Only / Upcoming Tryouts (Dynamic by Season Simulator!)
+      if (sim === 'today') {
+        recs.push({
+          tag: `Open Now • ${divLabel}`,
+          tagCls: 'bg-red-100 text-[#D91B24]',
+          title: `Spring/Summer 2027 League (${divLabel})`,
+          meta: `${getEarlyBirdPrice(fitAge)} • Practices by Mar 1`,
+          desc: fitAge <= 6
+            ? 'Full Spring & Summer Tee-Ball / 6U season with official MLB Nike RBI uniform kit and Saturday games.'
+            : 'Full Spring (Apr–Jun) & Summer (Jul–Aug) season with 2 weekday practices + weekend doubleheaders and player evaluations.',
+          cta: `Register for ${divLabel} on LeagueApps ↗`,
+          href: DIVISION_URLS[fitAge] || 'register.html#spring-summer',
+          external: true
+        });
+      } else if (sim === 'after-may') {
+        recs.push({
+          tag: `Summer-Only Open • ${divLabel}`,
+          tagCls: 'bg-amber-100 text-amber-900',
+          title: `Summer-Only 2027 League (${divLabel})`,
+          meta: 'Spring Closed in May • Summer Season Jul 8 – Aug 20',
+          desc: 'Spring/Summer full-season registration has closed, and Summer-Only spots are open! Great way to jump into Brooklyn summer ball.',
+          cta: `Check Summer-Only ${divLabel} Spots ↗`,
+          href: 'register.html#spring-summer',
+          external: false
+        });
+      } else {
+        recs.push({
+          tag: `League Closed • Next Step`,
+          tagCls: 'bg-slate-200 text-[#0C2340]',
+          title: `Upcoming ${divLabel} Tryouts & Next Season Waitlist`,
+          meta: 'League Registration Currently Closed',
+          desc: 'Regular league rosters are closed right now—join the upcoming tryout & early-access notification list so you’re first in line when the next season opens.',
+          cta: 'Join Tryout / Next Season List →',
+          href: '#parent-faq',
+          external: false
+        });
+      }
+
+      // 5. High Competitive Travel Tryouts (Experienced 7U–16U)
+      if (fitExp === 'advanced' && fitAge >= 7) {
+        recs.push({
+          tag: 'By Tryout & Invitation',
+          tagCls: 'bg-amber-100 text-amber-900',
+          title: `High Competitive Travel Team (${divLabel})`,
+          meta: 'Regional Travel & Tournament Play',
+          desc: 'For dedicated players ready for higher competition. Register for your division and email admin@bedstuysluggers.org to request a tryout invite.',
+          cta: 'Express Travel Tryout Interest →',
+          href: 'mailto:admin@bedstuysluggers.org?subject=High%20Competitive%20Travel%20Team%20Interest',
+          external: false
+        });
+      }
+
+      // 6. Winter Training Clinics (When Today + Ages 6-16)
+      if (sim === 'today' && fitAge >= 6) {
+        recs.push({
+          tag: '❄️ Winter 2026/27 Open',
+          tagCls: 'bg-sky-100 text-[#1559ED]',
+          title: fitAge === 6 ? 'Winter Performance Academy (#1 Conditioning)' : 'Winter Performance Academy & Skill Clinics',
+          meta: fitAge === 6 ? 'Ages 6–16 • Tue/Thu 6–8 PM • $399' : 'Conditioning ($399) + Pitching, Catching, Hitting & Infield ($199)',
+          desc: 'Off-season conditioning with Wayne Morgan (NFL) plus optional MLB-led skill clinics. Use our interactive schedule builder to mix & match.',
+          cta: 'Build Your Winter Schedule →',
+          href: 'register.html#winter-schedule-builder',
+          external: false
+        });
+      }
+
+      const ageLabel = AGE_CHOICES.find(a => a.val === fitAge)?.label || ('Age ' + fitAge);
+      const expLabel = fitExp === 'new' ? 'Brand New' : fitExp === 'some' ? 'Played Before' : 'Experienced / Competitive';
+
+      document.getElementById('fit-results').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="font-extrabold text-[#0C2340]">
+            Showing <span class="text-[#1559ED]">${recs.length} matching options</span> for <strong>${ageLabel}</strong> · <strong>${expLabel}</strong>
+          </div>
+          ${fitAge >= 9 && fitExp === 'new' ? '<span class="text-[11px] text-[#324A6D]">ℹ️ Discover Baseball (ages 4–8) is automatically hidden for age 9+.</span>' : ''}
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          ${recs.map(r => `
+            <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs flex flex-col justify-between gap-3">
+              <div class="space-y-1.5">
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase ${r.tagCls}">${r.tag}</span>
+                <h3 class="text-sm sm:text-base font-extrabold text-[#0C2340] m-0">${r.title}</h3>
+                <div class="text-[11px] font-bold text-[#1559ED]">${r.meta}</div>
+                <p class="text-xs text-[#324A6D] leading-relaxed m-0">${r.desc}</p>
+              </div>
+              <a href="${r.href}" ${r.external ? 'target="_blank" rel="noopener"' : ''} class="block text-center bg-[#0C2340] hover:bg-[#1559ED] text-white font-bold py-2 px-3.5 rounded-xl text-xs no-underline transition">
+                ${r.cta}
+              </a>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    renderProgramFinder();
   </script>
 </body>
 </html>

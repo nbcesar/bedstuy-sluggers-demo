@@ -742,8 +742,7 @@
       'TB': {
         badge: 'Ages 4–5 (as of May 1, 2027) • Tee-Ball Divisions',
         title: 'Tee-Ball 4U & Tee-Ball 5U',
-        coach: 'Coach Bob Powers (20+ yrs youth coaching) & Sluggers Staff',
-        coachImg: 'https://www.bedstuysluggers.org/wp-content/uploads/2025/03/COACH-POWERS-150x150.png',
+        included: 'Official MLB Nike RBI jersey, cap, pants & socks + shared team bats & helmets',
         schedule: 'Practices start by Mar 1 (Bed-Stuy fields) • Spring Apr 15–Jun 25 • Summer Jul 8–Aug 20',
         earlyBird: '$400', regular: '$450', savings: 'Save $50',
         desc: 'Our introductory Nike RBI Tee-Ball experience for Bed-Stuy’s youngest ballplayers. Kids build confidence, coordination, base-running, and a love for the game in a supportive team environment.',
@@ -755,8 +754,7 @@
       '6U': {
         badge: 'Age 6 (as of May 1, 2027) • Fundamentals Division',
         title: '6U Bed-Stuy Sluggers Nike RBI',
-        coach: 'Coach Bob Powers & Developmental Coaching Staff',
-        coachImg: 'https://www.bedstuysluggers.org/wp-content/uploads/2025/03/COACH-POWERS-150x150.png',
+        included: 'Official MLB Nike RBI uniform kit + shared team bats, helmets & catcher gear',
         schedule: '2 Weekday Practices (~2 hrs) + Weekend Doubleheader • Bed-Stuy & Brooklyn Fields',
         earlyBird: '$575', regular: '$650', savings: 'Save $75',
         desc: 'Bridges Tee-Ball into live baseball fundamentals—throwing mechanics, fielding positions, swinging at pitched balls, and team sportsmanship across both Spring and Summer seasons.',
@@ -767,8 +765,7 @@
       '7U10U': {
         badge: 'Ages 7–10 (as of May 1, 2027) • Developmental & Kid-Pitch',
         title: '7U, 8U, 9U & 10U Nike RBI Divisions',
-        coach: 'Coaches Sidney Wormsby, Adam Rashid, Baraka Wilson, EJ Maxwell & Brendan Mapes',
-        coachImg: 'https://www.bedstuysluggers.org/wp-content/uploads/2025/03/COACH-WORMSBY-150x150.png',
+        included: 'Full MLB Nike RBI uniform kit, player evaluations & GameChanger team scoring',
         schedule: '2 Weekday Practices (~2 hrs, starting by Mar 1) + 1 Weekend Doubleheader',
         earlyBird: '$875', regular: '$1,100', savings: 'Save $225',
         desc: 'Full Spring & Summer baseball teaching pitching, catching, infield/outfield defense, baserunning, and competitive game IQ. All players complete evaluations so coaches can place each athlete in the best developmental fit.',
@@ -782,8 +779,7 @@
       '11U16U': {
         badge: 'Ages 11–16 (as of May 1, 2027) • Senior & Competitive RBI',
         title: '11U, 12U, 14U & 16U Nike RBI Divisions',
-        coach: 'Coach Jacob Tobin (BMCC), Coach Sidney Wormsby & Senior Staff',
-        coachImg: 'https://www.bedstuysluggers.org/wp-content/uploads/2025/03/COACH-RASHID-150x150.png',
+        included: 'Full MLB Nike RBI uniform kit, evaluations & optional High Competitive Travel tryouts',
         schedule: '2 Weekday Practices (~2 hrs, starting by Mar 1) + 1 Weekend Doubleheader',
         earlyBird: '$875', regular: '$1,100', savings: 'Save $225',
         desc: 'High-level Spring & Summer competition preparing Central Brooklyn athletes for middle school, high school varsity, and regional travel play across Brooklyn and NYC.',
@@ -823,9 +819,9 @@
           </div>
           <p class="text-xs sm:text-sm text-[#324A6D] leading-relaxed m-0">${p.desc}</p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-            <div class="p-3 rounded-xl bg-[#F3F5F8] border border-slate-200 flex items-center gap-3">
-              <img src="${p.coachImg}" alt="${p.coach}" class="w-12 h-12 rounded-lg object-cover shrink-0" />
-              <div><div class="text-slate-500 font-semibold">Division Coaching Staff</div><div class="font-bold text-[#0C2340] mt-0.5">${p.coach}</div></div>
+            <div class="p-3 rounded-xl bg-[#F3F5F8] border border-slate-200 flex flex-col justify-center">
+              <div class="text-slate-500 font-semibold">Included With Registration</div>
+              <div class="font-bold text-[#0C2340] mt-0.5">✓ ${p.included}</div>
             </div>
             <div class="p-3 rounded-xl bg-[#F3F5F8] border border-slate-200 flex flex-col justify-center">
               <div class="text-slate-500 font-semibold">2027 Schedule &amp; Fields</div>

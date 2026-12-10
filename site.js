@@ -32,7 +32,6 @@
       { id: 'home', label: 'Home', href: 'index.html', mobileIcon: '🏠', mobileLabel: 'Home' },
       { id: 'register', label: 'Register', href: 'register.html', mobileIcon: '📝', mobileLabel: 'Register', badgeDot: 'red' },
       { id: 'dugout', label: 'Game Day', href: 'game-day.html', mobileIcon: '⚾', mobileLabel: 'Game Day', badgeDot: 'green' },
-      { id: 'coaches', label: 'Coaches & Dev', href: 'coaches.html', mobileIcon: '🧢', mobileLabel: 'Coaches' },
       { id: 'support', label: 'Support Us', href: 'support.html', mobileIcon: '🤝', mobileLabel: 'Support' },
       { id: 'shop', label: 'Shop', href: 'shop.html', mobileIcon: '👕', mobileLabel: 'Shop' }
     ];
@@ -140,7 +139,7 @@
           </div>
         </footer>
 
-        <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 shadow-lg px-1 py-1.5 grid grid-cols-6 gap-0.5 text-xs">
+        <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 shadow-lg px-1.5 py-1.5 grid grid-cols-5 gap-1 text-xs">
           ${mobileLinks}
         </nav>
 
