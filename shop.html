@@ -10,90 +10,1173 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    body { font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif; background-color: #FFFFFF; color: #0C2340; }
+    html { scroll-padding-top: 96px; }
+    body { font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif; background-color: #F7F7F5; color: #0C2340; overflow-x: hidden; }
     @keyframes pulse-dot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(1.25); } }
     .live-dot { animation: pulse-dot 1.8s infinite ease-in-out; }
+    @media (prefers-reduced-motion: reduce) {
+      .live-dot { animation: none; }
+      * { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+    }
+    .merch-watermark {
+      background-image: radial-gradient(rgba(12, 35, 64, 0.035) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .scroll-anchor { scroll-margin-top: 96px; }
   </style>
 </head>
-<body class="bg-white text-[#0C2340] antialiased m-0 p-0 pb-20 lg:pb-0">
+<body class="bg-[#F7F7F5] text-[#0C2340] antialiased m-0 p-0 pb-24 lg:pb-0">
   <div id="site-header"></div>
 
-  <main>
-    <section class="py-10 px-4 bg-[#F3F5F8] min-h-[75vh]">
-      <div class="max-w-6xl mx-auto space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-2xs">
-          <div>
-            <span class="text-xs font-extrabold uppercase tracking-widest text-[#D91B24]">Official League Merch Store</span>
-            <h1 class="text-2xl sm:text-3xl font-extrabold text-[#0C2340] m-0 mt-1">
-              The Sluggers Clubhouse Shop
-            </h1>
-            <p class="text-xs sm:text-sm text-[#324A6D] m-0 mt-1">
-              Featuring the real products from <code>bedstuysluggers.org/shop/</code>—now with clean titles, organized categories, and a scholarship round-up at checkout.
-            </p>
-          </div>
+  <main id="shop-root" class="min-h-[75vh] merch-watermark"></main>
 
-          <div class="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs shrink-0">
-            <button onclick="filterMerch('all')" data-cat="all" class="merch-tab px-3.5 py-2 rounded-xl font-bold bg-[#0C2340] text-white cursor-pointer border-0">All Merch</button>
-            <button onclick="filterMerch('family')" data-cat="family" class="merch-tab px-3.5 py-2 rounded-xl font-semibold bg-[#F3F5F8] text-[#324A6D] hover:text-[#0C2340] cursor-pointer border border-slate-200">Mom, Dad, Aunty &amp; Uncle</button>
-            <button onclick="filterMerch('streetwear')" data-cat="streetwear" class="merch-tab px-3.5 py-2 rounded-xl font-semibold bg-[#F3F5F8] text-[#324A6D] hover:text-[#0C2340] cursor-pointer border border-slate-200">Tees &amp; Youth</button>
-            <button onclick="filterMerch('equipment')" data-cat="equipment" class="merch-tab px-3.5 py-2 rounded-xl font-semibold bg-[#F3F5F8] text-[#324A6D] hover:text-[#0C2340] cursor-pointer border border-slate-200">Mugs &amp; Gear</button>
-          </div>
-        </div>
-
-        <div id="merch-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+  <!-- Quick-View Product Modal -->
+  <div
+    id="quickview-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="qv-product-title"
+    class="hidden fixed inset-0 z-50 bg-[#0C2340]/65 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4"
+  >
+    <div class="bg-white border border-slate-200 rounded-t-2xl sm:rounded-2xl max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-2xl relative">
+      <div class="sticky top-0 z-10 flex items-center justify-between px-5 py-3.5 bg-white/95 backdrop-blur border-b border-slate-200">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-[#324A6D]">Quick View</span>
+        <button
+          id="qv-close-btn"
+          type="button"
+          onclick="closeQuickView()"
+          aria-label="Close quick view"
+          class="min-w-[44px] min-h-[44px] -mr-2 flex items-center justify-center rounded-lg text-[#324A6D] hover:text-[#0C2340] hover:bg-slate-100 bg-transparent border-0 font-bold text-base cursor-pointer"
+        >✕</button>
       </div>
-    </section>
-  </main>
+      <div id="quickview-body" class="p-5 sm:p-6"></div>
+    </div>
+  </div>
 
   <div id="site-footer"></div>
 
+  <script src="data/merch.js"></script>
   <script src="site.js"></script>
   <script>
     renderSharedChrome('shop');
 
-    const merchProducts = [
-      { id: 'hitters-tee', name: '"I Only Raise Hitters" Unisex Jersey Tee', price: 25, category: 'family', badge: 'Parent Favorite', img: 'https://www.bedstuysluggers.org/wp-content/uploads/2024/06/18102-58-300x300.jpg' },
-      { id: 'baseball-mom-crew', name: 'Bed-Stuy Sluggers "Baseball Mom" Crewneck Sweatshirt', price: 37, category: 'family', badge: 'Cozy Fleece', img: 'https://www.bedstuysluggers.org/wp-content/uploads/2024/06/25456-300x300.jpg' },
-      { id: 'baseball-dad-tee', name: 'Bed-Stuy Sluggers "Baseball Dad" Short Sleeve Tee', price: 25, category: 'family', badge: 'Sideline Classic', img: 'https://www.bedstuysluggers.org/wp-content/uploads/2024/06/18086-58-300x300.jpg' },
-      { id: 'aunty-tee', name: 'Bed-Stuy Sluggers "Baseball Aunty & Uncle" Tee', price: 25, category: 'family', badge: 'Family Pride', img: 'https://www.bedstuysluggers.org/wp-content/uploads/2024/06/18086-116-300x300.jpg' },
-      { id: 'classic-grey-tee', name: 'Bed-Stuy Sluggers Classic Grey Logo Tee', price: 25, category: 'streetwear', badge: 'Official Logo', img: 'https://www.bedstuysluggers.org/wp-content/uploads/2023/12/Bedstuy_sluggers_T_Shirt_Grey_Main-300x300.jpeg' },
-      { id: 'icons-tee', name: 'Bed-Stuy Sluggers "Icons" Unisex Tee', price: 30, category: 'streetwear', badge: 'Brooklyn Edition', img: 'https://www.bedstuysluggers.org/wp-content/uploads/2024/06/18094-300x300.jpg' },
-      { id: 'ceramic-mug', name: 'Bed-Stuy Sluggers 11oz Ceramic Coffee Mug', price: 15, category: 'equipment', badge: 'Morning Games', img: 'https://www.bedstuysluggers.org/wp-content/uploads/2024/06/65216-300x300.jpg' },
-      { id: 'kids-sunglasses', name: 'Youth Baseball Sunglasses (3-Pack • Ages 6–14)', price: 18, category: 'equipment', badge: 'Equipment List', img: 'https://www.bedstuysluggers.org/wp-content/uploads/2025/04/3PACK-Kids-Sunglasses-for-6-14-Boys-Girls-300x300.jpg' }
-    ];
+    (function () {
+      const DATA = window.BSS_MERCH;
+      const CFG = DATA.config;
+      const COLLECTIONS = DATA.collections.filter(c => c.visible).sort((a, b) => a.order - b.order);
+      const PRODUCTS = DATA.products;
+      const LEGACY = DATA.legacyFavorites || [];
+      const root = document.getElementById('shop-root');
+      let qvLastFocus = null;
 
-    function filterMerch(cat) {
-      document.querySelectorAll('.merch-tab').forEach(btn => {
-        btn.className = btn.dataset.cat === cat
-          ? 'merch-tab px-3.5 py-2 rounded-xl font-bold bg-[#0C2340] text-white cursor-pointer border-0'
-          : 'merch-tab px-3.5 py-2 rounded-xl font-semibold bg-[#F3F5F8] text-[#324A6D] hover:text-[#0C2340] cursor-pointer border border-slate-200';
+      // Active product-view state keyed by container ('page' or 'qv')
+      const detailState = {};
+
+      function esc(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function getCollectionById(id) {
+        return COLLECTIONS.find(c => c.id === id) || null;
+      }
+
+      function getProductById(id) {
+        return PRODUCTS.find(p => p.id === id) || null;
+      }
+
+      function formatPrice(price, isEst) {
+        if (price === null || price === undefined) return 'Price TBA';
+        const suffix = (isEst && CFG.showDemoPriceTag) ? ' <span class="text-xs font-semibold text-[#324A6D]">Est.</span>' : '';
+        return `$${price}.00${suffix}`;
+      }
+
+      function badgeStyle(badge) {
+        const b = String(badge || '').toLowerCase();
+        if (b === 'core') return 'bg-[#0C2340] text-white';
+        if (b.includes('team-issued')) return 'bg-amber-100 text-amber-900 border border-amber-300';
+        if (b.includes('special edition')) return 'bg-sky-100 text-sky-900 border border-sky-300';
+        if (b.includes('city edition')) return 'bg-[#1559ED] text-white';
+        if (b.includes('customizable')) return 'bg-emerald-50 text-emerald-800 border border-emerald-300';
+        if (b.includes('baby')) return 'bg-pink-100 text-pink-900 border border-pink-200';
+        return 'bg-white/95 text-[#0C2340] border border-slate-200';
+      }
+
+      function parseUrlState() {
+        const params = new URLSearchParams(window.location.search);
+        const productId = params.get('product');
+        const collectionId = params.get('collection');
+        const collections = params.get('collections') ? params.get('collections').split(',').filter(Boolean) : [];
+        const audience = params.get('audience') || 'all';
+        const type = params.get('type') || 'all';
+        const sort = params.get('sort') || 'featured';
+        return { productId, collectionId, collections, audience, type, sort };
+      }
+
+      function buildShopUrl(next) {
+        const params = new URLSearchParams();
+        if (next.productId) {
+          params.set('product', next.productId);
+        } else if (next.collectionId) {
+          params.set('collection', next.collectionId);
+          if (next.audience && next.audience !== 'all') params.set('audience', next.audience);
+          if (next.sort && next.sort !== 'featured') params.set('sort', next.sort);
+        } else {
+          if (next.collections && next.collections.length) params.set('collections', next.collections.join(','));
+          if (next.audience && next.audience !== 'all') params.set('audience', next.audience);
+          if (next.type && next.type !== 'all') params.set('type', next.type);
+          if (next.sort && next.sort !== 'featured') params.set('sort', next.sort);
+        }
+        const qs = params.toString();
+        return qs ? `shop.html?${qs}` : 'shop.html';
+      }
+
+      window.navigateShop = function (next, opts) {
+        const url = buildShopUrl(next);
+        if (opts && opts.replace) {
+          history.replaceState(null, '', url);
+        } else {
+          history.pushState(null, '', url);
+        }
+        renderRoute(!opts || opts.scrollTop !== false);
+      };
+
+      window.addEventListener('popstate', function () {
+        closeQuickView();
+        renderRoute(true);
       });
-      const list = cat === 'all' ? merchProducts : merchProducts.filter(p => p.category === cat);
-      document.getElementById('merch-grid').innerHTML = list.map(p => `
-        <div class="bg-white border border-slate-200 rounded-2xl p-4 flex flex-col justify-between gap-3 shadow-xs hover:shadow-md transition">
-          <div>
-            <div class="h-44 rounded-xl bg-[#F3F5F8] overflow-hidden relative mb-3 flex items-center justify-center">
-              <img src="${p.img}" alt="${p.name}" class="w-full h-full object-contain p-2" />
-              <span class="absolute top-2 left-2 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#0C2340] text-white">${p.badge}</span>
+
+      function sortProducts(list, sort) {
+        const arr = list.slice();
+        if (sort === 'price-asc') {
+          arr.sort((a, b) => (a.price ?? 9999) - (b.price ?? 9999));
+        } else if (sort === 'price-desc') {
+          arr.sort((a, b) => (b.price ?? -1) - (a.price ?? -1));
+        } else if (sort === 'name-asc') {
+          arr.sort((a, b) => a.name.localeCompare(b.name));
+        }
+        return arr;
+      }
+
+      function renderEditorialHero(eyebrow, title, label, subtitle, breadcrumbHtml) {
+        return `
+          <section class="bg-[#0C2340] text-white relative overflow-hidden border-b border-slate-800">
+            <div class="absolute inset-0 opacity-[0.04] pointer-events-none select-none flex items-center justify-end pr-8 text-[140px] sm:text-[210px] font-black tracking-tighter leading-none" aria-hidden="true">BS</div>
+            <div class="max-w-6xl mx-auto px-4 py-8 sm:py-11 relative z-10 space-y-3">
+              ${breadcrumbHtml ? `<div class="text-sm text-slate-300">${breadcrumbHtml}</div>` : ''}
+              <div class="flex items-center gap-2.5">
+                <span class="inline-block w-6 h-1 rounded-full bg-[#60A5FA]" aria-hidden="true"></span>
+                <span class="text-xs sm:text-sm font-bold uppercase tracking-[0.18em] text-slate-200">${esc(eyebrow)}</span>
+              </div>
+              <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div class="space-y-2 max-w-2xl">
+                  <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white m-0 leading-tight">${esc(title)}</h1>
+                  <div class="inline-flex items-center gap-2">
+                    <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-[#93C5FD]">${esc(label)}</span>
+                    ${CFG.demoMode ? '<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-white/10 text-slate-200 border border-white/15">Interactive Demo Preview</span>' : ''}
+                  </div>
+                  ${subtitle ? `<p class="text-sm sm:text-base text-slate-200 m-0 leading-relaxed pt-1">${esc(subtitle)}</p>` : ''}
+                </div>
+                ${CFG.preorder && CFG.preorder.enabled ? `
+                  <div class="bg-white/10 border border-white/15 rounded-xl p-3.5 max-w-sm text-xs sm:text-sm text-slate-200 leading-snug shrink-0">
+                    <div class="font-bold text-[#93C5FD] uppercase tracking-wider text-xs mb-1">${esc(CFG.preorder.label)}</div>
+                    <p class="m-0 text-xs leading-relaxed">${esc(CFG.preorder.note)}</p>
+                  </div>
+                ` : ''}
+              </div>
             </div>
-            <div class="font-bold text-sm text-[#0C2340] leading-snug">${p.name}</div>
-          </div>
-          <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between">
-            <span class="text-sm font-extrabold text-[#D91B24]">$${p.price}.00</span>
-            <button onclick="addProduct('${p.id}')" class="bg-[#0C2340] hover:bg-[#1559ED] text-white font-bold px-3.5 py-1.5 rounded-lg text-xs transition cursor-pointer border-0">
-              + Add to Bag
-            </button>
-          </div>
-        </div>
-      `).join('');
-    }
+          </section>
+        `;
+      }
 
-    function addProduct(id) {
-      const item = merchProducts.find(p => p.id === id);
-      if (item) addToCartItem(item);
-    }
+      function renderProductCard(p, lazy) {
+        const primaryColor = p.colors[0];
+        const primaryImg = primaryColor.images[0];
+        const primaryCol = getCollectionById(p.collections[0]);
+        const badges = (p.badges || []).slice(0, 2).map(b =>
+          `<span class="text-xs font-bold px-2.5 py-0.5 rounded-full shadow-2xs ${badgeStyle(b)}">${esc(b)}</span>`
+        ).join('');
+        const swatches = p.colors.map(c =>
+          `<span title="${esc(c.name)}" class="w-4 h-4 rounded-full border border-slate-300 inline-block shrink-0" style="background-color:${esc(c.swatch)};"></span>`
+        ).join('');
+        const audienceLabel = p.audience.map(a => a.charAt(0).toUpperCase() + a.slice(1)).join(' • ');
+        const productHref = buildShopUrl({ productId: p.id });
 
-    filterMerch('all');
+        return `
+          <article class="bg-white border border-slate-200 rounded-2xl overflow-hidden flex flex-col justify-between shadow-2xs hover:shadow-md transition group">
+            <div>
+              <a
+                href="${productHref}"
+                onclick="event.preventDefault(); navigateShop({ productId: '${esc(p.id)}' })"
+                class="block relative bg-[#F7F6F2] aspect-square overflow-hidden p-3 no-underline"
+              >
+                <img
+                  src="${esc(primaryImg.src)}"
+                  alt="${esc(primaryImg.alt)}"
+                  width="400"
+                  height="400"
+                  ${lazy ? 'loading="lazy"' : ''}
+                  decoding="async"
+                  class="w-full h-full object-contain group-hover:scale-[1.03] transition duration-300"
+                />
+                <div class="absolute top-2.5 left-2.5 flex flex-wrap gap-1.5">${badges}</div>
+              </a>
+
+              <div class="p-3.5 sm:p-4 space-y-1.5">
+                <div class="text-xs font-semibold uppercase tracking-wider text-[#324A6D] truncate">
+                  ${primaryCol ? esc(primaryCol.name) : 'Merchandise'}
+                </div>
+                <h3 class="text-sm sm:text-base font-bold text-[#0C2340] leading-snug m-0">
+                  <a
+                    href="${productHref}"
+                    onclick="event.preventDefault(); navigateShop({ productId: '${esc(p.id)}' })"
+                    class="text-[#0C2340] hover:text-[#1559ED] no-underline"
+                  >${esc(p.name)}</a>
+                </h3>
+                <div class="flex items-center gap-2 pt-1 flex-wrap">
+                  <div class="flex items-center gap-1" aria-label="Available colors">${swatches}</div>
+                  <span class="text-xs text-[#324A6D]">${p.colors.length} ${p.colors.length === 1 ? 'color' : 'colors'} • ${esc(audienceLabel)}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="px-3.5 sm:px-4 pb-3.5 sm:pb-4 pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+              <div class="text-sm sm:text-base font-extrabold text-[#D91B24]">${formatPrice(p.price, p.priceIsEstimate)}</div>
+              <button
+                type="button"
+                onclick="openQuickView('${esc(p.id)}')"
+                class="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#0C2340] hover:bg-[#1559ED] text-white text-sm font-bold border-0 cursor-pointer transition shrink-0"
+              >
+                Select
+              </button>
+            </div>
+          </article>
+        `;
+      }
+
+      function renderLanding(state) {
+        document.title = `${CFG.storeTitle} | Bed-Stuy Sluggers RBI`;
+        const coreProducts = PRODUCTS.filter(p => p.isCore);
+
+        // Filtered all-products list
+        let filtered = PRODUCTS.filter(p => {
+          if (state.collections.length && !p.collections.some(c => state.collections.includes(c))) return false;
+          if (state.audience !== 'all' && !p.audience.includes(state.audience)) return false;
+          if (state.type !== 'all' && p.type !== state.type) return false;
+          return true;
+        });
+        filtered = sortProducts(filtered, state.sort);
+
+        const activeFilterCount =
+          state.collections.length +
+          (state.audience !== 'all' ? 1 : 0) +
+          (state.type !== 'all' ? 1 : 0);
+
+        const collectionTilesHtml = COLLECTIONS.map(col => {
+          const count = PRODUCTS.filter(p => p.collections.includes(col.id)).length;
+          const href = buildShopUrl({ collectionId: col.id });
+          return `
+            <a
+              href="${href}"
+              onclick="event.preventDefault(); navigateShop({ collectionId: '${esc(col.id)}' })"
+              class="group bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-2xs hover:shadow-md hover:border-[#1559ED]/40 transition no-underline flex flex-col"
+            >
+              <div class="aspect-[4/3] bg-[#F7F6F2] p-4 flex items-center justify-center relative overflow-hidden">
+                <img
+                  src="${esc(col.heroImage)}"
+                  alt="${esc(col.name)} collection preview"
+                  width="400"
+                  height="300"
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-full object-contain group-hover:scale-105 transition duration-300"
+                />
+                <span class="absolute top-2.5 left-2.5 text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#0C2340] text-white">${count} ${count === 1 ? 'item' : 'items'}</span>
+              </div>
+              <div class="p-4 flex-1 flex flex-col justify-between gap-2">
+                <div>
+                  <div class="text-xs font-bold uppercase tracking-widest text-[#1559ED]">Collection</div>
+                  <h3 class="text-base font-extrabold text-[#0C2340] group-hover:text-[#1559ED] m-0 mt-0.5 leading-snug">${esc(col.name)}</h3>
+                  <p class="text-sm text-[#324A6D] m-0 mt-1 line-clamp-2">${esc(col.tagline)}</p>
+                </div>
+                <div class="text-sm font-bold text-[#0C2340] group-hover:text-[#1559ED] pt-1">Explore collection →</div>
+              </div>
+            </a>
+          `;
+        }).join('');
+
+        const collectionChipsHtml = COLLECTIONS.map(col => {
+          const active = state.collections.includes(col.id);
+          return `
+            <button
+              type="button"
+              aria-pressed="${active ? 'true' : 'false'}"
+              onclick="toggleCollectionFilter('${esc(col.id)}')"
+              class="min-h-[44px] px-3.5 py-2 rounded-xl text-sm font-semibold whitespace-nowrap cursor-pointer transition ${
+                active
+                  ? 'bg-[#0C2340] text-white border border-[#0C2340]'
+                  : 'bg-white text-[#324A6D] hover:text-[#0C2340] border border-slate-200'
+              }"
+            >${esc(col.name)}</button>
+          `;
+        }).join('');
+
+        const audienceOptions = [
+          { id: 'all', label: 'All Ages' },
+          { id: 'adult', label: 'Adult' },
+          { id: 'youth', label: 'Youth' },
+          { id: 'baby', label: 'Baby' }
+        ];
+        const audienceChipsHtml = audienceOptions.map(opt => {
+          const active = state.audience === opt.id;
+          return `
+            <button
+              type="button"
+              aria-pressed="${active ? 'true' : 'false'}"
+              onclick="setAudienceFilter('${opt.id}')"
+              class="min-h-[44px] px-3.5 py-2 rounded-xl text-sm font-semibold whitespace-nowrap cursor-pointer transition ${
+                active
+                  ? 'bg-[#1559ED] text-white border border-[#1559ED]'
+                  : 'bg-white text-[#324A6D] hover:text-[#0C2340] border border-slate-200'
+              }"
+            >${opt.label}</button>
+          `;
+        }).join('');
+
+        const typeOptions = [
+          { id: 'all', label: 'All Types' },
+          { id: 'hats', label: 'Hats & Beanies' },
+          { id: 'tees', label: 'Tees' },
+          { id: 'hoodies', label: 'Hoodies' },
+          { id: 'jerseys', label: 'Jerseys & Jackets' },
+          { id: 'socks', label: 'Socks' },
+          { id: 'bags-belts', label: 'Bags & Belts' },
+          { id: 'baby', label: 'Baby' }
+        ];
+
+        const legacyHtml = LEGACY.map(item => `
+          <article class="bg-white border border-slate-200 rounded-2xl p-4 flex flex-col justify-between gap-3 shadow-2xs hover:shadow-md transition">
+            <div>
+              <div class="aspect-square rounded-xl bg-[#F3F5F8] overflow-hidden relative mb-3 flex items-center justify-center p-2">
+                <img src="${esc(item.img)}" alt="${esc(item.name)}" width="300" height="300" loading="lazy" decoding="async" class="w-full h-full object-contain" />
+                <span class="absolute top-2 left-2 text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#0C2340] text-white">${esc(item.badge)}</span>
+              </div>
+              <div class="text-xs font-semibold uppercase tracking-wider text-[#324A6D]">${esc(item.category)}</div>
+              <h3 class="font-bold text-sm sm:text-base text-[#0C2340] leading-snug m-0 mt-0.5">${esc(item.name)}</h3>
+            </div>
+            <div class="space-y-2.5 pt-2 border-t border-slate-100">
+              ${item.sizes.length > 1 ? `
+                <label class="block">
+                  <span class="sr-only">Size for ${esc(item.name)}</span>
+                  <select id="legacy-size-${esc(item.id)}" class="w-full min-h-[40px] rounded-lg border border-slate-300 bg-[#F3F5F8] px-2.5 text-sm font-semibold text-[#0C2340]">
+                    ${item.sizes.map(s => `<option value="${esc(s)}">Size: ${esc(s)}</option>`).join('')}
+                  </select>
+                </label>
+              ` : `<div class="text-xs font-semibold text-[#324A6D]">Size: ${esc(item.sizes[0])}</div>`}
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-base font-extrabold text-[#D91B24]">$${item.price}.00</span>
+                <button
+                  type="button"
+                  onclick="addLegacyToBag('${esc(item.id)}')"
+                  class="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#0C2340] hover:bg-[#1559ED] text-white text-sm font-bold border-0 cursor-pointer transition"
+                >+ Add</button>
+              </div>
+            </div>
+          </article>
+        `).join('');
+
+        root.innerHTML = `
+          ${renderEditorialHero(CFG.eyebrow, CFG.storeTitle, 'NEW 2027 LINEUP PREVIEW', CFG.subtitle, '')}
+
+          <!-- Core Essentials Row (6 Core Concepts) -->
+          <section id="core-essentials" class="scroll-anchor max-w-6xl mx-auto px-4 pt-10 pb-6 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="inline-block w-4 h-1 rounded-full bg-[#1559ED]"></span>
+                  <span class="text-xs font-extrabold uppercase tracking-[0.18em] text-[#1559ED]">Core Concept Line</span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0C2340] m-0 mt-1">Core Essentials</h2>
+              </div>
+              <p class="text-sm text-[#324A6D] m-0">The 6 signature silhouettes designed for players, parents, and Brooklyn fans.</p>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5">
+              ${coreProducts.map((p, i) => renderProductCard(p, i >= 3)).join('')}
+            </div>
+          </section>
+
+          <!-- 8 Collections Grid -->
+          <section id="collections" class="scroll-anchor max-w-6xl mx-auto px-4 py-8 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="inline-block w-4 h-1 rounded-full bg-[#D91B24]"></span>
+                  <span class="text-xs font-extrabold uppercase tracking-[0.18em] text-[#D91B24]">8 Official Collections</span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0C2340] m-0 mt-1">Shop by Collection</h2>
+              </div>
+              <a href="#all-products" class="text-sm font-bold text-[#1559ED] hover:underline no-underline">Jump to all ${PRODUCTS.length} new items ↓</a>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+              ${collectionTilesHtml}
+            </div>
+          </section>
+
+          <!-- All Products Catalog with URL-Synced Filters -->
+          <section id="all-products" class="scroll-anchor max-w-6xl mx-auto px-4 py-8 space-y-5">
+            <div class="bg-[#0C2340] text-white px-5 py-3.5 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h2 class="text-lg sm:text-xl font-extrabold m-0">All New Lineup Products</h2>
+                <p class="text-xs sm:text-sm text-slate-300 m-0">Showing ${filtered.length} of ${PRODUCTS.length} items from the 14-page sell sheet</p>
+              </div>
+              ${activeFilterCount > 0 ? `
+                <button type="button" onclick="clearAllFilters()" class="min-h-[40px] px-3.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-sm font-bold border-0 cursor-pointer self-start sm:self-auto">
+                  Clear Filters (${activeFilterCount})
+                </button>
+              ` : ''}
+            </div>
+
+            <!-- Filter Bar -->
+            <div class="bg-white border border-slate-200 rounded-2xl p-4 space-y-3.5 shadow-2xs">
+              <div class="space-y-1.5">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-[#324A6D]">Filter by Collection</div>
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                  ${collectionChipsHtml}
+                </div>
+              </div>
+
+              <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-2 border-t border-slate-100">
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-[#324A6D] shrink-0">Age:</span>
+                  ${audienceChipsHtml}
+                </div>
+
+                <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5">
+                  <label class="flex items-center gap-2 text-sm font-semibold text-[#324A6D]">
+                    <span class="sr-only">Product type</span>
+                    <select onchange="setTypeFilter(this.value)" class="min-h-[44px] rounded-xl border border-slate-300 bg-[#F3F5F8] px-3 text-sm font-semibold text-[#0C2340]">
+                      ${typeOptions.map(t => `<option value="${t.id}" ${state.type === t.id ? 'selected' : ''}>${t.label}</option>`).join('')}
+                    </select>
+                  </label>
+                  <label class="flex items-center gap-2 text-sm font-semibold text-[#324A6D]">
+                    <span class="sr-only">Sort products</span>
+                    <select onchange="setSortFilter(this.value)" class="min-h-[44px] rounded-xl border border-slate-300 bg-[#F3F5F8] px-3 text-sm font-semibold text-[#0C2340]">
+                      <option value="featured" ${state.sort === 'featured' ? 'selected' : ''}>Sort: Featured</option>
+                      <option value="price-asc" ${state.sort === 'price-asc' ? 'selected' : ''}>Price: Low → High</option>
+                      <option value="price-desc" ${state.sort === 'price-desc' ? 'selected' : ''}>Price: High → Low</option>
+                      <option value="name-asc" ${state.sort === 'name-asc' ? 'selected' : ''}>Name: A → Z</option>
+                    </select>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            ${filtered.length ? `
+              <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5">
+                ${filtered.map(p => renderProductCard(p, true)).join('')}
+              </div>
+            ` : `
+              <div class="bg-white border border-slate-200 rounded-2xl p-10 text-center space-y-3">
+                <div class="text-3xl">⚾</div>
+                <div class="text-base font-extrabold text-[#0C2340]">No merch matches those filters</div>
+                <p class="text-sm text-[#324A6D] m-0">Try clearing a collection or age filter to see more Bed-Stuy Sluggers gear.</p>
+                <button type="button" onclick="clearAllFilters()" class="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#0C2340] text-white text-sm font-bold border-0 cursor-pointer">Reset Filters</button>
+              </div>
+            `}
+          </section>
+
+          <!-- Current Fan Favorites (Existing 8 WooCommerce Products) -->
+          <section id="fan-favorites" class="scroll-anchor max-w-6xl mx-auto px-4 pt-6 pb-14 space-y-5">
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <span class="text-xs font-extrabold uppercase tracking-[0.18em] text-[#D91B24]">Currently Available on bedstuysluggers.org</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-[#0C2340] m-0 mt-0.5">Current Fan Favorites</h2>
+                <p class="text-sm text-[#324A6D] m-0 mt-1">Our existing family tees, Baseball Mom crewneck, coffee mug, and youth sunglasses with current league pricing.</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5">
+              ${legacyHtml}
+            </div>
+          </section>
+        `;
+      }
+
+      function renderCollectionView(state) {
+        const col = getCollectionById(state.collectionId);
+        if (!col) {
+          renderNotFound('Collection not found', 'That merch collection does not exist or may have moved.');
+          return;
+        }
+        document.title = `${col.name} | Sluggers Shop | Bed-Stuy Sluggers`;
+
+        let colProducts = PRODUCTS.filter(p => p.collections.includes(col.id));
+        if (state.audience !== 'all') {
+          colProducts = colProducts.filter(p => p.audience.includes(state.audience));
+        }
+        colProducts = sortProducts(colProducts, state.sort);
+
+        const breadcrumb = `
+          <a href="shop.html" onclick="event.preventDefault(); navigateShop({})" class="text-[#93C5FD] hover:underline no-underline font-semibold">Shop</a>
+          <span class="mx-2 text-slate-400">/</span>
+          <span class="text-white font-semibold">${esc(col.name)}</span>
+        `;
+
+        // Group by sell-sheet sub-sections when sorting is featured
+        let sectionsHtml = '';
+        if (state.sort === 'featured' && col.sections && col.sections.length) {
+          sectionsHtml = col.sections.map(sec => {
+            const items = colProducts.filter(p => p.section === sec.id);
+            if (!items.length) return '';
+            return `
+              <div class="space-y-4">
+                <div class="bg-[#0C2340] text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold uppercase tracking-[0.14em] flex items-center justify-between">
+                  <span>${esc(sec.title)}</span>
+                  <span class="text-slate-300 font-semibold">${items.length} ${items.length === 1 ? 'style' : 'styles'}</span>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5">
+                  ${items.map((p, idx) => renderProductCard(p, idx >= 4)).join('')}
+                </div>
+              </div>
+            `;
+          }).join('');
+        } else {
+          sectionsHtml = colProducts.length
+            ? `<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5">${colProducts.map((p, idx) => renderProductCard(p, idx >= 4)).join('')}</div>`
+            : `<div class="bg-white border border-slate-200 rounded-2xl p-8 text-center text-sm text-[#324A6D]">No items in this collection match the selected age filter.</div>`;
+        }
+
+        const otherCols = COLLECTIONS.filter(c => c.id !== col.id);
+
+        root.innerHTML = `
+          ${renderEditorialHero(CFG.eyebrow, col.name, col.kind || 'COLLECTION', col.tagline, breadcrumb)}
+
+          <section class="max-w-6xl mx-auto px-4 py-8 space-y-7">
+            <div class="bg-white border border-slate-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-[#324A6D] shrink-0">Age:</span>
+                ${['all', 'adult', 'youth', 'baby'].map(a => `
+                  <button
+                    type="button"
+                    aria-pressed="${state.audience === a ? 'true' : 'false'}"
+                    onclick="navigateShop({ collectionId: '${esc(col.id)}', audience: '${a}', sort: '${esc(state.sort)}' }, { scrollTop: false })"
+                    class="min-h-[44px] px-3.5 py-2 rounded-xl text-sm font-semibold whitespace-nowrap cursor-pointer ${
+                      state.audience === a
+                        ? 'bg-[#1559ED] text-white border border-[#1559ED]'
+                        : 'bg-[#F3F5F8] text-[#324A6D] border border-slate-200'
+                    }"
+                  >${a === 'all' ? 'All Ages' : a.charAt(0).toUpperCase() + a.slice(1)}</button>
+                `).join('')}
+              </div>
+
+              <div class="flex items-center gap-2.5">
+                <select
+                  aria-label="Sort collection products"
+                  onchange="navigateShop({ collectionId: '${esc(col.id)}', audience: '${esc(state.audience)}', sort: this.value }, { scrollTop: false })"
+                  class="min-h-[44px] rounded-xl border border-slate-300 bg-[#F3F5F8] px-3 text-sm font-semibold text-[#0C2340]"
+                >
+                  <option value="featured" ${state.sort === 'featured' ? 'selected' : ''}>Sort: Sell Sheet Order</option>
+                  <option value="price-asc" ${state.sort === 'price-asc' ? 'selected' : ''}>Price: Low → High</option>
+                  <option value="price-desc" ${state.sort === 'price-desc' ? 'selected' : ''}>Price: High → Low</option>
+                  <option value="name-asc" ${state.sort === 'name-asc' ? 'selected' : ''}>Name: A → Z</option>
+                </select>
+                <a href="shop.html" onclick="event.preventDefault(); navigateShop({})" class="min-h-[44px] inline-flex items-center px-3.5 rounded-xl bg-[#F3F5F8] hover:bg-slate-200 text-[#0C2340] text-sm font-bold no-underline shrink-0">← All Shop</a>
+              </div>
+            </div>
+
+            ${sectionsHtml}
+
+            <!-- Browse Other Collections -->
+            <div class="pt-6 border-t border-slate-200 space-y-3">
+              <h2 class="text-base font-extrabold text-[#0C2340] m-0">More Sluggers Collections</h2>
+              <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2">
+                ${otherCols.map(oc => `
+                  <a
+                    href="${buildShopUrl({ collectionId: oc.id })}"
+                    onclick="event.preventDefault(); navigateShop({ collectionId: '${esc(oc.id)}' })"
+                    class="min-h-[44px] inline-flex items-center px-4 py-2 rounded-xl bg-white border border-slate-200 hover:border-[#1559ED] text-sm font-bold text-[#0C2340] whitespace-nowrap no-underline transition"
+                  >${esc(oc.name)} →</a>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      // Shared Product Detail Component (used for both full Product Page and Quick-View Modal)
+      function renderProductDetailComponent(product, scope) {
+        if (!detailState[scope] || detailState[scope].productId !== product.id) {
+          const audiences = Object.keys(product.sizes || {});
+          const defaultAudience = audiences[0] || 'adult';
+          const defaultSizes = (product.sizes && product.sizes[defaultAudience]) || [];
+          detailState[scope] = {
+            productId: product.id,
+            colorIdx: 0,
+            imgIdx: 0,
+            audience: defaultAudience,
+            size: defaultSizes.length === 1 ? defaultSizes[0] : '',
+            qty: 1,
+            persMode: product.personalization && product.personalization.type === 'jersey' ? 'plain' : 'name',
+            persName: '',
+            persNumber: '',
+            error: '',
+            copied: false
+          };
+        }
+        const st = detailState[scope];
+        const color = product.colors[st.colorIdx] || product.colors[0];
+        const images = color.images || [];
+        const activeImg = images[st.imgIdx] || images[0];
+        const primaryCol = getCollectionById(product.collections[0]);
+        const audiences = Object.keys(product.sizes || {});
+        const sizeList = (product.sizes && product.sizes[st.audience]) || [];
+
+        let persAdd = 0;
+        if (product.personalization && product.personalization.type === 'jersey') {
+          const modeObj = product.personalization.modes.find(m => m.id === st.persMode);
+          persAdd = modeObj ? modeObj.priceAdd : 0;
+        }
+        const effectivePrice = product.price === null ? null : product.price + persAdd;
+
+        const badgesHtml = (product.badges || []).map(b =>
+          `<span class="text-xs font-bold px-2.5 py-1 rounded-full ${badgeStyle(b)}">${esc(b)}</span>`
+        ).join('');
+
+        const thumbsHtml = images.length > 1 ? `
+          <div class="grid grid-cols-4 sm:grid-cols-5 gap-2">
+            ${images.map((im, i) => `
+              <button
+                type="button"
+                onclick="updateDetail('${scope}', { imgIdx: ${i} })"
+                aria-label="View ${esc(im.view)}"
+                class="bg-[#F7F6F2] rounded-xl p-1.5 aspect-square border-2 cursor-pointer flex flex-col items-center justify-center transition ${
+                  i === st.imgIdx ? 'border-[#0C2340] ring-2 ring-[#1559ED]/30' : 'border-slate-200 hover:border-slate-400'
+                }"
+              >
+                <img src="${esc(im.src)}" alt="${esc(im.alt)}" class="w-full h-full object-contain" />
+              </button>
+            `).join('')}
+          </div>
+        ` : '';
+
+        const colorsHtml = `
+          <fieldset class="border-0 p-0 m-0 space-y-2">
+            <legend class="text-sm font-bold text-[#0C2340]">
+              Color: <span class="font-semibold text-[#324A6D]">${esc(color.name)}</span>
+            </legend>
+            <div class="flex flex-wrap gap-2">
+              ${product.colors.map((c, idx) => `
+                <button
+                  type="button"
+                  aria-pressed="${idx === st.colorIdx ? 'true' : 'false'}"
+                  onclick="updateDetail('${scope}', { colorIdx: ${idx}, imgIdx: 0 })"
+                  class="min-h-[44px] px-3 py-1.5 rounded-xl border-2 text-sm font-semibold flex items-center gap-2 cursor-pointer transition ${
+                    idx === st.colorIdx
+                      ? 'border-[#0C2340] bg-[#0C2340]/5 text-[#0C2340]'
+                      : 'border-slate-200 bg-white text-[#324A6D] hover:border-slate-400'
+                  }"
+                >
+                  <span class="w-4 h-4 rounded-full border border-slate-300 shrink-0" style="background-color:${esc(c.swatch)};"></span>
+                  <span>${esc(c.name)}</span>
+                </button>
+              `).join('')}
+            </div>
+          </fieldset>
+        `;
+
+        const audienceToggleHtml = audiences.length > 1 ? `
+          <div class="flex items-center gap-2">
+            ${audiences.map(a => `
+              <button
+                type="button"
+                aria-pressed="${st.audience === a ? 'true' : 'false'}"
+                onclick="switchDetailAudience('${scope}', '${a}')"
+                class="min-h-[44px] px-4 py-1.5 rounded-xl text-sm font-bold cursor-pointer transition ${
+                  st.audience === a
+                    ? 'bg-[#0C2340] text-white border border-[#0C2340]'
+                    : 'bg-[#F3F5F8] text-[#324A6D] border border-slate-200 hover:text-[#0C2340]'
+                }"
+              >${a.charAt(0).toUpperCase() + a.slice(1)}</button>
+            `).join('')}
+          </div>
+        ` : '';
+
+        const sizesHtml = `
+          <fieldset class="border-0 p-0 m-0 space-y-2">
+            <legend class="text-sm font-bold text-[#0C2340]">
+              Size ${st.size ? `<span class="font-semibold text-[#1559ED]">— ${esc(st.size)}</span>` : '<span class="font-normal text-[#324A6D]">(Select one)</span>'}
+            </legend>
+            ${audienceToggleHtml}
+            <div class="flex flex-wrap gap-2 pt-1">
+              ${sizeList.map(sz => `
+                <button
+                  type="button"
+                  aria-pressed="${st.size === sz ? 'true' : 'false'}"
+                  onclick="updateDetail('${scope}', { size: '${esc(sz)}', error: '' })"
+                  class="min-w-[52px] min-h-[44px] px-3 py-2 rounded-xl border-2 text-sm font-bold cursor-pointer transition ${
+                    st.size === sz
+                      ? 'border-[#0C2340] bg-[#0C2340] text-white'
+                      : 'border-slate-200 bg-white text-[#0C2340] hover:border-[#1559ED]'
+                  }"
+                >${esc(sz)}</button>
+              `).join('')}
+            </div>
+          </fieldset>
+        `;
+
+        let persHtml = '';
+        if (product.personalization) {
+          if (product.personalization.type === 'jersey') {
+            persHtml = `
+              <fieldset class="border border-slate-200 rounded-xl p-3.5 bg-[#F3F5F8] space-y-3 m-0">
+                <legend class="text-xs font-extrabold uppercase tracking-wider text-[#0C2340] px-1">Jersey Back Customization</legend>
+                <div class="flex flex-wrap gap-2">
+                  ${product.personalization.modes.map(m => `
+                    <button
+                      type="button"
+                      aria-pressed="${st.persMode === m.id ? 'true' : 'false'}"
+                      onclick="updateDetail('${scope}', { persMode: '${m.id}', error: '' })"
+                      class="min-h-[44px] px-3 py-1.5 rounded-xl border text-sm font-semibold cursor-pointer ${
+                        st.persMode === m.id
+                          ? 'bg-[#0C2340] text-white border-[#0C2340]'
+                          : 'bg-white text-[#324A6D] border-slate-300'
+                      }"
+                    >${esc(m.label)}</button>
+                  `).join('')}
+                </div>
+                ${st.persMode !== 'plain' ? `
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                    ${st.persMode === 'name-number' ? `
+                      <label class="block space-y-1">
+                        <span class="text-xs font-bold text-[#0C2340]">Last Name (max 12 chars)</span>
+                        <input
+                          type="text"
+                          maxlength="12"
+                          value="${esc(st.persName)}"
+                          oninput="setPersField('${scope}', 'persName', this.value)"
+                          placeholder="e.g. STACK"
+                          class="w-full min-h-[44px] px-3 rounded-xl border border-slate-300 bg-white text-sm font-semibold uppercase text-[#0C2340]"
+                        />
+                      </label>
+                    ` : ''}
+                    <label class="block space-y-1">
+                      <span class="text-xs font-bold text-[#0C2340]">Jersey Number (0–99)</span>
+                      <input
+                        type="text"
+                        inputmode="numeric"
+                        maxlength="2"
+                        value="${esc(st.persNumber)}"
+                        oninput="setPersField('${scope}', 'persNumber', this.value)"
+                        placeholder="e.g. 13"
+                        class="w-full min-h-[44px] px-3 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-[#0C2340]"
+                      />
+                    </label>
+                  </div>
+                ` : ''}
+              </fieldset>
+            `;
+          } else if (product.personalization.type === 'name') {
+            persHtml = `
+              <div class="border border-slate-200 rounded-xl p-3.5 bg-[#F3F5F8] space-y-2">
+                <label class="block space-y-1">
+                  <span class="text-sm font-bold text-[#0C2340]">${esc(product.personalization.label)}</span>
+                  <input
+                    type="text"
+                    maxlength="${product.personalization.maxNameLength || 12}"
+                    value="${esc(st.persName)}"
+                    oninput="setPersField('${scope}', 'persName', this.value)"
+                    placeholder="${esc(product.personalization.placeholder || 'e.g. ROMAN')}"
+                    class="w-full min-h-[44px] px-3 rounded-xl border border-slate-300 bg-white text-sm font-semibold uppercase text-[#0C2340]"
+                  />
+                </label>
+                <p class="text-xs text-[#324A6D] m-0">Letters, spaces, hyphens, or apostrophes (up to 12 characters). Leave blank for no name.</p>
+              </div>
+            `;
+          }
+        }
+
+        const fullPageLink = scope === 'qv' ? `
+          <a
+            href="${buildShopUrl({ productId: product.id })}"
+            onclick="event.preventDefault(); closeQuickView(); navigateShop({ productId: '${esc(product.id)}' })"
+            class="inline-flex items-center text-sm font-bold text-[#1559ED] hover:underline no-underline"
+          >Open full product page →</a>
+        ` : '';
+
+        return `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 items-start">
+            <!-- Left: Gallery -->
+            <div class="space-y-3">
+              <div class="bg-[#F7F6F2] border border-slate-200 rounded-2xl p-5 sm:p-6 aspect-square flex flex-col items-center justify-center relative">
+                <img
+                  src="${esc(activeImg.src)}"
+                  alt="${esc(activeImg.alt)}"
+                  width="600"
+                  height="600"
+                  class="w-full h-full object-contain"
+                />
+                <span class="absolute bottom-3 left-3 text-xs font-extrabold uppercase tracking-[0.16em] px-2.5 py-1 rounded-lg bg-white/90 text-[#0C2340] border border-slate-200">${esc(activeImg.view)}</span>
+              </div>
+              ${thumbsHtml}
+            </div>
+
+            <!-- Right: Details & Purchase Controls -->
+            <div class="space-y-4">
+              <div class="space-y-1.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  ${primaryCol ? `
+                    <a
+                      href="${buildShopUrl({ collectionId: primaryCol.id })}"
+                      onclick="event.preventDefault(); closeQuickView(); navigateShop({ collectionId: '${esc(primaryCol.id)}' })"
+                      class="text-xs font-extrabold uppercase tracking-[0.16em] text-[#1559ED] no-underline hover:underline"
+                    >${esc(primaryCol.name)}</a>
+                  ` : ''}
+                  ${badgesHtml}
+                </div>
+                <h2 id="${scope === 'qv' ? 'qv-product-title' : 'page-product-title'}" class="text-2xl sm:text-3xl font-extrabold text-[#0C2340] m-0 leading-tight">${esc(product.name)}</h2>
+                <div class="text-xl sm:text-2xl font-extrabold text-[#D91B24] pt-0.5">${formatPrice(effectivePrice, product.priceIsEstimate)}</div>
+              </div>
+
+              <p class="text-sm sm:text-base text-[#324A6D] m-0 leading-relaxed">${esc(product.description)}</p>
+
+              ${colorsHtml}
+              ${sizesHtml}
+              ${persHtml}
+
+              ${st.error ? `
+                <div role="alert" class="p-3 rounded-xl bg-red-50 border border-red-200 text-sm font-semibold text-[#D91B24]">
+                  ${esc(st.error)}
+                </div>
+              ` : ''}
+
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <div class="inline-flex items-center rounded-xl border border-slate-300 bg-white overflow-hidden">
+                  <button type="button" onclick="updateDetail('${scope}', { qty: Math.max(1, ${st.qty} - 1) })" aria-label="Decrease quantity" class="min-w-[44px] min-h-[46px] flex items-center justify-center text-base font-bold text-[#0C2340] hover:bg-slate-100 bg-transparent border-0 cursor-pointer">−</button>
+                  <span class="px-3 text-base font-bold text-[#0C2340]">${st.qty}</span>
+                  <button type="button" onclick="updateDetail('${scope}', { qty: ${st.qty} + 1 })" aria-label="Increase quantity" class="min-w-[44px] min-h-[46px] flex items-center justify-center text-base font-bold text-[#0C2340] hover:bg-slate-100 bg-transparent border-0 cursor-pointer">+</button>
+                </div>
+
+                <button
+                  type="button"
+                  onclick="submitDetailToBag('${scope}')"
+                  class="flex-1 min-w-[180px] min-h-[48px] px-5 py-3 rounded-xl bg-[#D91B24] hover:bg-red-700 text-white font-extrabold text-sm sm:text-base border-0 cursor-pointer shadow-sm transition"
+                >
+                  + Add to Bag — ${effectivePrice !== null ? `$${effectivePrice * st.qty}.00` : 'TBA'}
+                </button>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <button
+                  type="button"
+                  onclick="copyProductLink('${esc(product.id)}', '${scope}')"
+                  class="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F3F5F8] hover:bg-slate-200 border border-slate-200 text-sm font-bold text-[#0C2340] cursor-pointer transition"
+                >
+                  ${st.copied ? '✓ Share Link Copied!' : '🔗 Copy Shareable Link'}
+                </button>
+                ${fullPageLink}
+              </div>
+
+              ${product.details && product.details.length ? `
+                <div class="pt-4 border-t border-slate-200 space-y-2">
+                  <h3 class="text-xs font-extrabold uppercase tracking-[0.16em] text-[#0C2340] m-0">Key Details</h3>
+                  <ul class="m-0 pl-5 space-y-1.5 text-sm text-[#324A6D]">
+                    ${product.details.map(d => `<li>${esc(d)}</li>`).join('')}
+                  </ul>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderProductPage(state) {
+        const product = getProductById(state.productId);
+        if (!product) {
+          renderNotFound('Product not found', 'We could not find that item in the Sluggers Clubhouse Shop.');
+          return;
+        }
+        document.title = `${product.name} | Sluggers Shop | Bed-Stuy Sluggers`;
+        const primaryCol = getCollectionById(product.collections[0]);
+        const related = PRODUCTS.filter(p => p.id !== product.id && p.collections.some(c => product.collections.includes(c))).slice(0, 4);
+
+        const breadcrumb = `
+          <a href="shop.html" onclick="event.preventDefault(); navigateShop({})" class="text-[#93C5FD] hover:underline no-underline font-semibold">Shop</a>
+          ${primaryCol ? `
+            <span class="mx-2 text-slate-400">/</span>
+            <a href="${buildShopUrl({ collectionId: primaryCol.id })}" onclick="event.preventDefault(); navigateShop({ collectionId: '${esc(primaryCol.id)}' })" class="text-[#93C5FD] hover:underline no-underline font-semibold">${esc(primaryCol.name)}</a>
+          ` : ''}
+          <span class="mx-2 text-slate-400">/</span>
+          <span class="text-white font-semibold">${esc(product.name)}</span>
+        `;
+
+        root.innerHTML = `
+          ${renderEditorialHero(CFG.eyebrow, product.name, product.isCore ? 'CORE CONCEPT' : (primaryCol ? primaryCol.name : 'MERCHANDISE'), '', breadcrumb)}
+
+          <section class="max-w-6xl mx-auto px-4 py-8 space-y-10">
+            <div id="product-detail-page-mount" class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-8 shadow-2xs">
+              ${renderProductDetailComponent(product, 'page')}
+            </div>
+
+            ${related.length ? `
+              <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                  <h2 class="text-xl font-extrabold text-[#0C2340] m-0">More from ${primaryCol ? esc(primaryCol.name) : 'the Clubhouse'}</h2>
+                  ${primaryCol ? `
+                    <a href="${buildShopUrl({ collectionId: primaryCol.id })}" onclick="event.preventDefault(); navigateShop({ collectionId: '${esc(primaryCol.id)}' })" class="text-sm font-bold text-[#1559ED] hover:underline no-underline">View collection →</a>
+                  ` : ''}
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-5">
+                  ${related.map(r => renderProductCard(r, true)).join('')}
+                </div>
+              </div>
+            ` : ''}
+          </section>
+        `;
+      }
+
+      function renderNotFound(title, message) {
+        document.title = `Not Found | Sluggers Shop | Bed-Stuy Sluggers`;
+        root.innerHTML = `
+          ${renderEditorialHero(CFG.eyebrow, title, 'SHOP DIRECTORY', message, '')}
+          <section class="max-w-2xl mx-auto px-4 py-14 text-center space-y-4">
+            <div class="bg-white border border-slate-200 rounded-2xl p-8 space-y-4 shadow-2xs">
+              <div class="text-4xl">🧢</div>
+              <h2 class="text-xl font-extrabold text-[#0C2340] m-0">${esc(title)}</h2>
+              <p class="text-sm text-[#324A6D] m-0">${esc(message)}</p>
+              <a
+                href="shop.html"
+                onclick="event.preventDefault(); navigateShop({})"
+                class="inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 rounded-xl bg-[#0C2340] hover:bg-[#1559ED] text-white text-sm font-bold no-underline transition"
+              >← Back to Clubhouse Shop</a>
+            </div>
+          </section>
+        `;
+      }
+
+      function renderRoute(scrollTop) {
+        const state = parseUrlState();
+        if (state.productId) {
+          renderProductPage(state);
+        } else if (state.collectionId) {
+          renderCollectionView(state);
+        } else {
+          renderLanding(state);
+        }
+        if (scrollTop) {
+          window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+      }
+
+      // Filter handlers on Shop Landing
+      window.toggleCollectionFilter = function (colId) {
+        const st = parseUrlState();
+        const nextCols = st.collections.includes(colId)
+          ? st.collections.filter(c => c !== colId)
+          : st.collections.concat(colId);
+        navigateShop({ collections: nextCols, audience: st.audience, type: st.type, sort: st.sort }, { scrollTop: false });
+      };
+
+      window.setAudienceFilter = function (aud) {
+        const st = parseUrlState();
+        navigateShop({ collections: st.collections, audience: aud, type: st.type, sort: st.sort }, { scrollTop: false });
+      };
+
+      window.setTypeFilter = function (type) {
+        const st = parseUrlState();
+        navigateShop({ collections: st.collections, audience: st.audience, type, sort: st.sort }, { scrollTop: false });
+      };
+
+      window.setSortFilter = function (sort) {
+        const st = parseUrlState();
+        navigateShop({ collections: st.collections, audience: st.audience, type: st.type, sort }, { scrollTop: false });
+      };
+
+      window.clearAllFilters = function () {
+        navigateShop({}, { scrollTop: false });
+      };
+
+      // Product Detail & Quick-View interactive handlers
+      function rerenderDetail(scope) {
+        const st = detailState[scope];
+        if (!st) return;
+        const product = getProductById(st.productId);
+        if (!product) return;
+        const mount = scope === 'qv'
+          ? document.getElementById('quickview-body')
+          : document.getElementById('product-detail-page-mount');
+        if (mount) {
+          mount.innerHTML = renderProductDetailComponent(product, scope);
+        }
+      }
+
+      window.updateDetail = function (scope, patch) {
+        if (!detailState[scope]) return;
+        Object.assign(detailState[scope], patch);
+        rerenderDetail(scope);
+      };
+
+      window.switchDetailAudience = function (scope, aud) {
+        const st = detailState[scope];
+        if (!st) return;
+        const product = getProductById(st.productId);
+        const sizes = (product && product.sizes && product.sizes[aud]) || [];
+        st.audience = aud;
+        st.size = sizes.length === 1 ? sizes[0] : '';
+        st.error = '';
+        rerenderDetail(scope);
+      };
+
+      window.setPersField = function (scope, field, value) {
+        if (!detailState[scope]) return;
+        detailState[scope][field] = value;
+      };
+
+      window.submitDetailToBag = function (scope) {
+        const st = detailState[scope];
+        if (!st) return;
+        const product = getProductById(st.productId);
+        if (!product) return;
+
+        if (!st.size) {
+          st.error = 'Please select a size before adding to your bag.';
+          rerenderDetail(scope);
+          return;
+        }
+
+        let persText = '';
+        let persAdd = 0;
+        const nameRegex = /^[A-Za-z0-9\s\-']*$/;
+
+        if (product.personalization) {
+          if (product.personalization.type === 'jersey') {
+            const modeObj = product.personalization.modes.find(m => m.id === st.persMode);
+            persAdd = modeObj ? modeObj.priceAdd : 0;
+            if (st.persMode === 'number' || st.persMode === 'name-number') {
+              const numStr = String(st.persNumber || '').trim();
+              if (!/^\d{1,2}$/.test(numStr)) {
+                st.error = 'Please enter a valid jersey number between 0 and 99.';
+                rerenderDetail(scope);
+                return;
+              }
+              if (st.persMode === 'name-number') {
+                const nm = String(st.persName || '').trim().toUpperCase();
+                if (!nm || nm.length > 12 || !nameRegex.test(nm)) {
+                  st.error = 'Please enter a valid player name (up to 12 letters, spaces, hyphens, or apostrophes).';
+                  rerenderDetail(scope);
+                  return;
+                }
+                persText = `${nm} #${numStr}`;
+              } else {
+                persText = `#${numStr}`;
+              }
+            }
+          } else if (product.personalization.type === 'name') {
+            const nm = String(st.persName || '').trim().toUpperCase();
+            if (nm) {
+              if (nm.length > 12 || !nameRegex.test(nm)) {
+                st.error = 'Name can be up to 12 characters (letters, numbers, spaces, hyphens, or apostrophes).';
+                rerenderDetail(scope);
+                return;
+              }
+              persText = `Name: ${nm}`;
+            }
+          }
+        }
+
+        const color = product.colors[st.colorIdx] || product.colors[0];
+        const img = (color.images && color.images[0] && color.images[0].src) || '';
+        const unitPrice = product.price === null ? null : product.price + persAdd;
+
+        if (scope === 'qv') closeQuickView();
+        addToCartItem({
+          id: product.id,
+          name: product.name,
+          price: unitPrice,
+          priceIsEstimate: product.priceIsEstimate,
+          qty: st.qty,
+          img,
+          color: color.name,
+          audience: st.audience,
+          size: st.size,
+          personalization: persText
+        });
+      };
+
+      window.copyProductLink = function (productId, scope) {
+        const url = new URL(buildShopUrl({ productId }), window.location.href).href;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).catch(() => {});
+        }
+        if (detailState[scope]) {
+          detailState[scope].copied = true;
+          rerenderDetail(scope);
+          setTimeout(() => {
+            if (detailState[scope]) {
+              detailState[scope].copied = false;
+              rerenderDetail(scope);
+            }
+          }, 2200);
+        }
+      };
+
+      window.openQuickView = function (productId) {
+        const product = getProductById(productId);
+        if (!product) return;
+        const modal = document.getElementById('quickview-modal');
+        const body = document.getElementById('quickview-body');
+        if (!modal || !body) return;
+        qvLastFocus = document.activeElement;
+        delete detailState.qv;
+        body.innerHTML = renderProductDetailComponent(product, 'qv');
+        modal.classList.remove('hidden');
+        const closeBtn = document.getElementById('qv-close-btn');
+        if (closeBtn) closeBtn.focus();
+      };
+
+      window.closeQuickView = function () {
+        const modal = document.getElementById('quickview-modal');
+        if (!modal || modal.classList.contains('hidden')) return;
+        modal.classList.add('hidden');
+        if (qvLastFocus && typeof qvLastFocus.focus === 'function') {
+          qvLastFocus.focus();
+        }
+      };
+
+      const qvModal = document.getElementById('quickview-modal');
+      if (qvModal) {
+        qvModal.addEventListener('click', function (e) {
+          if (e.target === qvModal) closeQuickView();
+        });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeQuickView();
+      });
+
+      window.addLegacyToBag = function (legacyId) {
+        const item = LEGACY.find(l => l.id === legacyId);
+        if (!item) return;
+        const sel = document.getElementById(`legacy-size-${legacyId}`);
+        const chosenSize = sel ? sel.value : item.sizes[0];
+        addToCartItem({
+          id: item.id,
+          name: item.name,
+          price: item.price,
+          priceIsEstimate: false,
+          qty: 1,
+          img: item.img,
+          color: '',
+          size: chosenSize,
+          checkoutUrl: item.checkoutUrl || ''
+        });
+      };
+
+      renderRoute(false);
+    })();
   </script>
 </body>
 </html>

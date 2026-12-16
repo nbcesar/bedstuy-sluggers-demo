@@ -117,3 +117,17 @@ flowchart TD
 - **Phase 2 (Active Families, GameChanger & Merch):** Von King Park Field Status toggle, GameChanger live widgets, cleaned-up WooCommerce shop, Player Dev blog & parent photo submission form.
 - **Phase 3 (Coaches Resource Hub & New Facility):** Google Drive drill library, rulebooks, `/facility/` indoor space hub, optional Slugger of the Week trading cards.
 - **Phase 4 (Coach Portal & Evaluation App):** `coaches.bedstuysluggers.org` logged-in mobile evaluation tool synced with LeagueApps rosters.
+
+---
+
+## 5. Merch Store Demo (`shop.html` + `data/merch.js`)
+
+All catalog data, estimated demo prices, collection visibility, and checkout settings live in **`data/merch.js`** (`window.BSS_MERCH`), with 142 cropped WebP product images in **`assets/merch/`**:
+
+- **Switch from Demo Pricing to Final Pricing:** Update each product's `price` in `data/merch.js` and set `config.showDemoPriceTag = false` (or set `price: null` to display `Price TBA`).
+- **Switch Checkout Mode:** Change `config.checkoutMode` from `'demo'` to:
+  - `'woocommerce'` or `'external'` (uses `config.checkoutUrl`)
+  - `'inquiry'` (opens a prefilled pre-order email to `config.inquiryEmail` with sizes, colors, personalization, and scholarship add-on)
+- **Hide/Show a Collection or Remove Current Fan Favorites:** Toggle `visible: false` on any collection in `collections`, or empty `legacyFavorites: []` once the new line replaces the existing 8 WooCommerce items.
+- **Deep Links:** Every collection (`shop.html?collection=<id>`) and product (`shop.html?product=<id>`) is directly shareable and supports browser Back/Forward navigation.
+
