@@ -10,163 +10,421 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    body { font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif; background-color: #FFFFFF; color: #0C2340; }
+    html { scroll-padding-top: 96px; scroll-behavior: smooth; }
+    body { font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif; background-color: #F3F5F8; color: #0C2340; overflow-x: hidden; }
     @keyframes pulse-dot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(1.25); } }
     .live-dot { animation: pulse-dot 1.8s infinite ease-in-out; }
+    .scroll-anchor { scroll-margin-top: 96px; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .live-dot { animation: none; }
+      * { transition-duration: 0.01ms !important; }
+    }
   </style>
 </head>
-<body class="bg-white text-[#0C2340] antialiased m-0 p-0 pb-20 lg:pb-0">
+<body class="bg-[#F3F5F8] text-[#0C2340] antialiased m-0 p-0 pb-24 lg:pb-0">
   <div id="site-header"></div>
 
   <main>
-    <section class="py-10 px-4 bg-[#F3F5F8] min-h-[75vh]">
-      <div class="max-w-6xl mx-auto space-y-8">
-
-        <!-- Support Hero + Impact Stats -->
-        <div class="rounded-2xl bg-[#0C2340] text-white p-6 sm:p-10 shadow-lg grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div class="lg:col-span-7 space-y-4">
-            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-sky-200 text-xs font-extrabold uppercase tracking-wider">
+    <!-- 1. Hero Banner -->
+    <section class="bg-[#0C2340] text-white relative overflow-hidden border-b border-slate-800">
+      <div class="max-w-6xl mx-auto px-4 py-10 sm:py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-sky-200 text-xs font-extrabold uppercase tracking-wider border border-white/15">
               🤝 501(c)(3) Nonprofit • EIN 46-5241276
             </span>
-            <h1 class="text-2xl sm:text-4xl font-extrabold m-0 leading-tight">
-              Invest in Central Brooklyn Youth—On and Off the Diamond.
-            </h1>
-            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed m-0">
-              Since 2014, the volunteer-led <strong>Bed-Stuy Sluggers Baseball League Inc.</strong> has given Brooklyn kids ages 4–16 a safe, joyful place to learn baseball, discipline, and leadership at Herbert Von King Park. Every dollar funds <strong>player scholarships, full MLB Nike RBI uniforms, field gear, and indoor winter training</strong>.
-            </p>
-            <div class="flex flex-wrap gap-3 pt-1">
-              <a href="mailto:admin@bedstuysluggers.org?subject=501(c)(3)%20Donation%20to%20Bed-Stuy%20Sluggers" class="bg-[#D91B24] hover:bg-red-600 text-white font-extrabold px-5 py-3 rounded-xl text-xs no-underline transition shadow-md">
-                ❤️ Make a Tax-Deductible Donation →
-              </a>
-              <a href="#sponsor-inquiry" class="bg-white/15 hover:bg-white/25 text-white font-bold px-5 py-3 rounded-xl text-xs no-underline border border-white/25 transition">
-                Become a Local Sponsor ↓
-              </a>
-            </div>
           </div>
-
-          <div class="lg:col-span-5 grid grid-cols-2 gap-3 text-center">
-            <div class="bg-white/10 border border-white/15 rounded-2xl p-4">
-              <div class="text-2xl sm:text-3xl font-extrabold text-sky-300">Est. 2014</div>
-              <div class="text-[11px] text-slate-200 mt-1">Serving Bed-Stuy &amp; Central Brooklyn</div>
-            </div>
-            <div class="bg-white/10 border border-white/15 rounded-2xl p-4">
-              <div class="text-2xl sm:text-3xl font-extrabold text-white">Ages 4–16</div>
-              <div class="text-[11px] text-slate-200 mt-1">11 Nike RBI Divisions + Winter Academy</div>
-            </div>
-            <div class="bg-white/10 border border-white/15 rounded-2xl p-4">
-              <div class="text-2xl sm:text-3xl font-extrabold text-emerald-300">100%</div>
-              <div class="text-[11px] text-slate-200 mt-1">Volunteer-Led 501(c)(3) Nonprofit</div>
-            </div>
-            <div class="bg-white/10 border border-white/15 rounded-2xl p-4">
-              <div class="text-2xl sm:text-3xl font-extrabold text-amber-300">NFL &amp; MLB</div>
-              <div class="text-[11px] text-slate-200 mt-1">Pro Mentors &amp; Winter Instructors</div>
-            </div>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold m-0 leading-tight tracking-tight">
+            Invest in Central Brooklyn Youth—On and Off the Diamond.
+          </h1>
+          <p class="text-sm sm:text-base text-slate-200 leading-relaxed m-0">
+            Since 2014, the volunteer-led <strong>Bed-Stuy Sluggers Baseball League Inc.</strong> has given Brooklyn kids ages 4–16 a safe, joyful place to learn baseball, discipline, and leadership at Herbert Von King Park. Every dollar funds <strong>player scholarships, full MLB Nike RBI uniforms, field gear, and indoor winter training</strong>.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a href="#donate" class="inline-flex items-center justify-center min-h-[46px] bg-[#D91B24] hover:bg-red-600 text-white font-extrabold px-5 py-3 rounded-xl text-sm no-underline transition shadow-md">
+              ❤️ Make a Donation ↓
+            </a>
+            <a href="#sponsorships" class="inline-flex items-center justify-center min-h-[46px] bg-white/15 hover:bg-white/25 text-white font-bold px-5 py-3 rounded-xl text-sm no-underline border border-white/25 transition">
+              View Sponsorships ↓
+            </a>
           </div>
         </div>
 
-        <!-- Player & Community Impact Stories -->
-        <div class="space-y-4">
-          <div>
-            <span class="text-xs font-extrabold uppercase tracking-widest text-[#1559ED]">Why Your Gift Matters</span>
-            <h2 class="text-2xl font-extrabold text-[#0C2340] m-0 mt-0.5">Stories from Herbert Von King Park</h2>
+        <div class="lg:col-span-5 grid grid-cols-2 gap-3 text-center">
+          <div class="bg-white/10 border border-white/15 rounded-2xl p-4 sm:p-5">
+            <div class="text-2xl sm:text-3xl font-extrabold text-sky-300">Est. 2014</div>
+            <div class="text-xs sm:text-sm text-slate-200 mt-1">Serving Bed-Stuy &amp; Central Brooklyn</div>
           </div>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-xs">
-            <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs">
-              <img src="https://www.bedstuysluggers.org/wp-content/uploads/2023/12/Bedstuysluggers_All_Stars-1024x769.jpg" alt="Sluggers All Stars" class="w-full h-44 object-cover" />
-              <div class="p-5 space-y-1.5">
-                <span class="text-[10px] font-extrabold uppercase text-[#D91B24]">Registration Scholarships</span>
-                <h3 class="text-sm font-extrabold text-[#0C2340] m-0">No Child Turned Away</h3>
-                <p class="text-[#324A6D] leading-relaxed m-0">Donor gifts cover tuition, uniforms, and winter clinic fees so every kid in Bedford-Stuyvesant can step onto the field regardless of family budget.</p>
-              </div>
-            </div>
-            <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs">
-              <img src="https://www.bedstuysluggers.org/wp-content/uploads/2024/10/PHOTO-2024-09-15-14-29-19-3-600x600.jpg" alt="Player caring for Von King Park" class="w-full h-44 object-cover" />
-              <div class="p-5 space-y-1.5">
-                <span class="text-[10px] font-extrabold uppercase text-emerald-700">Community Stewardship</span>
-                <h3 class="text-sm font-extrabold text-[#0C2340] m-0">Pride in Our Neighborhood</h3>
-                <p class="text-[#324A6D] leading-relaxed m-0">From raking the Von King diamond after every game to mentoring younger Tee-Ballers, our players grow into leaders across Brooklyn high schools and colleges.</p>
-              </div>
-            </div>
-            <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs">
-              <img src="https://www.bedstuysluggers.org/wp-content/uploads/2025/06/2952b7d8-5843-43c4-b9e8-314de21d3e26.jpg" alt="Sluggers teammates" class="w-full h-44 object-cover" />
-              <div class="p-5 space-y-1.5">
-                <span class="text-[10px] font-extrabold uppercase text-[#1559ED]">Year-Round Development</span>
-                <h3 class="text-sm font-extrabold text-[#0C2340] m-0">Access to Pro-Level Coaching</h3>
-                <p class="text-[#324A6D] leading-relaxed m-0">Sponsorships help bring former NFL and MLB mentors—Wayne Morgan, Daniel Herrera, and Desi Relaford—directly to Central Brooklyn families.</p>
-              </div>
-            </div>
+          <div class="bg-white/10 border border-white/15 rounded-2xl p-4 sm:p-5">
+            <div class="text-2xl sm:text-3xl font-extrabold text-white">Ages 4–16</div>
+            <div class="text-xs sm:text-sm text-slate-200 mt-1">11 Nike RBI Divisions + Winter Academy</div>
+          </div>
+          <div class="bg-white/10 border border-white/15 rounded-2xl p-4 sm:p-5">
+            <div class="text-2xl sm:text-3xl font-extrabold text-emerald-300">100%</div>
+            <div class="text-xs sm:text-sm text-slate-200 mt-1">Volunteer-Led 501(c)(3) Nonprofit</div>
+          </div>
+          <div class="bg-white/10 border border-white/15 rounded-2xl p-4 sm:p-5">
+            <div class="text-2xl sm:text-3xl font-extrabold text-amber-300">NFL &amp; MLB</div>
+            <div class="text-xs sm:text-sm text-slate-200 mt-1">Pro Mentors &amp; Winter Instructors</div>
           </div>
         </div>
-
-        <!-- Sponsorship Tiers + Inline Donor/Sponsor Inquiry Form -->
-        <div id="sponsor-inquiry" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <div class="lg:col-span-7 space-y-4">
-            <div>
-              <span class="text-xs font-extrabold uppercase tracking-widest text-[#D91B24]">Partner With Us</span>
-              <h2 class="text-2xl font-extrabold text-[#0C2340] m-0 mt-0.5">Sponsorship &amp; Giving Opportunities</h2>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
-              <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-2 shadow-xs">
-                <div class="text-[11px] font-extrabold uppercase text-[#1559ED]">Single • $500</div>
-                <div class="text-base font-extrabold text-[#0C2340]">Scholarship Patron</div>
-                <p class="text-[#324A6D] m-0 leading-relaxed">Funds a full Tee-Ball/6U season or Winter Performance Academy scholarship + website recognition.</p>
-              </div>
-              <div class="bg-white border-2 border-[#0C2340] rounded-2xl p-5 space-y-2 shadow-sm">
-                <div class="text-[11px] font-extrabold uppercase text-[#D91B24]">Double • $1,500</div>
-                <div class="text-base font-extrabold text-[#0C2340]">Von King Field Sponsor</div>
-                <p class="text-[#324A6D] m-0 leading-relaxed">Outfield banner at Herbert Von King Park all season + logo on our website &amp; Instagram shoutouts.</p>
-              </div>
-              <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-2 shadow-xs">
-                <div class="text-[11px] font-extrabold uppercase text-emerald-700">Grand Slam • $3,500+</div>
-                <div class="text-base font-extrabold text-[#0C2340]">Division &amp; Facility Partner</div>
-                <p class="text-[#324A6D] m-0 leading-relaxed">Supports an entire age division's gear &amp; indoor training + premier recognition at our Annual Fall Gala.</p>
-              </div>
-            </div>
-            <div class="bg-white border border-slate-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 text-xs">
-              <span class="text-[#324A6D]"><strong>501(c)(3) Tax-Deductible:</strong> EIN <code>46-5241276</code> • Official receipts issued for all gifts.</span>
-              <a href="shop.html" class="text-[#1559ED] font-extrabold hover:underline no-underline">
-                Or support via Sluggers Merch Shop →
-              </a>
-            </div>
-          </div>
-
-          <div class="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
-            <div>
-              <span class="text-xs font-extrabold uppercase tracking-widest text-[#1559ED]">Connect With Leadership</span>
-              <h3 class="text-xl font-extrabold text-[#0C2340] m-0 mt-0.5">Donor &amp; Sponsor Inquiry</h3>
-            </div>
-            <form onsubmit="submitSponsorForm(event)" class="space-y-3 text-xs">
-              <div>
-                <label class="block font-bold text-[#0C2340] mb-1">Your Name / Organization</label>
-                <input type="text" id="sponsor-name" required placeholder="e.g. Brooklyn Community Bank" class="w-full px-3 py-2 rounded-xl bg-[#F3F5F8] border border-slate-300 text-[#0C2340]" />
-              </div>
-              <div>
-                <label class="block font-bold text-[#0C2340] mb-1">Email</label>
-                <input type="email" id="sponsor-email" required placeholder="you@company.org" class="w-full px-3 py-2 rounded-xl bg-[#F3F5F8] border border-slate-300 text-[#0C2340]" />
-              </div>
-              <div>
-                <label class="block font-bold text-[#0C2340] mb-1">Interest</label>
-                <select id="sponsor-tier" class="w-full px-3 py-2 rounded-xl bg-[#F3F5F8] border border-slate-300 text-[#0C2340]">
-                  <option>Player Scholarship Donation</option>
-                  <option>Von King Field Banner Sponsor ($1,500)</option>
-                  <option>Division / Indoor Facility Partner ($3,500+)</option>
-                  <option>In-Kind Equipment or Community Event Partner</option>
-                </select>
-              </div>
-              <div>
-                <label class="block font-bold text-[#0C2340] mb-1">Notes</label>
-                <textarea id="sponsor-msg" rows="2" placeholder="Tell us how you'd like to support the Bed-Stuy Sluggers..." class="w-full px-3 py-2 rounded-xl bg-[#F3F5F8] border border-slate-300 text-[#0C2340]"></textarea>
-              </div>
-              <button type="submit" class="w-full bg-[#D91B24] hover:bg-red-700 text-white font-extrabold py-2.5 px-4 rounded-xl text-xs cursor-pointer border-0 transition">
-                Send Sponsor / Donor Inquiry →
-              </button>
-              <div id="sponsor-form-status" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 font-semibold"></div>
-            </form>
-          </div>
-        </div>
-
       </div>
     </section>
+
+    <div class="max-w-6xl mx-auto px-4 py-10 space-y-12">
+
+      <!-- 2. Lane 1: Individual & Community Giving -->
+      <section id="donate" class="scroll-anchor bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-5 space-y-3">
+            <div class="flex items-center gap-2">
+              <span class="inline-block w-4 h-1 rounded-full bg-[#D91B24]" aria-hidden="true"></span>
+              <span class="text-xs font-extrabold uppercase tracking-[0.18em] text-[#D91B24]">Every Gift Counts</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0C2340] m-0 leading-tight">
+              Make a Tax-Deductible Donation
+            </h2>
+            <p class="text-sm sm:text-base text-[#324A6D] leading-relaxed m-0">
+              Whether you're a parent, grandparent, alumni, or Bed-Stuy neighbor, every contribution directly keeps baseball accessible for local kids.
+            </p>
+            <ul class="m-0 pl-5 space-y-1.5 text-sm text-[#324A6D] pt-1">
+              <li><strong>100% tax-deductible</strong> (501(c)(3) EIN <code>46-5241276</code>)</li>
+              <li>Official donation receipt issued for every gift</li>
+              <li>Supports scholarships, equipment, and Von King Park maintenance</li>
+            </ul>
+            <div class="pt-2">
+              <a href="shop.html" class="inline-flex items-center text-sm font-bold text-[#1559ED] hover:underline no-underline">
+                You can also support via the Sluggers Merch Shop →
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-[#F3F5F8] border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-5">
+            <!-- Frequency Toggle -->
+            <div class="flex items-center justify-between flex-wrap gap-3">
+              <span class="text-sm font-bold text-[#0C2340]">Choose your gift frequency</span>
+              <div class="inline-flex rounded-xl bg-white p-1 border border-slate-200" role="group" aria-label="Donation frequency">
+                <button
+                  type="button"
+                  id="freq-once"
+                  aria-pressed="true"
+                  onclick="setDonationFreq('once')"
+                  class="min-h-[44px] px-4 py-2 rounded-lg text-sm font-bold bg-[#0C2340] text-white border-0 cursor-pointer transition"
+                >One-Time</button>
+                <button
+                  type="button"
+                  id="freq-monthly"
+                  aria-pressed="false"
+                  onclick="setDonationFreq('monthly')"
+                  class="min-h-[44px] px-4 py-2 rounded-lg text-sm font-semibold bg-transparent text-[#324A6D] hover:text-[#0C2340] border-0 cursor-pointer transition"
+                >Monthly</button>
+              </div>
+            </div>
+
+            <!-- Simple Preset Amounts -->
+            <fieldset class="border-0 p-0 m-0 space-y-2.5">
+              <legend class="text-sm font-bold text-[#0C2340]">Select an amount</legend>
+              <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
+                <button type="button" data-amt="25" onclick="selectDonationAmount(25)" aria-pressed="false" class="donate-preset min-h-[48px] rounded-xl border-2 border-slate-200 bg-white text-[#0C2340] hover:border-[#1559ED] text-base font-extrabold cursor-pointer transition">$25</button>
+                <button type="button" data-amt="50" onclick="selectDonationAmount(50)" aria-pressed="true" class="donate-preset min-h-[48px] rounded-xl border-2 border-[#0C2340] bg-[#0C2340] text-white text-base font-extrabold cursor-pointer transition">$50</button>
+                <button type="button" data-amt="100" onclick="selectDonationAmount(100)" aria-pressed="false" class="donate-preset min-h-[48px] rounded-xl border-2 border-slate-200 bg-white text-[#0C2340] hover:border-[#1559ED] text-base font-extrabold cursor-pointer transition">$100</button>
+                <button type="button" data-amt="250" onclick="selectDonationAmount(250)" aria-pressed="false" class="donate-preset min-h-[48px] rounded-xl border-2 border-slate-200 bg-white text-[#0C2340] hover:border-[#1559ED] text-base font-extrabold cursor-pointer transition">$250</button>
+                <button type="button" data-amt="500" onclick="selectDonationAmount(500)" aria-pressed="false" class="donate-preset min-h-[48px] rounded-xl border-2 border-slate-200 bg-white text-[#0C2340] hover:border-[#1559ED] text-base font-extrabold cursor-pointer transition">$500</button>
+                <button type="button" data-amt="custom" onclick="selectDonationAmount('custom')" aria-pressed="false" class="donate-preset min-h-[48px] rounded-xl border-2 border-slate-200 bg-white text-[#0C2340] hover:border-[#1559ED] text-sm sm:text-base font-bold cursor-pointer transition">Custom</button>
+              </div>
+            </fieldset>
+
+            <!-- Custom Amount Input -->
+            <div id="custom-amount-wrap" class="hidden space-y-1.5">
+              <label for="custom-amount-input" class="block text-sm font-bold text-[#0C2340]">Enter custom amount (USD)</label>
+              <div class="relative">
+                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-base font-extrabold text-[#324A6D]">$</span>
+                <input
+                  type="number"
+                  id="custom-amount-input"
+                  min="1"
+                  step="1"
+                  inputmode="numeric"
+                  placeholder="Enter amount"
+                  oninput="onCustomAmountInput()"
+                  class="w-full min-h-[48px] pl-9 pr-4 rounded-xl border border-slate-300 bg-white text-base font-bold text-[#0C2340]"
+                />
+              </div>
+            </div>
+
+            <!-- Dynamic Impact Line -->
+            <div class="p-3.5 rounded-xl bg-white border border-slate-200 flex items-start gap-2.5">
+              <span class="text-base leading-snug" aria-hidden="true">⚾</span>
+              <p id="donate-impact-line" class="text-sm text-[#324A6D] m-0 leading-snug">
+                <strong class="text-[#0C2340]">$50</strong> helps outfit a player with a cap and uniform gear for Opening Day.
+              </p>
+            </div>
+
+            <!-- Inline Error -->
+            <div id="donate-error" role="alert" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-sm font-semibold text-[#D91B24]"></div>
+
+            <!-- Primary Give CTA -->
+            <button
+              type="button"
+              id="donate-submit-btn"
+              onclick="previewDonation()"
+              class="w-full min-h-[50px] bg-[#D91B24] hover:bg-red-700 text-white font-extrabold px-5 py-3 rounded-xl text-base border-0 cursor-pointer shadow-sm transition"
+            >
+              Give $50 →
+            </button>
+
+            <!-- Demo Mode Donation Preview -->
+            <div id="donate-demo-preview" class="hidden p-4 rounded-xl bg-blue-50 border border-blue-200 space-y-2 text-sm">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-[#1559ED]">Demo Mode Donation Preview</span>
+                <span class="text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">No Charge</span>
+              </div>
+              <p id="donate-preview-text" class="text-sm text-[#0C2340] m-0 leading-relaxed"></p>
+              <p class="text-xs text-[#324A6D] m-0">
+                Payment processing isn't connected on this demo page yet. Once the league locks in its giving platform (Stripe, PayPal, Givebutter, or WooCommerce), this button will connect directly to checkout.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Stories from Herbert Von King Park -->
+      <section class="space-y-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="inline-block w-4 h-1 rounded-full bg-[#1559ED]" aria-hidden="true"></span>
+            <span class="text-xs font-extrabold uppercase tracking-[0.18em] text-[#1559ED]">Why Your Gift Matters</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0C2340] m-0 mt-1">Stories from Herbert Von King Park</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <article class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs">
+            <img src="https://www.bedstuysluggers.org/wp-content/uploads/2023/12/Bedstuysluggers_All_Stars-1024x769.jpg" alt="Bed-Stuy Sluggers All Stars" loading="lazy" class="w-full h-48 object-cover" />
+            <div class="p-5 space-y-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-[#D91B24]">Registration Scholarships</span>
+              <h3 class="text-base font-extrabold text-[#0C2340] m-0">No Child Turned Away</h3>
+              <p class="text-sm text-[#324A6D] leading-relaxed m-0">Donor gifts cover tuition, uniforms, and winter clinic fees so every kid in Bedford-Stuyvesant can step onto the field regardless of family budget.</p>
+            </div>
+          </article>
+          <article class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs">
+            <img src="https://www.bedstuysluggers.org/wp-content/uploads/2024/10/PHOTO-2024-09-15-14-29-19-3-600x600.jpg" alt="Player caring for Von King Park" loading="lazy" class="w-full h-48 object-cover" />
+            <div class="p-5 space-y-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">Community Stewardship</span>
+              <h3 class="text-base font-extrabold text-[#0C2340] m-0">Pride in Our Neighborhood</h3>
+              <p class="text-sm text-[#324A6D] leading-relaxed m-0">From raking the Von King diamond after every game to mentoring younger Tee-Ballers, our players grow into leaders across Brooklyn high schools and colleges.</p>
+            </div>
+          </article>
+          <article class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs">
+            <img src="https://www.bedstuysluggers.org/wp-content/uploads/2025/06/2952b7d8-5843-43c4-b9e8-314de21d3e26.jpg" alt="Sluggers teammates" loading="lazy" class="w-full h-48 object-cover" />
+            <div class="p-5 space-y-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-[#1559ED]">Year-Round Development</span>
+              <h3 class="text-base font-extrabold text-[#0C2340] m-0">Access to Pro-Level Coaching</h3>
+              <p class="text-sm text-[#324A6D] leading-relaxed m-0">Sponsorships help bring former NFL and MLB mentors—Wayne Morgan, Daniel Herrera, and Desi Relaford—directly to Central Brooklyn families.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 4. Lane 2: Official League Sponsorships -->
+      <section id="sponsorships" class="scroll-anchor space-y-5">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="inline-block w-4 h-1 rounded-full bg-[#0C2340]" aria-hidden="true"></span>
+              <span class="text-xs font-extrabold uppercase tracking-[0.18em] text-[#324A6D]">Partner With Us • Official Package</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0C2340] m-0">Corporate &amp; Community Sponsorships</h2>
+            <p class="text-sm sm:text-base text-[#324A6D] m-0 max-w-2xl">
+              Aligned with our official four-tier sponsorship package. Select any level below to connect with league leadership and request the full sponsorship deck.
+            </p>
+          </div>
+          <span class="inline-flex items-center self-start md:self-auto px-3 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold">
+            Draft Demo • Full tier perks TBD per deck
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          <!-- Single -->
+          <article class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-5 shadow-xs hover:shadow-md transition">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold uppercase tracking-[0.16em] text-[#1559ED]">Single</span>
+                <span class="text-xs font-semibold text-[#324A6D] bg-[#F3F5F8] px-2.5 py-0.5 rounded-full border border-slate-200">Tier 1</span>
+              </div>
+              <div>
+                <div class="text-3xl font-extrabold text-[#0C2340]">$1,500</div>
+                <div class="text-base font-bold text-[#324A6D] mt-0.5">Community Sponsor</div>
+              </div>
+              <div class="p-3 rounded-xl bg-[#F3F5F8] border border-slate-200 space-y-1">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-[#0C2340]">Benefits — TBD</div>
+                <p class="text-sm text-[#324A6D] m-0 leading-snug">Full deliverables per the official league sponsorship deck will be listed here.</p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onclick="selectSponsorTier('Single Sponsor ($1,500)')"
+              class="w-full min-h-[46px] px-4 py-2.5 rounded-xl bg-[#0C2340] hover:bg-[#1559ED] text-white text-sm font-bold border-0 cursor-pointer transition"
+            >
+              Inquire About Single →
+            </button>
+          </article>
+
+          <!-- Double -->
+          <article class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-5 shadow-xs hover:shadow-md transition">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold uppercase tracking-[0.16em] text-[#1559ED]">Double</span>
+                <span class="text-xs font-semibold text-[#324A6D] bg-[#F3F5F8] px-2.5 py-0.5 rounded-full border border-slate-200">Tier 2</span>
+              </div>
+              <div>
+                <div class="text-3xl font-extrabold text-[#0C2340]">$5,000</div>
+                <div class="text-base font-bold text-[#324A6D] mt-0.5">Team Partner</div>
+              </div>
+              <div class="p-3 rounded-xl bg-[#F3F5F8] border border-slate-200 space-y-1">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-[#0C2340]">Benefits — TBD</div>
+                <p class="text-sm text-[#324A6D] m-0 leading-snug">Full deliverables per the official league sponsorship deck will be listed here.</p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onclick="selectSponsorTier('Double Sponsor ($5,000)')"
+              class="w-full min-h-[46px] px-4 py-2.5 rounded-xl bg-[#0C2340] hover:bg-[#1559ED] text-white text-sm font-bold border-0 cursor-pointer transition"
+            >
+              Inquire About Double →
+            </button>
+          </article>
+
+          <!-- Triple -->
+          <article class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-5 shadow-xs hover:shadow-md transition">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold uppercase tracking-[0.16em] text-[#1559ED]">Triple</span>
+                <span class="text-xs font-semibold text-[#324A6D] bg-[#F3F5F8] px-2.5 py-0.5 rounded-full border border-slate-200">Tier 3</span>
+              </div>
+              <div>
+                <div class="text-3xl font-extrabold text-[#0C2340]">$15,000</div>
+                <div class="text-base font-bold text-[#324A6D] mt-0.5">Division Partner</div>
+              </div>
+              <div class="p-3 rounded-xl bg-[#F3F5F8] border border-slate-200 space-y-1">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-[#0C2340]">Benefits — TBD</div>
+                <p class="text-sm text-[#324A6D] m-0 leading-snug">Full deliverables per the official league sponsorship deck will be listed here.</p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onclick="selectSponsorTier('Triple Sponsor ($15,000)')"
+              class="w-full min-h-[46px] px-4 py-2.5 rounded-xl bg-[#0C2340] hover:bg-[#1559ED] text-white text-sm font-bold border-0 cursor-pointer transition"
+            >
+              Inquire About Triple →
+            </button>
+          </article>
+
+          <!-- Home Run (Premier Highlight) -->
+          <article class="bg-[#0C2340] text-white border-2 border-[#0C2340] rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-5 shadow-lg">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold uppercase tracking-[0.16em] text-amber-300">Home Run</span>
+                <span class="text-xs font-bold text-sky-200 bg-white/10 px-2.5 py-0.5 rounded-full border border-white/15">Premier</span>
+              </div>
+              <div>
+                <div class="text-3xl font-extrabold text-white">$50,000</div>
+                <div class="text-base font-bold text-sky-200 mt-0.5">Premier League Partner</div>
+              </div>
+              <div class="p-3 rounded-xl bg-white/10 border border-white/15 space-y-1">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-amber-300">Benefits — TBD</div>
+                <p class="text-sm text-slate-200 m-0 leading-snug">Flagship partnership details per the official league sponsorship deck will be listed here.</p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onclick="selectSponsorTier('Home Run Sponsor ($50,000)')"
+              class="w-full min-h-[46px] px-4 py-2.5 rounded-xl bg-[#D91B24] hover:bg-red-600 text-white text-sm font-extrabold border-0 cursor-pointer transition shadow-sm"
+            >
+              Inquire About Home Run →
+            </button>
+          </article>
+        </div>
+
+        <!-- In-Kind & Local Small Business Bridge -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-0.5">
+            <div class="text-base font-extrabold text-[#0C2340]">In-Kind &amp; Local Small Business Partners</div>
+            <p class="text-sm text-[#324A6D] m-0">
+              Own a neighborhood shop and want to donate gear, game-day snacks, printing, or sponsor a single player? We'd love to partner with you.
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="selectSponsorTier('In-Kind / Local Business Partner')"
+            class="min-h-[44px] px-4 py-2.5 rounded-xl bg-[#F3F5F8] hover:bg-slate-200 border border-slate-300 text-[#0C2340] text-sm font-bold cursor-pointer shrink-0 transition"
+          >
+            Pitch an In-Kind Idea →
+          </button>
+        </div>
+      </section>
+
+      <!-- 5. Sponsor & Donor Inquiry Form -->
+      <section id="sponsor-inquiry" class="scroll-anchor grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-5 space-y-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="inline-block w-4 h-1 rounded-full bg-[#1559ED]" aria-hidden="true"></span>
+              <span class="text-xs font-extrabold uppercase tracking-[0.18em] text-[#1559ED]">Connect With Leadership</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0C2340] m-0 mt-1">Sponsor &amp; Donor Inquiry</h2>
+          </div>
+          <p class="text-sm sm:text-base text-[#324A6D] leading-relaxed m-0">
+            Have questions about our Single, Double, Triple, or Home Run tiers, employer matching gifts, or in-kind support? Send us a note and a board member will follow up with the official sponsorship deck.
+          </p>
+          <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-2 text-sm text-[#324A6D]">
+            <div><strong class="text-[#0C2340]">Organization:</strong> Bed-Stuy Sluggers Baseball League Inc.</div>
+            <div><strong class="text-[#0C2340]">Tax Status:</strong> 501(c)(3) Nonprofit • EIN <code>46-5241276</code></div>
+            <div><strong class="text-[#0C2340]">Email:</strong> <a href="mailto:admin@bedstuysluggers.org" class="text-[#1559ED] font-semibold hover:underline no-underline">admin@bedstuysluggers.org</a></div>
+            <div><strong class="text-[#0C2340]">Phone:</strong> (646) 494-5600</div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 shadow-sm">
+          <form onsubmit="submitSponsorForm(event)" class="space-y-4 text-sm">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="sponsor-name" class="block font-bold text-[#0C2340] mb-1.5">Your Name / Organization</label>
+                <input type="text" id="sponsor-name" required placeholder="e.g. Brooklyn Community Bank" class="w-full min-h-[46px] px-3.5 py-2 rounded-xl bg-[#F3F5F8] border border-slate-300 text-sm text-[#0C2340]" />
+              </div>
+              <div>
+                <label for="sponsor-email" class="block font-bold text-[#0C2340] mb-1.5">Email</label>
+                <input type="email" id="sponsor-email" required placeholder="you@company.org" class="w-full min-h-[46px] px-3.5 py-2 rounded-xl bg-[#F3F5F8] border border-slate-300 text-sm text-[#0C2340]" />
+              </div>
+            </div>
+
+            <div>
+              <label for="sponsor-tier" class="block font-bold text-[#0C2340] mb-1.5">Interest / Sponsorship Level</label>
+              <select id="sponsor-tier" class="w-full min-h-[46px] px-3.5 py-2 rounded-xl bg-[#F3F5F8] border border-slate-300 text-sm font-semibold text-[#0C2340]">
+                <option value="Single Sponsor ($1,500)">Single Sponsor ($1,500)</option>
+                <option value="Double Sponsor ($5,000)">Double Sponsor ($5,000)</option>
+                <option value="Triple Sponsor ($15,000)">Triple Sponsor ($15,000)</option>
+                <option value="Home Run Sponsor ($50,000)">Home Run Sponsor ($50,000)</option>
+                <option value="Request Official Sponsorship Deck">Request Official Sponsorship Deck</option>
+                <option value="In-Kind / Local Business Partner">In-Kind / Local Business Partner</option>
+                <option value="General Donation Question">General Donation Question</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="sponsor-msg" class="block font-bold text-[#0C2340] mb-1.5">Notes</label>
+              <textarea id="sponsor-msg" rows="3" placeholder="Tell us how you'd like to support the Bed-Stuy Sluggers..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#F3F5F8] border border-slate-300 text-sm text-[#0C2340]"></textarea>
+            </div>
+
+            <button type="submit" class="w-full min-h-[48px] bg-[#D91B24] hover:bg-red-700 text-white font-extrabold py-3 px-4 rounded-xl text-sm sm:text-base cursor-pointer border-0 transition shadow-sm">
+              Send Sponsor / Donor Inquiry →
+            </button>
+            <div id="sponsor-form-status" role="status" class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 font-semibold text-sm leading-relaxed"></div>
+          </form>
+        </div>
+      </section>
+
+    </div>
   </main>
 
   <div id="site-footer"></div>
@@ -174,12 +432,130 @@
   <script src="site.js"></script>
   <script>
     renderSharedChrome('support');
+
+    const IMPACT_COPY = {
+      25: 'helps cover practice and game-day baseballs for Von King Park.',
+      50: 'helps outfit a player with a cap and uniform gear for Opening Day.',
+      100: 'supports team equipment, batting tees, and catcher\'s gear.',
+      250: 'supports youth clinic access and indoor winter training.',
+      500: 'covers a full Tee-Ball (4U/5U) or Winter Academy scholarship.'
+    };
+
+    let donateFreq = 'once';
+    let donateAmt = 50;
+    let isCustom = false;
+
+    function getActiveAmount() {
+      if (!isCustom) return donateAmt;
+      const raw = document.getElementById('custom-amount-input').value;
+      const num = parseInt(raw, 10);
+      return Number.isFinite(num) && num > 0 ? num : null;
+    }
+
+    function refreshDonateUI() {
+      const amt = getActiveAmount();
+      const suffix = donateFreq === 'monthly' ? '/mo' : '';
+      const btn = document.getElementById('donate-submit-btn');
+      const impact = document.getElementById('donate-impact-line');
+      const preview = document.getElementById('donate-demo-preview');
+      const err = document.getElementById('donate-error');
+
+      if (preview) preview.classList.add('hidden');
+      if (err) err.classList.add('hidden');
+
+      if (amt) {
+        btn.textContent = `Give $${amt.toLocaleString()}${suffix} →`;
+        const copy = IMPACT_COPY[amt] || 'directly funds scholarships, uniforms, and year-round youth baseball in Bed-Stuy.';
+        impact.innerHTML = `<strong class="text-[#0C2340]">$${amt.toLocaleString()}${suffix}</strong> ${copy}`;
+      } else {
+        btn.textContent = `Give Custom Amount${suffix} →`;
+        impact.innerHTML = `Every dollar directly funds scholarships, uniforms, and year-round youth baseball in Bed-Stuy.`;
+      }
+    }
+
+    function setDonationFreq(freq) {
+      donateFreq = freq;
+      const onceBtn = document.getElementById('freq-once');
+      const moBtn = document.getElementById('freq-monthly');
+      if (freq === 'once') {
+        onceBtn.className = 'min-h-[44px] px-4 py-2 rounded-lg text-sm font-bold bg-[#0C2340] text-white border-0 cursor-pointer transition';
+        onceBtn.setAttribute('aria-pressed', 'true');
+        moBtn.className = 'min-h-[44px] px-4 py-2 rounded-lg text-sm font-semibold bg-transparent text-[#324A6D] hover:text-[#0C2340] border-0 cursor-pointer transition';
+        moBtn.setAttribute('aria-pressed', 'false');
+      } else {
+        moBtn.className = 'min-h-[44px] px-4 py-2 rounded-lg text-sm font-bold bg-[#0C2340] text-white border-0 cursor-pointer transition';
+        moBtn.setAttribute('aria-pressed', 'true');
+        onceBtn.className = 'min-h-[44px] px-4 py-2 rounded-lg text-sm font-semibold bg-transparent text-[#324A6D] hover:text-[#0C2340] border-0 cursor-pointer transition';
+        onceBtn.setAttribute('aria-pressed', 'false');
+      }
+      refreshDonateUI();
+    }
+
+    function selectDonationAmount(val) {
+      const customWrap = document.getElementById('custom-amount-wrap');
+      const customInput = document.getElementById('custom-amount-input');
+      if (val === 'custom') {
+        isCustom = true;
+        customWrap.classList.remove('hidden');
+        setTimeout(() => customInput.focus(), 20);
+      } else {
+        isCustom = false;
+        donateAmt = val;
+        customWrap.classList.add('hidden');
+      }
+
+      document.querySelectorAll('.donate-preset').forEach(btn => {
+        const active = String(btn.dataset.amt) === String(val);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        btn.className = active
+          ? 'donate-preset min-h-[48px] rounded-xl border-2 border-[#0C2340] bg-[#0C2340] text-white text-sm sm:text-base font-extrabold cursor-pointer transition'
+          : 'donate-preset min-h-[48px] rounded-xl border-2 border-slate-200 bg-white text-[#0C2340] hover:border-[#1559ED] text-sm sm:text-base font-extrabold cursor-pointer transition';
+      });
+      refreshDonateUI();
+    }
+
+    function onCustomAmountInput() {
+      refreshDonateUI();
+    }
+
+    function previewDonation() {
+      const amt = getActiveAmount();
+      const err = document.getElementById('donate-error');
+      const preview = document.getElementById('donate-demo-preview');
+      const text = document.getElementById('donate-preview-text');
+
+      if (!amt) {
+        err.textContent = 'Please enter a valid dollar amount (at least $1).';
+        err.classList.remove('hidden');
+        return;
+      }
+      err.classList.add('hidden');
+      const label = donateFreq === 'monthly' ? `$${amt.toLocaleString()}/month recurring` : `$${amt.toLocaleString()} one-time`;
+      text.innerHTML = `You selected a <strong>${label}</strong> tax-deductible gift to Bed-Stuy Sluggers Baseball League Inc. (EIN <code>46-5241276</code>).`;
+      preview.classList.remove('hidden');
+    }
+
+    function selectSponsorTier(tierValue) {
+      const select = document.getElementById('sponsor-tier');
+      const formSection = document.getElementById('sponsor-inquiry');
+      const nameInput = document.getElementById('sponsor-name');
+      if (select) {
+        select.value = tierValue;
+      }
+      if (formSection) {
+        formSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      if (nameInput) {
+        setTimeout(() => nameInput.focus({ preventScroll: true }), 400);
+      }
+    }
+
     function submitSponsorForm(e) {
       e.preventDefault();
-      const name = document.getElementById('sponsor-name').value;
+      const name = document.getElementById('sponsor-name').value.trim();
       const tier = document.getElementById('sponsor-tier').value;
       const box = document.getElementById('sponsor-form-status');
-      box.textContent = `✓ Thank you, ${name}! Your "${tier}" inquiry has been routed to admin@bedstuysluggers.org (demo confirmation).`;
+      box.textContent = `✓ Thank you, ${name}! Your "${tier}" inquiry has been logged for admin@bedstuysluggers.org (demo confirmation — no email was sent).`;
       box.classList.remove('hidden');
       e.target.reset();
     }
