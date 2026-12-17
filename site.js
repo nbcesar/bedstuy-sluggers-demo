@@ -174,6 +174,9 @@
             <div class="flex flex-wrap gap-2">
               <a href="register.html#winter" class="bg-white/10 hover:bg-white/20 text-white px-3 py-2 rounded-lg font-bold no-underline">❄️ Winter Training</a>
               <a href="register.html#spring-summer" class="bg-white/10 hover:bg-white/20 text-white px-3 py-2 rounded-lg font-bold no-underline">⚾ Spring/Summer 2027</a>
+              <a href="game-day.html" class="bg-white/10 hover:bg-white/20 text-white px-3 py-2 rounded-lg font-bold no-underline">Game Day</a>
+              <a href="shop.html" class="bg-white/10 hover:bg-white/20 text-white px-3 py-2 rounded-lg font-bold no-underline">Merch Shop</a>
+              <a href="support.html" class="bg-white/10 hover:bg-white/20 text-white px-3 py-2 rounded-lg font-bold no-underline">Support Us</a>
               <a href="https://www.instagram.com/bedstuysluggers/" target="_blank" rel="noopener" class="bg-white/10 hover:bg-white/20 text-white px-3 py-2 rounded-lg font-bold no-underline">Instagram</a>
               <a href="https://www.facebook.com/bedstuysluggers/" target="_blank" rel="noopener" class="bg-white/10 hover:bg-white/20 text-white px-3 py-2 rounded-lg font-bold no-underline">Facebook</a>
             </div>
